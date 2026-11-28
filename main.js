@@ -20925,7 +20925,7 @@ var SETTINGS_TABS = {
 };
 
 // src/settings/settings-tab.ts
-var REPO_URL = "https://github.com/joeytoday/obsidian-canvas-enhance";
+var REPO_URL = "https://github.com/shaojiuli/thoughtnote-canvas";
 var README_URL = `${REPO_URL}?tab=readme-ov-file`;
 function openExternalUrl(url) {
   window.open(url, "_blank");
@@ -20940,10 +20940,10 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
     const { containerEl } = this;
     containerEl.empty();
     containerEl.classList.add("ce-settings");
-    const languageSuffix = getActiveLanguage() === "en" ? ".en" : "";
+    const readmeFile = getActiveLanguage() === "en" ? "README.md" : "README.zh-CN.md";
     const linksEl = containerEl.createDiv();
     linksEl.classList.add("ce-settings-links");
-    new import_obsidian33.Setting(linksEl).setName("ThoughtNote Canvas").addButton((button2) => button2.setButtonText(t("settings.guideButton")).onClick(() => openExternalUrl(`${REPO_URL}/blob/main/docs/guide${languageSuffix}.md`))).addButton((button2) => button2.setButtonText(t("settings.changelogButton")).onClick(() => openExternalUrl(`${REPO_URL}/blob/main/CHANGELOG${languageSuffix}.md`))).addButton((button2) => button2.setButtonText(t("settings.starButton")).setCta().onClick(() => openExternalUrl(REPO_URL)));
+    new import_obsidian33.Setting(linksEl).setName("ThoughtNote Canvas").addButton((button2) => button2.setButtonText(t("settings.guideButton")).onClick(() => openExternalUrl(`${REPO_URL}/blob/main/${readmeFile}`))).addButton((button2) => button2.setButtonText(t("settings.changelogButton")).onClick(() => openExternalUrl(`${REPO_URL}/releases`))).addButton((button2) => button2.setButtonText(t("settings.starButton")).setCta().onClick(() => openExternalUrl(REPO_URL)));
     const tabBar = containerEl.createDiv();
     tabBar.classList.add("ce-settings-tabs");
     const contentEl = containerEl.createDiv();
