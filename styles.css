@@ -424,7 +424,8 @@
   fill-opacity: 0.55;
 }
 .theme-dark .ce-canvas-square-grid {
-  --ce-square-grid-color: var(--text-muted);
+  --ce-square-grid-color: var(--background-modifier-border, #3a3a45);
+  fill-opacity: 0.35;
 }
 .canvas-wrapper.mod-readonly .canvas-controls .canvas-control-group:nth-child(3),
 .canvas-wrapper.mod-readonly .canvas-card-menu {
@@ -589,8 +590,13 @@
 }
 .canvas-node.ce-card-onenote .canvas-node-content {
   --font-text-size: 11pt;
+}
+.theme-light .canvas-node.ce-card-onenote .canvas-node-content {
   --text-normal: #000000;
   --table-header-color: #000000;
+}
+.theme-dark .canvas-node.ce-card-text .canvas-node-content {
+  color: var(--text-normal);
 }
 .canvas-node.ce-card-onenote .canvas-node-content .markdown-preview-view,
 .canvas-node.ce-card-onenote .canvas-node-content .markdown-source-view,
@@ -3796,6 +3802,27 @@ g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) polygon {
   width: 1.5px;
   background: var(--text-muted);
   transform: translateX(-50%) rotate(45deg);
+}
+.theme-dark .canvas-edges g.ce-annotation-edge path.canvas-display-path {
+  stroke: #C06BB8 !important;
+}
+.theme-dark g.ce-annotation-edge:not(:has(.canvas-display-path)) path,
+.theme-dark g.ce-annotation-edge:not(:has(.canvas-display-path)) polygon {
+  stroke: #C06BB8 !important;
+  fill: #C06BB8 !important;
+}
+.theme-dark .ce-paragraph-anchor-bar {
+  background: rgba(192, 107, 184, 0.55);
+}
+.theme-dark .ce-annotation-pick-preview-path {
+  stroke: rgba(192, 107, 184, 0.55);
+}
+.theme-dark .ce-segment-active-border rect {
+  stroke: #C06BB8;
+}
+.theme-dark .canvas-node.ce-annotation-target-hover .canvas-node-container {
+  border-color: #C06BB8 !important;
+  box-shadow: 0 0 0 1.5px #C06BB8 !important;
 }
 .ce-recommended-plugins {
   margin-top: 20px;
