@@ -3803,6 +3803,9 @@ g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) polygon {
   background: var(--text-muted);
   transform: translateX(-50%) rotate(45deg);
 }
+.canvas-node:not(.is-dragging, .is-editing) {
+  contain: layout style;
+}
 .theme-dark .canvas-edges g.ce-annotation-edge path.canvas-display-path {
   stroke: #C06BB8 !important;
 }

@@ -21878,6 +21878,50 @@ function computeEdgeDynamicAnchorY(edge, plugin) {
   }
   return null;
 }
+function computeEdgeEndTangent(edge, pathEl) {
+  const d = pathEl.getAttribute("d") || "";
+  if (d) {
+    const trimmed = d.trim();
+    const lastSegIdx = Math.max(trimmed.lastIndexOf("L"), trimmed.lastIndexOf("l"), trimmed.lastIndexOf("C"), trimmed.lastIndexOf("c"));
+    if (lastSegIdx !== -1) {
+      const cmd = trimmed[lastSegIdx];
+      const nums = trimmed.slice(lastSegIdx + 1).trim().split(/[\s,]+/).map(Number).filter((n) => Number.isFinite(n));
+      if ((cmd === "L" || cmd === "l") && nums.length >= 2) {
+        const prefixNums = trimmed.slice(0, lastSegIdx).trim().split(/[\s,MLCQmlcq]+/).map(Number).filter((n) => Number.isFinite(n));
+        if (prefixNums.length >= 2) {
+          const x1 = prefixNums[prefixNums.length - 2];
+          const y1 = prefixNums[prefixNums.length - 1];
+          const x2 = cmd === "l" ? x1 + nums[nums.length - 2] : nums[nums.length - 2];
+          const y2 = cmd === "l" ? y1 + nums[nums.length - 1] : nums[nums.length - 1];
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          if (Math.hypot(dx, dy) >= 0.1) return { dx, dy };
+        }
+      } else if (cmd === "C" && nums.length >= 6) {
+        const cx2 = nums[nums.length - 4];
+        const cy2 = nums[nums.length - 3];
+        const x2 = nums[nums.length - 2];
+        const y2 = nums[nums.length - 1];
+        let dx = x2 - cx2;
+        let dy = y2 - cy2;
+        if (Math.hypot(dx, dy) < 0.1 && edge.bezier && edge.bezier.from) {
+          dx = x2 - edge.bezier.from.x;
+          dy = y2 - edge.bezier.from.y;
+        }
+        if (Math.hypot(dx, dy) >= 0.1) return { dx, dy };
+      }
+    }
+  }
+  if (typeof pathEl.getTotalLength === "function") {
+    const len = pathEl.getTotalLength();
+    if (len > 2) {
+      const p2 = pathEl.getPointAtLength(len);
+      const p1 = pathEl.getPointAtLength(Math.max(0, len - 8));
+      return { dx: p2.x - p1.x, dy: p2.y - p1.y };
+    }
+  }
+  return null;
+}
 function applyEdgeArrowDirection(edge, plugin) {
   var _a, _b, _c, _d, _e, _f, _g;
   const edgeData = edge.getData();
@@ -21890,14 +21934,11 @@ function applyEdgeArrowDirection(edge, plugin) {
   if (!plugin.settings.getSetting("mindmapArrowFollowLineDirection")) return;
   const pathEl = (_f = edge.path) == null ? void 0 : _f.display;
   const endEl = (edge.toLineEnd && edge.toLineEnd.el) || edge.lineEndGroupEl;
-  if (!pathEl || !endEl || typeof pathEl.getTotalLength !== "function") return;
+  if (!pathEl || !endEl) return;
   try {
-    const len = pathEl.getTotalLength();
-    if (len <= 2) return;
-    const p2 = pathEl.getPointAtLength(len);
-    const p1 = pathEl.getPointAtLength(Math.max(0, len - 8));
-    const dx = p2.x - p1.x;
-    const dy = p2.y - p1.y;
+    const tangent = computeEdgeEndTangent(edge, pathEl);
+    if (!tangent) return;
+    const { dx, dy } = tangent;
     const dist = Math.hypot(dx, dy);
     if (dist < 0.1) return;
     const ux = dx / dist;
@@ -21951,21 +21992,16 @@ function applyDynamicHorizontalEdgePath(edge, plugin) {
     const d = edge.bezier.fromCp && edge.bezier.toCp ? `M ${edge.bezier.from.x} ${edge.bezier.from.y} C ${edge.bezier.fromCp.x} ${edge.bezier.fromCp.y}, ${edge.bezier.toCp.x} ${edge.bezier.toCp.y}, ${edge.bezier.to.x} ${edge.bezier.to.y}` : `M ${edge.bezier.from.x} ${edge.bezier.from.y} L ${edge.bezier.to.x} ${edge.bezier.to.y}`;
     edge.path.display.setAttr("d", d);
     edge.path.interaction.setAttr("d", d);
-    try {
-      const len = edge.path.display.getTotalLength();
-      if (len > 0) {
-        const mid = edge.path.display.getPointAtLength(len / 2);
-        edge.center = { x: mid.x, y: mid.y };
-        if (edge.labelElement && typeof edge.labelElement.render === "function" && !edge._ceUpdatingLabel) {
-          edge._ceUpdatingLabel = true;
-          try {
-            edge.labelElement.render();
-          } finally {
-            edge._ceUpdatingLabel = false;
-          }
-        }
+    const midX = edge.bezier.fromCp && edge.bezier.toCp ? 0.125 * edge.bezier.from.x + 0.375 * edge.bezier.fromCp.x + 0.375 * edge.bezier.toCp.x + 0.125 * edge.bezier.to.x : (edge.bezier.from.x + edge.bezier.to.x) / 2;
+    const midY = edge.bezier.fromCp && edge.bezier.toCp ? 0.125 * edge.bezier.from.y + 0.375 * edge.bezier.fromCp.y + 0.375 * edge.bezier.toCp.y + 0.125 * edge.bezier.to.y : (edge.bezier.from.y + edge.bezier.to.y) / 2;
+    edge.center = { x: midX, y: midY };
+    if ((edgeData == null ? void 0 : edgeData.label) && edge.labelElement && typeof edge.labelElement.render === "function" && !edge._ceUpdatingLabel) {
+      edge._ceUpdatingLabel = true;
+      try {
+        edge.labelElement.render();
+      } finally {
+        edge._ceUpdatingLabel = false;
       }
-    } catch (e) {
     }
   }
   applyEdgeArrowDirection(edge, plugin);
@@ -27468,6 +27504,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => {
       var _a;
+      if (canvas && canvas.isDragging) return;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.schedule();
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-breakpoint-changed", (canvas) => {
