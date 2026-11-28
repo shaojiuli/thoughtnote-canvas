@@ -566,7 +566,7 @@
   opacity: 1;
   pointer-events: auto;
 }
-.canvas-wrapper:not(.mod-readonly, .ce-card-marquee-move) .canvas-node:has(> .ce-card-move-handle):not(.is-editing, .is-dragging) :is(.canvas-node-content, .canvas-node-content-blocker) {
+.canvas-wrapper:not(.mod-readonly, .ce-card-marquee-move) .canvas-node.ce-has-move-handle:not(.is-editing, .is-dragging) :is(.canvas-node-content, .canvas-node-content-blocker) {
   cursor: default;
 }
 .canvas-wrapper:not(.mod-readonly, .ce-card-marquee-move) .canvas-node.ce-card-text:is(.is-focused, .is-selected):not(.is-editing, .is-dragging) :is(.canvas-node-content, .canvas-node-content-blocker) {
@@ -3629,8 +3629,8 @@ button.ce-branch-button[data-side=bottom] {
   fill: none !important;
   stroke: #80397B !important;
 }
-g.ce-annotation-edge:not(:has(.canvas-display-path)) path,
-g.ce-annotation-edge:not(:has(.canvas-display-path)) polygon {
+g.ce-annotation-edge > path:not(.canvas-display-path):not(.canvas-interaction-path),
+g.ce-annotation-edge > polygon {
   stroke: #80397B !important;
   fill: #80397B !important;
 }
@@ -3643,8 +3643,8 @@ g.ce-annotation-edge:not(:has(.canvas-display-path)) polygon {
   stroke-dasharray: calc(8px * var(--ce-screen-scale, 1)) calc(6px * var(--ce-screen-scale, 1)) !important;
   animation: ce-edge-upward-flow 0.9s linear infinite;
 }
-g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) path,
-g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) polygon {
+g.ce-edge-upward-highlight > path:not(.canvas-display-path):not(.canvas-interaction-path),
+g.ce-edge-upward-highlight > polygon {
   stroke: #14A36A !important;
   fill: #14A36A !important;
 }
@@ -3776,7 +3776,7 @@ g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) polygon {
   font-family: var(--ce-default-card-font, "Calibri", "Microsoft YaHei", "\5fae\8f6f\96c5\9ed1", sans-serif) !important;
   font-size: var(--font-text-size, 16px) !important;
 }
-.canvas-wrapper:has(.ce-card-onenote) .canvas-path-label-wrapper > .canvas-path-label {
+.canvas-wrapper.ce-onenote-active .canvas-path-label-wrapper > .canvas-path-label {
   font-size: 11pt !important;
 }
 .ce-edge-color-swatch {
@@ -3809,8 +3809,8 @@ g.ce-edge-upward-highlight:not(:has(.canvas-display-path)) polygon {
 .theme-dark .canvas-edges g.ce-annotation-edge path.canvas-display-path {
   stroke: #C06BB8 !important;
 }
-.theme-dark g.ce-annotation-edge:not(:has(.canvas-display-path)) path,
-.theme-dark g.ce-annotation-edge:not(:has(.canvas-display-path)) polygon {
+.theme-dark g.ce-annotation-edge > path:not(.canvas-display-path):not(.canvas-interaction-path),
+.theme-dark g.ce-annotation-edge > polygon {
   stroke: #C06BB8 !important;
   fill: #C06BB8 !important;
 }

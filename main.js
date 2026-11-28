@@ -26816,9 +26816,13 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     const markdownCard = data.type === "file" && "file" in data && typeof data.file === "string" && data.file.toLowerCase().endsWith(".md");
     if (!textCard && !markdownCard) return;
     if (textCard) {
+      const oneNoteOn = this.plugin.settings.getSetting("oneNoteCardTypographyEnabled");
       node.nodeEl.classList.add("ce-card-text");
       node.nodeEl.classList.toggle("ce-card-stable-spacing", this.plugin.settings.getSetting("stableCardSpacingEnabled"));
-      node.nodeEl.classList.toggle("ce-card-onenote", this.plugin.settings.getSetting("oneNoteCardTypographyEnabled"));
+      node.nodeEl.classList.toggle("ce-card-onenote", oneNoteOn);
+      if (node.canvas && node.canvas.wrapperEl) {
+        node.canvas.wrapperEl.classList.toggle("ce-onenote-active", oneNoteOn);
+      }
     }
     if (!node.isEditing && !persistentCardEditors.has(node)) {
       this.stopEditing(node, sessions);
@@ -27509,6 +27513,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-breakpoint-changed", (canvas) => {
       var _a;
+      if (canvas && canvas.isDragging) return;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.schedule();
     }));
     this.plugin.registerEvent(workspace.on(
@@ -27586,6 +27591,7 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
         grip = node.nodeEl.createSpan({ cls: "ce-card-move-handle", attr: { title: t("canvas.cardMoveHandle") } });
         (0, import_obsidian49.setIcon)(grip, "grip-horizontal");
       }
+      node.nodeEl.classList.add("ce-has-move-handle");
       if (refreshCorner || !grip.style.getPropertyValue("--ce-card-grip-corner-radius"))
         matchCardCorner(node.nodeEl, grip);
     };
@@ -27714,7 +27720,13 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       workspace.offref(dragging);
       workspace.offref(selection);
       moveMode(false);
-      for (const node of canvas.nodes.values()) (_b = (_a = node.nodeEl) == null ? void 0 : _a.querySelector(":scope > .ce-card-move-handle")) == null ? void 0 : _b.remove();
+      for (const node of canvas.nodes.values()) {
+        if (node.nodeEl) {
+          node.nodeEl.classList.remove("ce-has-move-handle");
+          const h = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
+          if (h) h.remove();
+        }
+      }
     }, { once: true });
     const inSelectionBounds = (event, nodes) => {
       if (!nodes.length) return false;
@@ -30225,6 +30237,7 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
     };
   }
   update(canvas) {
+    if (canvas && canvas.isDragging) return;
     const rawZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : (Number.isFinite(canvas.zoom) ? canvas.zoom : 0);
     const scale = Math.pow(2, rawZoom);
     const wrapperEl = canvas.wrapperEl;
