@@ -1,0 +1,10 @@
+{
+  "id": "thoughtnote-canvas",
+  "name": "ThoughtNote Canvas",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "iThoughts-style mindmap branching & OneNote-style freeform cards with paragraph annotations and free edges for Obsidian Canvas.",
+  "author": "shaojiuli",
+  "authorUrl": "https://github.com/shaojiuli",
+  "isDesktopOnly": false
+}
