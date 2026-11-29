@@ -21121,7 +21121,7 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
       if (tabId === "basic") {
         const details = contentEl.createEl("details", { cls: "ce-recommended-plugins" });
         details.createEl("summary", {
-          text: t3("\u63A8\u8350\u642D\u914D\u5B89\u88C5\u63D2\u4EF6\uFF083\uFF09", "Recommended companion plugins (3)")
+          text: t3("推荐搭配安装插件（6）", "Recommended companion plugins (6)")
         });
         const listEl = details.createDiv({ cls: "ce-recommended-plugins-list" });
         const companions = [
@@ -21139,6 +21139,21 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
             id: "sfb-open-in-new-tab",
             name: "Open in New Tab",
             desc: t3("\u5F3A\u5236\u5728\u65B0\u6807\u7B7E\u9875\u6253\u5F00\u6587\u4EF6\uFF0C\u4E0D\u8986\u76D6\u5F53\u524D\u767D\u677F\u3002", "Forces files to open in new tabs instead of replacing the current tab.")
+          },
+          {
+            id: "obsidian-custom-attachment-location",
+            name: "Custom Attachment Location",
+            desc: t3("支持像 Typora 一样使用变量（如 {{noteFileName}}、{{date:format}} 等）自定义附件保存路径。", "Customize attachment location with variables ({{noteFileName}}, {{date:format}}, etc) like Typora.")
+          },
+          {
+            id: "advanced-rename-and-delete-handler",
+            name: "Advanced Rename and Delete Handler",
+            desc: t3("统一处理全库文件重命名与删除：自动更新双链、移动附件文件夹，并清理删除后的残留文件。", "Handles renames and deletes for the whole vault in one place: updates links, moves attachment files and folders, and cleans up deletions.")
+          },
+          {
+            id: "OA-file-hider",
+            name: "File Hider",
+            desc: t3("在内置文件浏览器中隐藏指定文件或文件夹，保持目录整洁。", "Allows hiding files and folders in the built-in file explorer.")
           }
         ];
         const manifests = this.canvasPlugin.app.plugins && this.canvasPlugin.app.plugins.manifests ? this.canvasPlugin.app.plugins.manifests : {};
@@ -34580,3 +34595,5 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
     this.debugHelper = new DebugHelper(this);
   }
 };
+
+/* nosourcemap */

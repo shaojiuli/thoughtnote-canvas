@@ -612,6 +612,11 @@
   justify-content: flex-start !important;
   padding-block: 0 !important;
 }
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view::before,
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view::after {
+  min-height: var(--size-4-4) !important;
+  max-height: var(--size-4-4) !important;
+}
 .canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view::before {
   flex: 0 0 auto !important;
 }
@@ -686,6 +691,7 @@
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view > .cm-editor > .cm-scroller::before,
 .canvas-node-iframe-body .mod-inside-iframe > .cm-editor > .cm-scroller::before {
   flex: 0 0 auto !important;
+  min-height: var(--size-4-4) !important;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content.cm-lineWrapping {
   white-space: pre-wrap;
@@ -772,7 +778,7 @@
 .canvas-node .ce-card-persistent-editor-inline > .cm-editor > .cm-scroller::after {
   content: " ";
   display: block;
-  min-height: min(var(--canvas-node-height) * 0.1 - 3px, var(--size-4-4));
+  min-height: var(--size-4-4);
   max-height: var(--size-4-4);
 }
 .canvas-node .ce-card-persistent-editor-inline > .cm-editor > .cm-scroller::before {
@@ -3644,14 +3650,16 @@ button.ce-branch-button[data-side=bottom] {
 .ce-hud-row {
   white-space: nowrap;
 }
+.canvas-node:not([data-shape]):is(.is-focused, .is-editing, .is-selected):not(.canvas-loom-find-matched-card):not(.canvas-loom-find-active-card):not(.ce-annotation-target-hover) > .canvas-node-container {
+  border-color: transparent !important;
+}
 .canvas-node:not([data-shape]):is(.is-focused, .is-editing, .is-selected):not(.canvas-loom-find-matched-card):not(.canvas-loom-find-active-card)::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 110;
   border-radius: var(--radius-m);
-  outline: calc(1px * var(--ce-screen-scale, 1)) solid var(--interactive-accent);
-  outline-offset: 0;
+  box-shadow: 0 0 0 calc(1.5px * var(--ce-screen-scale, 1)) var(--interactive-accent);
   pointer-events: none;
 }
 .ce-drag-merge-zone {
