@@ -1,6 +1,6 @@
 {
   "name": "thoughtnote-canvas",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "iThoughts-style mindmap branching & OneNote-style freeform cards with paragraph annotations and free edges for Canvas.",
   "main": "main.js",
   "scripts": {
