@@ -752,7 +752,7 @@ var en = {
   "settings.mindmapFeatureEnabled.mindmapDefaultEdgeAnchorStyle.options.mindmap": "Mindmap (from side center)",
   "settings.mindmapFeatureEnabled.mindmapDefaultEdgeAnchorStyle.options.free": "Free edge (dynamic horizontal)",
   "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.label": "Paragraph annotation cards",
-  "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.description": "Enabled by default. Right-click a paragraph (contiguous tables count as one) to create or link an annotation card anchored to its first-line bottom; child subtrees follow paragraph shifts, and deleting the paragraph degrades it to a horizontal guide card.",
+  "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.description": "Enabled by default. Right-click a paragraph (contiguous tables count as one) to create or link an annotation card anchored to its first-line bottom; child subtrees follow paragraph shifts, and deleting the paragraph degrades it to a horizontal guide card. If a selection spans multiple paragraphs, creating an annotation uses only the first paragraph.",
   "settings.mindmapFeatureEnabled.mindmapEdgeOrderTooltipEnabled.label": "Child edge order tooltip",
   "settings.mindmapFeatureEnabled.mindmapEdgeOrderTooltipEnabled.description": "Enabled by default. Hover over a child edge to display a bubble showing its vertical (top-to-bottom) and horizontal (left-to-right) order among sibling edges.",
   "settings.mindmapFeatureEnabled.mindmapArrowFollowLineDirection.label": "Arrow follows line direction",
@@ -1276,7 +1276,7 @@ var zhCn = {
   "settings.mindmapFeatureEnabled.mindmapDefaultEdgeAnchorStyle.options.mindmap": "\u5BFC\u56FE\u5F0F\uFF08\u4ECE\u8FB9\u4E2D\u5FC3\u5F15\u51FA\uFF09",
   "settings.mindmapFeatureEnabled.mindmapDefaultEdgeAnchorStyle.options.free": "\u81EA\u7531\u6307\u5411\u8FB9\uFF08\u52A8\u6001\u6C34\u5E73\uFF09",
   "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.label": "\u6BB5\u843D\u6807\u6CE8\u5361\u7247\u4E0E\u6BB5\u9996\u951A\u70B9",
-  "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u7F16\u8F91\u5361\u7247\u65F6\u53F3\u952E\u53EF\u5C06\u5F53\u524D\u6BB5\u843D\uFF08\u8FDE\u7EED\u8868\u683C\u7B97\u4E00\u6BB5\uFF09\u65B0\u5EFA\u6216\u94FE\u63A5\u4E3A\u53F3\u4FA7\u6807\u6CE8\u5361\u7247\uFF0C\u4EE5\u9996\u884C\u5E95\u7AEF\u4E3A\u951A\u70B9\uFF1B\u6BB5\u843D\u9AD8\u5EA6\u53D8\u5316\u65F6\u5B50\u6811\u8DDF\u968F\u5E73\u79FB\uFF0C\u5220\u7A7A\u6BB5\u843D\u5219\u9000\u5316\u4E3A\u6C34\u5E73\u6307\u5F15\u5361\u7247\u3002",
+  "settings.mindmapFeatureEnabled.mindmapParagraphAnnotationEnabled.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u7F16\u8F91\u5361\u7247\u65F6\u53F3\u952E\u53EF\u5C06\u5F53\u524D\u6BB5\u843D\uFF08\u8FDE\u7EED\u8868\u683C\u7B97\u4E00\u6BB5\uFF09\u65B0\u5EFA\u6216\u94FE\u63A5\u4E3A\u53F3\u4FA7\u6807\u6CE8\u5361\u7247\uFF0C\u4EE5\u9996\u884C\u5E95\u7AEF\u4E3A\u951A\u70B9\uFF1B\u6BB5\u843D\u9AD8\u5EA6\u53D8\u5316\u65F6\u5B50\u6811\u8DDF\u968F\u5E73\u79FB\uFF0C\u5220\u7A7A\u6BB5\u843D\u5219\u9000\u5316\u4E3A\u6C34\u5E73\u6307\u5F15\u5361\u7247\u3002\u82E5\u9009\u533A\u8DE8\u591A\u4E2A\u6BB5\u843D\uFF0C\u65B0\u5EFA\u6807\u6CE8\u4EC5\u9009\u4E2D\u7B2C\u4E00\u4E2A\u6BB5\u843D\u3002",
   "settings.mindmapFeatureEnabled.mindmapEdgeOrderTooltipEnabled.label": "\u5B50\u8282\u70B9\u5F15\u7EBF\u60AC\u6D6E\u5E8F\u53F7\u6C14\u6CE1",
   "settings.mindmapFeatureEnabled.mindmapEdgeOrderTooltipEnabled.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u9F20\u6807\u60AC\u6D6E\u5728\u5B50\u8282\u70B9\u5F15\u7EBF\u4E0A\u65F6\uFF0C\u6C14\u6CE1\u663E\u793A\u540C\u7236\u8282\u70B9\u5F15\u7EBF\u4ECE\u4E0A\u5230\u4E0B\uFF08\u9AD8\u5EA6\uFF09\u4E0E\u4ECE\u5DE6\u5230\u53F3\uFF08\u5BBD\u5EA6\uFF09\u7684\u6570\u5B57\u987A\u5E8F\u3002",
   "settings.mindmapFeatureEnabled.mindmapArrowFollowLineDirection.label": "\u6307\u9488\u8DDF\u968F\u7EBF\u6761\u65B9\u5411",
@@ -21582,11 +21582,25 @@ function getCardSizeRules(canvas) {
     snap: (_k = settings3 == null ? void 0 : settings3.autoResizeNodeSnapToGrid) != null ? _k : false
   };
 }
-function constrainCardHeight(canvas, contentHeight, heightLimit = Infinity) {
+function annotationCardHeightFloor(node) {
+  var _a, _b;
+  const incoming = (_b = (_a = node == null ? void 0 : node.canvas) == null ? void 0 : _a.edgeTo) == null ? void 0 : _b.get(node);
+  if (!incoming) return null;
+  for (const edge of incoming) {
+    const attrs = edge.getData().styleAttributes;
+    if ((attrs == null ? void 0 : attrs.annotationAnchor) && Number.isFinite(attrs.anchorHeight) && attrs.anchorHeight > 0)
+      return Math.max(20, Math.round(attrs.anchorHeight));
+  }
+  return null;
+}
+function constrainCardHeight(canvas, contentHeight, heightLimit = Infinity, floorHeight = null) {
   const { minHeight, bottomPadding, snap } = getCardSizeRules(canvas);
+  if (floorHeight !== null && contentHeight <= floorHeight)
+    return Math.min(floorHeight, heightLimit);
+  const effectiveMin = floorHeight !== null ? Math.min(minHeight, floorHeight) : minHeight;
   const padded = Math.ceil(contentHeight + bottomPadding);
   const rounded = snap ? Math.ceil(padded / gridSize) * gridSize : padded;
-  return Math.max(minHeight, Math.min(rounded, heightLimit));
+  return Math.max(effectiveMin, Math.min(rounded, heightLimit));
 }
 function countTrailingBlankLines(text) {
   const lines = text.split(/\r?\n/);
@@ -21623,7 +21637,8 @@ function resizeCardHeight(node, height) {
   node.render();
 }
 function enforceCardMinimumHeight(node, save = true) {
-  const { minHeight } = getCardSizeRules(node.canvas);
+  var _a;
+  const minHeight = (_a = annotationCardHeightFloor(node)) != null ? _a : getCardSizeRules(node.canvas).minHeight;
   if (node.height >= minHeight) return;
   resizeCardHeight(node, minHeight);
   if (save) node.canvas.requestSave();
@@ -21633,6 +21648,7 @@ function fitCardEditorHeight(node, editor, heightLimit = Infinity, save = true, 
   const scroller = editor.scrollDOM;
   if (!((_a = node.contentEl) == null ? void 0 : _a.clientHeight) || !scroller.isConnected || !scroller.clientWidth) return false;
   const initialHeight = node.height;
+  const floor = annotationCardHeightFloor(node);
   const layout = editor.viewState;
   const measureFullDocument = layout && layout.printing === false && typeof editor.measure === "function" && (editor.viewport.from > 0 || editor.viewport.to < editor.state.doc.length);
   let measured = false;
@@ -21644,7 +21660,8 @@ function fitCardEditorHeight(node, editor, heightLimit = Infinity, save = true, 
       if (innerHeight === null) break;
       measured = true;
       const outerPadding = Math.max(0, node.height - scroller.clientHeight);
-      const height = constrainCardHeight(node.canvas, innerHeight + outerPadding, heightLimit);
+      if (floor !== null && direction2 === "grow" && innerHeight + outerPadding <= node.height) break;
+      const height = constrainCardHeight(node.canvas, innerHeight + outerPadding, heightLimit, floor);
       if (height === node.height || direction2 === "grow" && height < node.height || direction2 === "shrink" && height > node.height) break;
       resizeCardHeight(node, height);
     }
@@ -21872,15 +21889,17 @@ async function fitTextCardHeight(node, { save = true, preserveScrolling = false,
       if (!await waitForCardLayout(node, renderer, win, stillCurrent, false, true) || !stillCurrent()) return;
       const editor = persistentCardEditors.get(node);
       if (editor && fitCardEditorHeight(node, editor, limit, save)) return;
+      const floor = annotationCardHeightFloor(node);
       for (let pass = 0; pass < 4; pass++) {
         const measured = measurePreviewHeight(node, renderer, initial.text);
         if (measured === void 0) break;
-        const height = constrainCardHeight(canvas, measured, limit);
+        const height = constrainCardHeight(canvas, measured, limit, floor);
         if (height === node.height) break;
         resizeCardHeight(node, height);
       }
     } else if (stillCurrent()) {
-      resizeCardHeight(node, getCardSizeRules(canvas).minHeight);
+      var _d;
+      resizeCardHeight(node, (_d = annotationCardHeightFloor(node)) != null ? _d : getCardSizeRules(canvas).minHeight);
     }
     if (save && node.height !== initial.height) canvas.requestSave();
   } finally {
@@ -21963,6 +21982,18 @@ function isEdgeFreeAnchor(edge, plugin) {
   if ((attrs == null ? void 0 : attrs.freeEdge) !== void 0) return Boolean(attrs.freeEdge);
   return plugin.settings.getSetting("mindmapDefaultEdgeAnchorStyle") === "free";
 }
+function resolveAnnotationBarBounds(nodeHeight, attrs) {
+  const safeH = Math.max(20, Number.isFinite(nodeHeight) ? nodeHeight : 60);
+  const rawHeight = Math.max(16, Number.isFinite(attrs.anchorHeight) ? attrs.anchorHeight : 22);
+  const rawTop = Number.isFinite(attrs.anchorTop) ? attrs.anchorTop : (Number.isFinite(attrs.anchorOffsetY) ? attrs.anchorOffsetY - Math.min(rawHeight, 20) : 0);
+  const top = Math.max(0, Math.min(safeH - 16, rawTop));
+  const height = Math.max(16, Math.min(safeH - top, rawHeight));
+  const bottom = Math.min(safeH, top + height);
+  const inset = Math.min(5, Math.max(2, height * 0.22));
+  const safeTop = Math.min((top + bottom) / 2, top + inset);
+  const safeBottom = Math.max((top + bottom) / 2, bottom - inset);
+  return { top, height, bottom, safeTop, safeBottom };
+}
 function computeEdgeDynamicAnchorY(edge, plugin) {
   var _a;
   const fromBBox = edge.from.node.getBBox();
@@ -21970,11 +22001,8 @@ function computeEdgeDynamicAnchorY(edge, plugin) {
   const targetY = (toBBox.minY + toBBox.maxY) / 2;
   const attrs = (_a = edge.getData()) == null ? void 0 : _a.styleAttributes;
   if ((attrs == null ? void 0 : attrs.annotationAnchor) && plugin.settings.getSetting("mindmapParagraphAnnotationEnabled")) {
-    const offsetY = Number.isFinite(attrs.anchorOffsetY) ? attrs.anchorOffsetY : (fromBBox.maxY - fromBBox.minY) / 2;
-    const height = Number.isFinite(attrs.anchorHeight) ? Math.max(20, attrs.anchorHeight) : 24;
-    const anchorTop = Math.max(fromBBox.minY, Math.min(fromBBox.maxY, fromBBox.minY + offsetY));
-    const anchorBottom = Math.min(fromBBox.maxY, anchorTop + height);
-    return Math.max(anchorTop, Math.min(anchorBottom, targetY));
+    const { safeTop, safeBottom } = resolveAnnotationBarBounds(fromBBox.maxY - fromBBox.minY, attrs);
+    return Math.max(fromBBox.minY + safeTop, Math.min(fromBBox.minY + safeBottom, targetY));
   }
   if (isEdgeFreeAnchor(edge, plugin)) {
     return Math.max(fromBBox.minY, Math.min(fromBBox.maxY, targetY));
@@ -30970,11 +30998,18 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled")) return;
       const node = info == null ? void 0 : info.node;
       if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text") return;
-      const offset = editor.posToOffset(editor.getCursor("from"));
-      const blocks = parseParagraphBlocks(editor.getValue());
-      const block = blocks.find((b) => offset >= b.startOffset && offset <= b.endOffset + 1);
+      const fromOffset = editor.posToOffset(editor.getCursor("from"));
+      const toOffset = editor.posToOffset(editor.getCursor("to"));
+      const liveText = editor.getValue();
+      const segments = parseAllSegments(liveText);
+      const block = segments.find((b) => fromOffset >= b.startOffset && fromOffset <= b.endOffset + 1) || (toOffset > fromOffset ? segments.find((b) => b.endOffset + 1 >= fromOffset && b.startOffset <= toOffset) : void 0);
       if (!block) return;
-      const measured = this.measureBlock(node, block, editor.getValue().split(/\r\n?|\n/).length);
+      const measuredItem = this.measureAllSegments(node, segments).find((m) => m.seg === block);
+      const measured = measuredItem ? {
+        blockTop: measuredItem.top,
+        anchorOffsetY: measuredItem.anchorOffsetY,
+        blockHeight: measuredItem.blockHeight
+      } : this.measureBlock(node, block, liveText.split(/\r\n?|\n/).length);
       menu3.addItem((item) => item.setTitle(t3("\u63D2\u5165\u65B0\u5EFA\u6807\u6CE8\u5361\u7247", "Create annotation card")).setIcon("message-square-plus").onClick(() => {
         this.createAnnotationCard(node, block, measured);
       }));
@@ -31057,19 +31092,55 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     const totalLines = Math.max(1, text.split(/\r\n?|\n/).length);
     const parentRect = node.nodeEl ? node.nodeEl.getBoundingClientRect() : null;
     const scale = parentRect && node.height > 0 ? parentRect.height / node.height : Math.pow(2, Number.isFinite(node.canvas.tZoom) ? node.canvas.tZoom : (Number.isFinite(node.canvas.zoom) ? node.canvas.zoom : 0));
-    const cm = (_c = (_b = node.child) == null ? void 0 : _b.editMode) == null ? void 0 : _c.cm;
+    const editCm = (_c = (_b = node.child) == null ? void 0 : _b.editMode) == null ? void 0 : _c.cm;
+    const persistentCm = persistentCardEditors.get(node);
+    const cm = editCm || (persistentCm && node.nodeEl && (node.nodeEl.classList.contains("ce-card-cm-preview-ready") || node.isEditing) ? persistentCm : null);
     if (parentRect && cm && cm.dom && cm.dom.isConnected && cm.contentDOM && cm.dom.getBoundingClientRect().height > 0) {
       try {
+        const cmRect = cm.dom.getBoundingClientRect();
         const contentRect = cm.contentDOM.getBoundingClientRect();
         const iframeEl = cm.dom.ownerDocument !== node.nodeEl.ownerDocument ? node.nodeEl.querySelector("iframe.embed-iframe") : null;
-        const contentTopOffset = iframeEl ? (iframeEl.getBoundingClientRect().top - parentRect.top) / scale + contentRect.top : (contentRect.top - parentRect.top) / scale;
-        const docLen = cm.state.doc.length;
+        const iframeTop = iframeEl ? (iframeEl.getBoundingClientRect().top - parentRect.top) / scale : 0;
+        const cmScale = iframeEl ? 1 : (cm.dom.offsetHeight > 0 && cmRect.height > 0 ? cmRect.height / cm.dom.offsetHeight : scale);
+        const contentTopOffset = iframeEl ? iframeTop + contentRect.top : (contentRect.top - parentRect.top) / scale;
+        const doc = cm.state.doc;
+        const docLen = doc.length;
+        const domBoxByLine = /* @__PURE__ */ new Map();
+        for (const child of Array.from(cm.contentDOM.children)) {
+          if (child.classList.contains("cm-gap")) continue;
+          try {
+            const p1 = cm.posAtDOM(child, 0);
+            const l1 = doc.lineAt(Math.min(p1, docLen)).number - 1;
+            let l2 = l1;
+            if (!child.classList.contains("cm-line")) {
+              const p2 = cm.posAtDOM(child, child.childNodes.length);
+              l2 = doc.lineAt(Math.max(0, Math.min(p2 - 1, docLen))).number - 1;
+            }
+            const r = child.getBoundingClientRect();
+            if (r.height <= 0) continue;
+            const cTop = iframeEl ? iframeTop + r.top : (r.top - parentRect.top) / scale;
+            const cBot = iframeEl ? iframeTop + r.bottom : (r.bottom - parentRect.top) / scale;
+            for (let ln = l1; ln <= l2; ln++) {
+              const prev = domBoxByLine.get(ln);
+              domBoxByLine.set(ln, prev ? { top: Math.min(prev.top, cTop), bottom: Math.max(prev.bottom, cBot) } : { top: cTop, bottom: cBot });
+            }
+          } catch (e) {}
+        }
         const results = [];
         for (const seg of segments) {
-          const firstLine = cm.lineBlockAt(Math.min(seg.startOffset, docLen));
-          const lastLine = cm.lineBlockAt(Math.min(seg.endOffset, docLen));
-          const rawTop = contentTopOffset + firstLine.top;
-          const rawBottom = contentTopOffset + lastLine.bottom - 4;
+          const domStart = domBoxByLine.get(seg.startLine);
+          const domEnd = domBoxByLine.get(seg.endLine);
+          let rawTop;
+          let rawBottom;
+          if (domStart && domEnd) {
+            rawTop = domStart.top;
+            rawBottom = domEnd.bottom - 4;
+          } else {
+            const firstLine = cm.lineBlockAt(Math.min(seg.startOffset, docLen));
+            const lastLine = cm.lineBlockAt(Math.min(seg.endOffset, docLen));
+            rawTop = contentTopOffset + firstLine.top / cmScale;
+            rawBottom = contentTopOffset + lastLine.bottom / cmScale - 4;
+          }
           if (rawBottom <= 4 || rawTop >= node.height - 4) continue;
           const top = Math.max(4, rawTop);
           const height = Math.max(12, Math.min(node.height - 4, rawBottom) - top);
@@ -31157,7 +31228,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
           boxBySeg.set(nonBlankSegs[k], getElBox(renderedEls[k]));
         }
       } else {
-        const stripPrefix = (s) => s.replace(/^\s*(?:[-+*]\s+\[[ xX]\]\s*|[-+*]\s+|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "").trim().slice(0, 10);
+        const stripPrefix = (s) => s.replace(/^\s*(?:[-+*]\s+\[[ xX]\]\s*|[-+*]\s+|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "").replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/[*_~`=]+/g, "").trim().slice(0, 10);
         let elIdx = 0;
         for (const seg of nonBlankSegs) {
           const segLines = seg.text.split("\n");
@@ -31271,10 +31342,10 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     if (segments.length === 0) {
       segments.push({ index: 0, isBlank: true, startLine: 0, endLine: 0, startOffset: 0, endOffset: 0, firstLineEndOffset: 0, isTable: false, text: "", fingerprint: "" });
     }
-    const measuredList = this.measureAllSegments(parent, segments);
     if (parent.isEditing) parent.setIsEditing(false);
     const wrapperEl = canvas.wrapperEl;
     const doc = wrapperEl.ownerDocument;
+    const win = doc.defaultView || window;
     const controller = new AbortController();
     wrapperEl.classList.add("ce-picking-annotation-target");
     const escapeHintEl = this.createEscapeHint(doc);
@@ -31290,6 +31361,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     let activeItem = null;
     let activeOverlayEl = null;
     let dragStartClient = null;
+    let lastPointerClient = null;
     let hoveredTargetNode = null;
     const setHoveredTarget = (nextNode) => {
       if (hoveredTargetNode === nextNode) return;
@@ -31309,8 +31381,10 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const wrapperRect = wrapperEl.getBoundingClientRect();
       const parentRect = parent.nodeEl.getBoundingClientRect();
       const scale = parentRect.height / Math.max(1, parent.height);
-      const anchorTop = parentRect.top - wrapperRect.top + activeItem.top * scale;
-      const anchorBottom = anchorTop + Math.max(16, activeItem.height) * scale;
+      const spanH = Math.max(16, activeItem.height);
+      const inset = Math.min(5, Math.max(2, spanH * 0.22));
+      const anchorTop = parentRect.top - wrapperRect.top + (activeItem.top + inset) * scale;
+      const anchorBottom = parentRect.top - wrapperRect.top + (activeItem.top + spanH - inset) * scale;
       const toX = clientX - wrapperRect.left;
       const toY = clientY - wrapperRect.top;
       const parentCenterX = (parentRect.left + parentRect.right) / 2 - wrapperRect.left;
@@ -31323,26 +31397,70 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       previewPath.setAttribute("d", `M ${fromX} ${fromY} C ${cp1x} ${fromY}, ${cp2x} ${toY}, ${toX} ${toY}`);
     };
     const itemByEl = /* @__PURE__ */ new Map();
-    for (const item of measuredList) {
-      const segEl = doc.createElement("div");
-      segEl.className = "ce-paragraph-segment-overlay" + (item.seg.isBlank ? " is-blank" : "");
-      segEl.style.top = `${item.top}px`;
-      segEl.style.height = `${item.height}px`;
-      const borderSvg = doc.createElementNS(svgNS, "svg");
-      borderSvg.setAttribute("class", "ce-segment-active-border");
-      const borderRect = doc.createElementNS(svgNS, "rect");
-      borderRect.setAttribute("x", "0");
-      borderRect.setAttribute("y", "0");
-      borderRect.setAttribute("width", "100%");
-      borderRect.setAttribute("height", "100%");
-      borderRect.setAttribute("rx", "6");
-      borderRect.setAttribute("ry", "6");
-      borderSvg.appendChild(borderRect);
-      segEl.appendChild(borderSvg);
-      itemByEl.set(segEl, item);
-      segmentLayerEl.appendChild(segEl);
-    }
+    const renderSegments = () => {
+      const activeSegIdx = activeItem ? activeItem.seg.index : null;
+      const measuredList = this.measureAllSegments(parent, segments);
+      segmentLayerEl.replaceChildren();
+      itemByEl.clear();
+      activeOverlayEl = null;
+      let nextActiveItem = null;
+      for (const item of measuredList) {
+        const segEl = doc.createElement("div");
+        segEl.className = "ce-paragraph-segment-overlay" + (item.seg.isBlank ? " is-blank" : "");
+        segEl.style.top = `${item.top}px`;
+        segEl.style.height = `${item.height}px`;
+        const borderSvg = doc.createElementNS(svgNS, "svg");
+        borderSvg.setAttribute("class", "ce-segment-active-border");
+        const borderRect = doc.createElementNS(svgNS, "rect");
+        borderRect.setAttribute("x", "0");
+        borderRect.setAttribute("y", "0");
+        borderRect.setAttribute("width", "100%");
+        borderRect.setAttribute("height", "100%");
+        borderRect.setAttribute("rx", "6");
+        borderRect.setAttribute("ry", "6");
+        borderSvg.appendChild(borderRect);
+        segEl.appendChild(borderSvg);
+        itemByEl.set(segEl, item);
+        segmentLayerEl.appendChild(segEl);
+        if (activeSegIdx !== null && item.seg.index === activeSegIdx) {
+          segEl.classList.add("is-active");
+          activeOverlayEl = segEl;
+          nextActiveItem = item;
+        }
+      }
+      if (activeSegIdx !== null) activeItem = nextActiveItem;
+      if (activeItem && lastPointerClient) updatePreviewPath(lastPointerClient.x, lastPointerClient.y);
+    };
+    let refreshRaf = 0;
+    const scheduleRefresh = () => {
+      if (controller.signal.aborted || refreshRaf) return;
+      refreshRaf = win.requestAnimationFrame(() => {
+        refreshRaf = 0;
+        if (!controller.signal.aborted) renderSegments();
+      });
+    };
+    renderSegments();
     if (parent.nodeEl) parent.nodeEl.appendChild(segmentLayerEl);
+    const workspace = this.plugin.app.workspace;
+    const vpRef = workspace.on("canvas-enhance:viewport-changed:after", (changedCanvas) => {
+      if (changedCanvas === canvas) scheduleRefresh();
+    });
+    const readyRef = workspace.on("canvas-enhance:card-preview-ready", (_c, changedNode) => {
+      if (changedNode === parent) scheduleRefresh();
+    });
+    const mountedRef = workspace.on("canvas-enhance:card-editor-mounted", (_c, changedNode) => {
+      if (changedNode === parent) scheduleRefresh();
+    });
+    const changedRef = workspace.on("canvas-enhance:node-changed", (_c, changedNode) => {
+      if (changedNode === parent) scheduleRefresh();
+    });
+    controller.signal.addEventListener("abort", () => {
+      if (refreshRaf) win.cancelAnimationFrame(refreshRaf);
+      workspace.offref(vpRef);
+      workspace.offref(readyRef);
+      workspace.offref(mountedRef);
+      workspace.offref(changedRef);
+    }, { once: true });
     const findTargetNode = (event) => {
       const targetEl = doc.elementFromPoint(event.clientX, event.clientY);
       const cardEl = targetEl == null ? void 0 : targetEl.closest(".canvas-node");
@@ -31388,6 +31506,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       controller.signal.addEventListener("abort", () => editObserver.disconnect(), { once: true });
     }
     doc.addEventListener("pointermove", (event) => {
+      lastPointerClient = { x: event.clientX, y: event.clientY };
       if (activeItem) {
         updatePreviewPath(event.clientX, event.clientY);
         setHoveredTarget(findTargetNode(event));
@@ -31405,6 +31524,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
         const chosen = activeItem;
         this.cancelCanvasCardPick();
         this.linkAnnotationCard(parent, targetNode, chosen.seg, {
+          blockTop: chosen.top,
           anchorOffsetY: chosen.anchorOffsetY,
           blockHeight: chosen.blockHeight
         });
@@ -31543,8 +31663,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const attrs = edge.getData().styleAttributes;
       if (!(attrs == null ? void 0 : attrs.annotationAnchor)) continue;
       const side = edge.from && edge.from.side === "left" ? "left" : "right";
-      const top = Math.max(0, Math.min(node.height - 20, Number.isFinite(attrs.anchorOffsetY) ? attrs.anchorOffsetY - 14 : 0));
-      const height = Math.max(18, Math.min(node.height - top, Number.isFinite(attrs.anchorHeight) ? attrs.anchorHeight : 22));
+      const { top, height } = resolveAnnotationBarBounds(node.height, attrs);
       const key = `${side}:${Math.round(top)}:${Math.round(height)}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -31559,39 +31678,71 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
   }
   measureBlock(node, block, totalLines) {
     var _a, _b;
-    const cm = (_b = (_a = node.child) == null ? void 0 : _a.editMode) == null ? void 0 : _b.cm;
+    const editCm = (_b = (_a = node.child) == null ? void 0 : _a.editMode) == null ? void 0 : _b.cm;
+    const persistentCm = persistentCardEditors.get(node);
+    const cm = editCm || (persistentCm && node.nodeEl && (node.nodeEl.classList.contains("ce-card-cm-preview-ready") || node.isEditing) ? persistentCm : null);
     const scale = Math.pow(2, Number.isFinite(node.canvas.tZoom) ? node.canvas.tZoom : (Number.isFinite(node.canvas.zoom) ? node.canvas.zoom : 0));
-    if (cm && cm.dom && cm.dom.isConnected && node.nodeEl) {
+    if (cm && cm.dom && cm.dom.isConnected && cm.contentDOM && node.nodeEl && cm.dom.getBoundingClientRect().height > 0) {
       try {
-        const nodeTop = node.nodeEl.getBoundingClientRect().top;
-        const firstLine = cm.lineBlockAt(Math.min(block.startOffset, cm.state.doc.length));
-        const lastLine = cm.lineBlockAt(Math.min(block.endOffset, cm.state.doc.length));
-        const coords = cm.coordsAtPos(Math.min(block.firstLineEndOffset, cm.state.doc.length));
-        const bottomScreen = coords ? coords.bottom : (nodeTop + (firstLine.bottom * scale));
-        const anchorOffsetY = Math.max(12, Math.min(node.height - 12, (bottomScreen - nodeTop) / scale));
-        const blockHeight = Math.max(20, lastLine.bottom - firstLine.top);
-        return { anchorOffsetY, blockHeight };
+        const nodeRect = node.nodeEl.getBoundingClientRect();
+        const nodeTop = nodeRect.top;
+        const nodeScale = node.height > 0 && nodeRect.height > 0 ? nodeRect.height / node.height : scale;
+        const cmRect = cm.dom.getBoundingClientRect();
+        const contentRect = cm.contentDOM.getBoundingClientRect();
+        const iframeEl = cm.dom.ownerDocument !== node.nodeEl.ownerDocument ? node.nodeEl.querySelector("iframe.embed-iframe") : null;
+        const cmScale = iframeEl ? 1 : (cm.dom.offsetHeight > 0 && cmRect.height > 0 ? cmRect.height / cm.dom.offsetHeight : nodeScale);
+        const contentTopOffset = iframeEl ? (iframeEl.getBoundingClientRect().top - nodeTop) / nodeScale + contentRect.top : (contentRect.top - nodeTop) / nodeScale;
+        const docLen = cm.state.doc.length;
+        const firstLine = cm.lineBlockAt(Math.min(block.startOffset, docLen));
+        const lastLine = cm.lineBlockAt(Math.min(block.endOffset, docLen));
+        const coords = cm.coordsAtPos(Math.min(block.firstLineEndOffset, docLen));
+        let domBlockTop = null;
+        let domBlockBottom = null;
+        try {
+          const domStart = cm.domAtPos(Math.min(block.startOffset, docLen)).node;
+          const domEnd = cm.domAtPos(Math.min(block.endOffset, docLen)).node;
+          const elStart = (domStart.nodeType === 1 ? domStart : domStart.parentElement).closest(".cm-line, .cm-embed-block");
+          const elEnd = (domEnd.nodeType === 1 ? domEnd : domEnd.parentElement).closest(".cm-line, .cm-embed-block");
+          if (elStart && elEnd) {
+            const r1 = elStart.getBoundingClientRect();
+            const r2 = elEnd.getBoundingClientRect();
+            if (r1.height > 0 && r2.height > 0) {
+              domBlockTop = iframeEl ? r1.top : (r1.top - nodeTop) / nodeScale;
+              domBlockBottom = (iframeEl ? r2.bottom : (r2.bottom - nodeTop) / nodeScale) - 4;
+            }
+          }
+        } catch (e) {}
+        const blockTop = Math.max(4, domBlockTop !== null ? domBlockTop : contentTopOffset + firstLine.top / cmScale);
+        const rawBottom = domBlockBottom !== null ? domBlockBottom : contentTopOffset + lastLine.bottom / cmScale - 4;
+        const bottomScreen = coords ? coords.bottom : (nodeTop + (contentTopOffset + firstLine.bottom / cmScale) * nodeScale);
+        const anchorOffsetY = Math.max(12, Math.min(node.height - 12, (bottomScreen - nodeTop) / nodeScale));
+        const blockHeight = Math.max(20, Math.min(node.height - 4, rawBottom) - blockTop);
+        return { blockTop, anchorOffsetY, blockHeight };
       } catch (e) {
       }
     }
+    const ratioTop = block.startLine / Math.max(1, totalLines);
     const ratio = (block.startLine + 0.8) / Math.max(1, totalLines);
+    const blockTop = Math.max(4, 12 + ratioTop * Math.max(24, node.height - 24));
     const anchorOffsetY = Math.max(16, Math.min(node.height - 16, ratio * node.height));
-    const blockHeight = Math.max(20, ((block.endLine - block.startLine + 1) / Math.max(1, totalLines)) * node.height);
-    return { anchorOffsetY, blockHeight };
+    const blockHeight = Math.max(20, ((block.endLine - block.startLine + 1) / Math.max(1, totalLines)) * Math.max(24, node.height - 24));
+    return { blockTop, anchorOffsetY, blockHeight };
   }
   createAnnotationCard(parent, block, measured) {
     const canvas = parent.canvas;
     const { defaultWidth, minHeight } = getCardSizeRules(canvas);
     const spacing = this.plugin.settings.getSetting("mindmapChildNodeSpacing") || 100;
+    const cardHeight = Math.max(24, Math.round(Number.isFinite(measured.blockHeight) ? measured.blockHeight : minHeight));
+    const cardY = Number.isFinite(measured.blockTop) ? parent.y + measured.blockTop : parent.y + measured.anchorOffsetY - cardHeight / 2;
     const pos = {
       x: parent.x + parent.width + spacing,
-      y: parent.y + measured.anchorOffsetY - minHeight / 2
+      y: cardY
     };
     if (parent.isEditing) parent.setIsEditing(false);
     const created = canvas.createTextNode({
       pos,
       skipGridAlignment: true,
-      size: { width: defaultWidth, height: minHeight },
+      size: { width: defaultWidth, height: cardHeight },
       text: "",
       focus: true,
       save: true
@@ -31613,6 +31764,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       annotationAnchor: true,
       anchorBlockIndex: block.index,
       anchorTextFingerprint: block.fingerprint,
+      anchorTop: Number.isFinite(measured.blockTop) ? measured.blockTop : Math.max(0, measured.anchorOffsetY - 14),
       anchorOffsetY: measured.anchorOffsetY,
       anchorHeight: measured.blockHeight,
       deltaY: child.y - (parent.y + measured.anchorOffsetY)
@@ -31690,7 +31842,8 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     try {
       const rawText = parentNode.getData().text || "";
       const totalLines = rawText.split(/\r\n?|\n/).length;
-      const blocks = parseParagraphBlocks(rawText);
+      const blocks = parseAllSegments(rawText);
+      const measuredBySeg = new Map(this.measureAllSegments(parentNode, blocks).map((m) => [m.seg, m]));
       for (const edge of annotated) {
         const data = edge.getData();
         const attrs = { ...data.styleAttributes };
@@ -31709,7 +31862,12 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
           edge.render();
           continue;
         }
-        const measured = this.measureBlock(parentNode, matched, totalLines);
+        const matchedItem = measuredBySeg.get(matched);
+        const measured = matchedItem ? {
+          blockTop: matchedItem.top,
+          anchorOffsetY: matchedItem.anchorOffsetY,
+          blockHeight: matchedItem.blockHeight
+        } : this.measureBlock(parentNode, matched, totalLines);
         const oldOffsetY = Number.isFinite(attrs.anchorOffsetY) ? attrs.anchorOffsetY : measured.anchorOffsetY;
         const diff = measured.anchorOffsetY - oldOffsetY;
         if (Math.abs(diff) > 0.5 && edge.to && edge.to.node) {
@@ -31721,12 +31879,14 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
             ...attrs,
             anchorBlockIndex: matched.index,
             anchorTextFingerprint: matched.fingerprint,
+            anchorTop: Number.isFinite(measured.blockTop) ? measured.blockTop : Math.max(0, measured.anchorOffsetY - 14),
             anchorOffsetY: measured.anchorOffsetY,
             anchorHeight: measured.blockHeight
           }
         });
         edge.render();
       }
+      this.refreshNodeAnchorBars(parentNode);
     } finally {
       this.syncingNodes.delete(parentNode);
     }
@@ -34095,6 +34255,236 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
         const outPath = `${dumpDir}/cm-readonly-vs-edit-${stamp}-${String(node.id || "card").slice(0, 8)}.json`;
         await this.app.vault.adapter.write(outPath, JSON.stringify(payload, null, 2));
         new import_obsidian53.Notice(`已导出只读CM6 vs 编辑对比 (${changedLines.length} 条记录) 到 ${outPath}`);
+      }
+    });
+    this.addCommand({
+      id: "debug-dump-segment-measure",
+      name: () => "调试：抓拍卡片段落选区测量详情",
+      callback: async () => {
+        var _a, _b, _c, _d, _e;
+        const view = (_a = this.app.workspace.getActiveViewOfType(import_obsidian53.ItemView)) != null ? _a : null;
+        const canvas = (_b = view == null ? void 0 : view.canvas) != null ? _b : this.getCanvases()[0];
+        if (!canvas) {
+          new import_obsidian53.Notice("未找到活动画布");
+          return;
+        }
+        let node = null;
+        for (const n of canvas.nodes.values()) {
+          if (n.nodeEl && n.nodeEl.querySelector(":scope > .ce-paragraph-segment-layer")) {
+            node = n;
+            break;
+          }
+        }
+        if (!node) {
+          for (const n of canvas.nodes.values()) {
+            if (n.getData().type === "text" && n.nodeEl && n.nodeEl.isConnected && n.nodeEl.matches(":hover")) {
+              node = n;
+              break;
+            }
+          }
+        }
+        if (!node && canvas.selection && canvas.selection.size > 0) {
+          for (const item of canvas.selection) {
+            if (item && typeof item.getData === "function" && item.getData().type === "text") {
+              node = item;
+              break;
+            }
+          }
+        }
+        if (!node || !node.nodeEl) {
+          new import_obsidian53.Notice("请先悬停或选中文本卡片（或先开启链接卡片标注）再运行");
+          return;
+        }
+        const win = node.nodeEl.ownerDocument.defaultView || window;
+        const text = (_c = node.getData().text) != null ? _c : "";
+        const totalLines = Math.max(1, text.split(/\r\n?|\n/).length);
+        const segments = parseAllSegments(text);
+        if (segments.length === 0) {
+          segments.push({ index: 0, isBlank: true, startLine: 0, endLine: 0, startOffset: 0, endOffset: 0, firstLineEndOffset: 0, isTable: false, text: "", fingerprint: "" });
+        }
+        const parentRect = node.nodeEl.getBoundingClientRect();
+        const scaleFromRect = parentRect && node.height > 0 ? parentRect.height / node.height : null;
+        const scaleZoom = Math.pow(2, canvas.zoom);
+        const scaleTZoom = Math.pow(2, canvas.tZoom);
+        const scale = scaleFromRect || scaleTZoom || scaleZoom;
+
+        const existingLayer = node.nodeEl.querySelector(":scope > .ce-paragraph-segment-layer");
+        const existingOverlays = existingLayer ? Array.from(existingLayer.querySelectorAll(".ce-paragraph-segment-overlay")).map((el, idx) => {
+          const r = el.getBoundingClientRect();
+          return {
+            idx,
+            styleTop: el.style.top,
+            styleHeight: el.style.height,
+            rectTopInNode: +((r.top - parentRect.top) / scale).toFixed(2),
+            rectHeightInNode: +(r.height / scale).toFixed(2)
+          };
+        }) : [];
+
+        const editCm = (_e = (_d = node.child) == null ? void 0 : _d.editMode) == null ? void 0 : _e.cm;
+        const persistentCm = persistentCardEditors.get(node);
+        const hasReadyClass = node.nodeEl.classList.contains("ce-card-cm-preview-ready");
+        const activeCm = editCm || (persistentCm && (hasReadyClass || node.isEditing) ? persistentCm : null);
+
+        let cmPathInfo = { available: false };
+        if (activeCm && activeCm.dom && activeCm.dom.isConnected && activeCm.contentDOM) {
+          const domRect = activeCm.dom.getBoundingClientRect();
+          const contentRect = activeCm.contentDOM.getBoundingClientRect();
+          const iframeEl = activeCm.dom.ownerDocument !== node.nodeEl.ownerDocument ? node.nodeEl.querySelector("iframe.embed-iframe") : null;
+          const contentTopOffset = iframeEl ? (iframeEl.getBoundingClientRect().top - parentRect.top) / scale + contentRect.top : (contentRect.top - parentRect.top) / scale;
+          const docLen = activeCm.state.doc.length;
+          cmPathInfo = {
+            available: true,
+            usedSource: editCm ? "editMode.cm" : "persistentCardEditors",
+            domHeight: +domRect.height.toFixed(2),
+            contentTopOffset: +contentTopOffset.toFixed(2),
+            blocks: segments.map((seg) => {
+              const b1 = activeCm.lineBlockAt(Math.min(seg.startOffset, docLen));
+              const b2 = activeCm.lineBlockAt(Math.min(seg.endOffset, docLen));
+              return {
+                idx: seg.index,
+                rawTop: +(contentTopOffset + b1.top).toFixed(2),
+                rawBottom: +(contentTopOffset + b2.bottom - 4).toFixed(2),
+                firstLineTop: +b1.top.toFixed(2),
+                lastLineBottom: +b2.bottom.toFixed(2)
+              };
+            })
+          };
+        }
+
+        const cmContent = node.nodeEl.querySelector(".cm-content");
+        const cmLinesCount = cmContent ? Array.from(cmContent.children).filter((el) => el.classList.contains("cm-line")).length : 0;
+
+        const doc = node.nodeEl.ownerDocument;
+        const previewView = node.nodeEl.querySelector(".markdown-preview-view");
+        const previewSizer = node.nodeEl.querySelector(".markdown-preview-sizer");
+        const pvStyle = previewView ? win.getComputedStyle(previewView) : null;
+        const sizerStyle = previewSizer ? win.getComputedStyle(previewSizer) : null;
+        const rawEls = Array.from(node.nodeEl.querySelectorAll(".markdown-preview-view p, .markdown-preview-view h1, .markdown-preview-view h2, .markdown-preview-view h3, .markdown-preview-view h4, .markdown-preview-view h5, .markdown-preview-view h6, .markdown-preview-view li, .markdown-preview-view table, .markdown-preview-view blockquote, .markdown-preview-view pre, .markdown-preview-view hr"));
+        const renderedEls = rawEls.filter((el) => {
+          const parentBlock = el.parentElement ? el.parentElement.closest("li, blockquote, table, pre") : null;
+          if (parentBlock && parentBlock !== el && !(el.matches("li") && parentBlock.matches("li"))) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.height > 0 && (el.textContent.trim().length > 0 || el.matches("table, hr, img"));
+        });
+        const renderedDetail = renderedEls.map((el, idx) => {
+          const directP = el.matches("li") ? el.querySelector(":scope > p") : null;
+          const target = directP || el;
+          const targetRect = target.getBoundingClientRect();
+          let rangeRect = null;
+          try {
+            const range = doc.createRange();
+            if (el.matches("li") && !directP) {
+              const nestedList = el.querySelector(":scope > ul, :scope > ol");
+              if (nestedList) {
+                range.setStart(el, 0);
+                range.setEndBefore(nestedList);
+              } else range.selectNodeContents(target);
+            } else range.selectNodeContents(target);
+            const tr = range.getBoundingClientRect();
+            rangeRect = { top: +((tr.top - parentRect.top) / scale).toFixed(2), height: +(tr.height / scale).toFixed(2), rawScreenTop: +tr.top.toFixed(2), rawScreenHeight: +tr.height.toFixed(2) };
+          } catch (e) {}
+          return {
+            idx,
+            tag: el.tagName.toLowerCase(),
+            text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 35),
+            targetRect: { top: +((targetRect.top - parentRect.top) / scale).toFixed(2), height: +(targetRect.height / scale).toFixed(2), rawScreenHeight: +targetRect.height.toFixed(2) },
+            rangeRect
+          };
+        });
+
+        const stripPrefix = (s) => s.replace(/^\s*(?:[-+*]\s+\[[ xX]\]\s*|[-+*]\s+|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "").replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/[*_~`=]+/g, "").trim().slice(0, 10);
+        const nonBlankSegs = segments.filter((s) => !s.isBlank);
+        let elIdx = 0;
+        const matchTrace = nonBlankSegs.map((seg) => {
+          const segLines = seg.text.split("\n");
+          const firstKey = stripPrefix(segLines[0] || "");
+          const lastKey = segLines.length > 1 && !seg.isTable ? stripPrefix(segLines[segLines.length - 1] || "") : "";
+          let matchedIdx = -1;
+          for (let j = elIdx; j < renderedEls.length; j++) {
+            const elText = renderedEls[j].textContent.trim();
+            if (!firstKey || elText.includes(firstKey) || firstKey.includes(elText.slice(0, 10))) {
+              matchedIdx = j;
+              break;
+            }
+          }
+          let endIdx = matchedIdx;
+          if (matchedIdx !== -1 && lastKey) {
+            for (let j = matchedIdx + 1; j < renderedEls.length; j++) {
+              const elText = renderedEls[j].textContent.trim();
+              if (elText.includes(lastKey) || lastKey.includes(elText.slice(0, 10))) {
+                endIdx = j;
+                break;
+              }
+            }
+          }
+          if (matchedIdx !== -1) elIdx = endIdx + 1;
+          return { segIdx: seg.index, startLine: seg.startLine, endLine: seg.endLine, firstKey, lastKey, matchedIdx, endIdx };
+        });
+
+        const paraExt = this.canvasExtensions.find((ext) => ext instanceof ParagraphAnnotationCanvasExtension);
+        const actualMeasured = paraExt ? paraExt.measureAllSegments(node, segments).map((m) => ({
+          segIdx: m.seg.index,
+          startLine: m.seg.startLine,
+          endLine: m.seg.endLine,
+          top: +m.top.toFixed(2),
+          height: +m.height.toFixed(2),
+          text: m.seg.text.slice(0, 35)
+        })) : [];
+
+        const payload = {
+          capturedAt: new Date().toISOString(),
+          nodeId: node.id,
+          zoom: {
+            canvasZoom: canvas.zoom,
+            canvasTZoom: canvas.tZoom,
+            scaleZoom: +scaleZoom.toFixed(4),
+            scaleTZoom: +scaleTZoom.toFixed(4),
+            scaleFromRect: scaleFromRect ? +scaleFromRect.toFixed(4) : null,
+            zoomMultiplierVar: win.getComputedStyle(canvas.wrapperEl).getPropertyValue("--zoom-multiplier") || "",
+            wrapperZoomClass: canvas.wrapperEl.className
+          },
+          nodeBox: {
+            nodeWidth: node.width,
+            nodeHeight: node.height,
+            offsetHeight: node.nodeEl.offsetHeight,
+            parentRect: { top: +parentRect.top.toFixed(2), left: +parentRect.left.toFixed(2), width: +parentRect.width.toFixed(2), height: +parentRect.height.toFixed(2) },
+            nodeClasses: node.nodeEl.className,
+            isEditing: Boolean(node.isEditing),
+            hasReadyClass,
+            hasPersistentCm: Boolean(persistentCm),
+            hasEditCm: Boolean(editCm)
+          },
+          segmentsCount: segments.length,
+          nonBlankSegsCount: nonBlankSegs.length,
+          totalLines,
+          cmLinesDomCount: cmLinesCount,
+          renderedElsCount: renderedEls.length,
+          previewContainer: {
+            previewRect: previewView ? previewView.getBoundingClientRect() : null,
+            previewTransform: pvStyle ? pvStyle.transform : null,
+            previewZoom: pvStyle ? pvStyle.zoom : null,
+            previewFontSize: pvStyle ? pvStyle.fontSize : null,
+            sizerRect: previewSizer ? previewSizer.getBoundingClientRect() : null,
+            sizerTransform: sizerStyle ? sizerStyle.transform : null
+          },
+          existingOverlaysOnScreen: existingOverlays,
+          actualMeasuredReturned: actualMeasured,
+          cmPathInfo,
+          matchTrace,
+          renderedElsDetail: renderedDetail,
+          markdownText: text
+        };
+
+        const dumpDir = this.app.vault.configDir + "/plugins/thoughtnote-canvas/debug-dumps";
+        try {
+          if (!await this.app.vault.adapter.exists(dumpDir)) await this.app.vault.adapter.mkdir(dumpDir);
+        } catch (e) {}
+        const dNow = new Date();
+        const pad2 = (v) => String(v).padStart(2, "0");
+        const stamp = `${dNow.getFullYear()}${pad2(dNow.getMonth() + 1)}${pad2(dNow.getDate())}-${pad2(dNow.getHours())}${pad2(dNow.getMinutes())}${pad2(dNow.getSeconds())}`;
+        const outPath = `${dumpDir}/segment-measure-${stamp}-${String(node.id || "card").slice(0, 8)}.json`;
+        await this.app.vault.adapter.write(outPath, JSON.stringify(payload, null, 2));
+        new import_obsidian53.Notice(`已导出段落选区详情 (${actualMeasured.length} 段) 到 ${outPath}`);
       }
     });
     this.windowsManager = new WindowsManager(this);
