@@ -609,18 +609,51 @@
   font-family: var(--font-text);
   line-height: var(--line-height-normal);
   --ce-preview-body-line-height: 1lh;
+  justify-content: flex-start !important;
+  padding-block: 0 !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view::before {
+  flex: 0 0 auto !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view .ce-card-preview-indent {
   white-space: pre-wrap;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-p:has(+ .el-p) > p {
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr) {
+  display: flow-root;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr) > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, hr) {
+  margin-block: 0;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-blockquote, .el-pre, .el-hr) > :is(p, h1, h2, h3, h4, h5, h6, blockquote, pre, hr),
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-ul, .el-ol) > p.ce-card-continuation {
+  margin-block-end: 0.45lh;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :last-child > :last-child {
   margin-block-end: 0;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-p + .el-p > p {
-  margin-block-start: 1lh;
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-ul, .el-ol) > :is(ul, ol) > li > p {
+  margin-block: 0;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section li > :is(ul, ol) {
+  margin-block: 0;
+  padding-block-start: 1.1px;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table,
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
+  line-height: var(--line-height-normal);
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section [data-ce-has-gap="true"] {
+  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-gap-lines, 1) * 1.45) !important;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-table)) {
   padding-block-end: 1lh;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ .el-p > p[data-ce-has-gap="true"]) {
+  padding-block-end: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-table)) > table {
   margin-block-end: 0;
@@ -631,15 +664,11 @@
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table + :is(.el-p, .el-table) > :is(p, table) {
   margin-block-start: 0;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6):has(+ .el-table > table[data-ce-table-gap-lines]) > :is(p, h1, h2, h3, h4, h5, h6) {
-  margin-block-end: 0;
-}
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ .el-table > table[data-ce-table-gap-lines]) {
   padding-block-end: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table[data-ce-table-gap-lines] {
-  --ce-table-gap-lines: attr(data-ce-table-gap-lines type(<number>), 1);
-  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-table-gap-lines) + var(--size-4-2));
+  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-table-gap-lines, 1) * 1.45);
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view > .cm-editor > .cm-scroller {
   font-family: var(--ce-card-font, var(--font-text));
@@ -649,6 +678,14 @@
   font-family: var(--ce-card-font, var(--font-text)) !important;
   font-size: var(--ce-card-font-size, var(--font-text-size)) !important;
   line-height: var(--ce-card-line-height, var(--line-height-normal)) !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child),
+.canvas-node-iframe-body .mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+  padding-bottom: 0.45lh;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view > .cm-editor > .cm-scroller::before,
+.canvas-node-iframe-body .mod-inside-iframe > .cm-editor > .cm-scroller::before {
+  flex: 0 0 auto !important;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content.cm-lineWrapping {
   white-space: pre-wrap;
@@ -691,8 +728,33 @@
 .canvas-node.ce-card-persistent-editor-readonly :is(iframe.embed-iframe.is-controlled, .ce-card-persistent-editor-inline) {
   pointer-events: none;
 }
-.ce-card-direct-cm-active .canvas-node.ce-card-direct-cm .canvas-node-content.markdown-embed > .markdown-embed-content:first-child {
+.ce-card-direct-cm-active:not(.ce-cm-pending-html) .canvas-node.ce-card-direct-cm .canvas-node-content.markdown-embed > .markdown-embed-content:first-child,
+.ce-card-direct-cm-active.ce-cm-pending-html .canvas-node.ce-card-direct-cm:is(.ce-card-cm-preview-ready, .is-editing) .canvas-node-content.markdown-embed > .markdown-embed-content:first-child {
   visibility: hidden !important;
+}
+.ce-card-direct-cm-active.ce-cm-pending-html .canvas-node.ce-card-direct-cm.ce-card-persistent-editor:not(.ce-card-cm-preview-ready, .is-editing) > .canvas-node-container > .canvas-node-content.markdown-embed > .markdown-embed-content:first-child {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ce-card-direct-cm-active.ce-cm-placeholder-enabled .canvas-node.ce-card-direct-cm.ce-has-text-placeholder:not(.ce-card-cm-preview-ready, .is-editing) > .canvas-node-container > .canvas-node-content {
+  position: relative;
+}
+.ce-card-direct-cm-active.ce-cm-placeholder-enabled .canvas-node.ce-card-direct-cm.ce-has-text-placeholder:not(.ce-card-cm-preview-ready, .is-editing) > .canvas-node-container > .canvas-node-content::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  height: var(--ce-placeholder-h, 22px);
+  max-height: calc(100% - 32px);
+  pointer-events: none;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(128, 128, 128, 0.16) 0 11px,
+    transparent 11px 28px
+  );
 }
 .canvas-node-content > .ce-card-measure-inline-editor {
   visibility: hidden;
@@ -712,6 +774,11 @@
   display: block;
   min-height: min(var(--canvas-node-height) * 0.1 - 3px, var(--size-4-4));
   max-height: var(--size-4-4);
+}
+.canvas-node .ce-card-persistent-editor-inline > .cm-editor > .cm-scroller::before {
+  flex: 0 0 auto;
+}
+.canvas-node .ce-card-persistent-editor-inline > .cm-editor > .cm-scroller::after {
   flex: 1 1 0;
 }
 .canvas-node .ce-card-persistent-editor-inline > .cm-editor > .cm-scroller > .cm-sizer {
@@ -3629,8 +3696,7 @@ button.ce-branch-button[data-side=bottom] {
   fill: none !important;
   stroke: #80397B !important;
 }
-g.ce-annotation-edge > path:not(.canvas-display-path):not(.canvas-interaction-path),
-g.ce-annotation-edge > polygon {
+.ce-annotation-edge :is(path:not(.canvas-display-path):not(.canvas-interaction-path), polygon) {
   stroke: #80397B !important;
   fill: #80397B !important;
 }
@@ -3643,8 +3709,7 @@ g.ce-annotation-edge > polygon {
   stroke-dasharray: calc(8px * var(--ce-screen-scale, 1)) calc(6px * var(--ce-screen-scale, 1)) !important;
   animation: ce-edge-upward-flow 0.9s linear infinite;
 }
-g.ce-edge-upward-highlight > path:not(.canvas-display-path):not(.canvas-interaction-path),
-g.ce-edge-upward-highlight > polygon {
+.ce-edge-upward-highlight :is(path:not(.canvas-display-path):not(.canvas-interaction-path), polygon) {
   stroke: #14A36A !important;
   fill: #14A36A !important;
 }
@@ -3809,8 +3874,7 @@ g.ce-edge-upward-highlight > polygon {
 .theme-dark .canvas-edges g.ce-annotation-edge path.canvas-display-path {
   stroke: #C06BB8 !important;
 }
-.theme-dark g.ce-annotation-edge > path:not(.canvas-display-path):not(.canvas-interaction-path),
-.theme-dark g.ce-annotation-edge > polygon {
+.theme-dark .ce-annotation-edge :is(path:not(.canvas-display-path):not(.canvas-interaction-path), polygon) {
   stroke: #C06BB8 !important;
   fill: #C06BB8 !important;
 }
@@ -3826,6 +3890,13 @@ g.ce-edge-upward-highlight > polygon {
 .theme-dark .canvas-node.ce-annotation-target-hover .canvas-node-container {
   border-color: #C06BB8 !important;
   box-shadow: 0 0 0 1.5px #C06BB8 !important;
+}
+.theme-dark .ce-card-direct-cm-active.ce-cm-placeholder-enabled .canvas-node.ce-card-direct-cm.ce-has-text-placeholder:not(.ce-card-cm-preview-ready, .is-editing) > .canvas-node-container > .canvas-node-content::before {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0 11px,
+    transparent 11px 28px
+  );
 }
 .ce-recommended-plugins {
   margin-top: 20px;

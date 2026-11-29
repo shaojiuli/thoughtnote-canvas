@@ -1,2 +1,5 @@
 data.json
 .DS_Store
+debug-tools/
+debug-dumps/
+debug-card-style-dump.json

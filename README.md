@@ -19,9 +19,12 @@ Key Highlights:
    - Green `+` branch buttons on left/right/bottom card sides with independent multi-level folding for right and bottom branches.
    - Full keyboard workflow on single-selected cards: `Tab` (child right), `Enter` (sibling below), `Ctrl+→/←` (demote into previous sibling / promote up), `Ctrl+↑/↓` (swap sibling order by canvas position), and `Alt+Arrow` (navigate across cards).
 
-4. **OneNote-Style Writing, Zero-Jump Loading & Canvas Search**
+4. **OneNote-Style Writing, Three-Tier Zoom Rendering & Canvas Search**
    - Hover-to-select, click-anywhere-to-edit, drag-to-resize table column widths, double-click grip/right-border auto-fit, and clean Markdown/table pasting onto blank canvas areas.
-   - **Zero Layout Jump**: Viewport-aware read-only CodeMirror preloading prevents **any layout jumping when loading the canvas or entering edit mode** (only a brief blank wait on initial load, then reusing the same editor instance seamlessly).
+   - **Three-Tier Zoom Rendering** (with *Read-only CodeMirror preview (experimental)* enabled, configured via *Zoom threshold* default `0.4` and *Read-only CodeMirror zoom threshold* default `0.7`):
+     1. **Overview Tier (`zoom < 0.4`)**: Renders lightweight wrapped text overviews with direct left-click card dragging and releases parked read-only CodeMirror editors; double-click editing remains allowed.
+     2. **Mid-Zoom HTML-First Tier (`0.4 <= zoom < 0.7`)**: Renders and preloads (`0.4×` margin) native **HTML** without progressively mounting read-only CodeMirror during pan/hover. CodeMirror is mounted on demand only when **left-clicking a card to edit**, and only the **1 most recently edited card** stays cached as read-only CodeMirror after exiting edit (released back to HTML when editing another card, panning out of view, or zooming `< 0.4`), keeping pan/zoom overhead minimal.
+     3. **High-Zoom Edit-First Tier (`zoom >= 0.7`)**: Keeps temporary HTML fallback + margin preload while panning, then progressively mounts visible cards as **read-only CodeMirror previews** once idle (1 editor per frame, LRU cap 24), reusing the same editor instance on click for zero layout jump.
    - **Integrated Canvas Search**: Press `Ctrl+F` on the canvas to open built-in Find & Replace with scrollable match previews and jump-to-highlight navigation.
 
 ---
@@ -31,7 +34,7 @@ Key Highlights:
 | Tab | Allocated Features |
 | --- | --- |
 | **Basic** | Language, double-click card creation type, paste alignment, default card fonts, and collapsible companion plugins list (`Flexplorer`, `Hider`, `Open in New Tab`). |
-| **Canvas** | Zoom overview threshold & display, status/word-count/size badges, canvas toolbar & zoom scaling, square grid, and batch split/merge tools. |
+| **Canvas** | Overview zoom threshold (`0.4`), read-only CodeMirror zoom threshold (`0.7`) & overview styling, status/word-count/size badges, canvas toolbar & zoom scaling, square grid, and batch split/merge tools. |
 | **Cards** | Default card dimensions, hover/smooth editing, read-only CodeMirror preview & table widths, granular toggles for card/editor context menus & editor toolbar, auto-resize, node styles, and collapsible groups. |
 | **Edges** | Granular toggles for the edge context menu, line width/path/arrowhead styles, floating & flip edges, and edge highlight/selection. |
 | **Mindmap** | Branch buttons & spacing, default child edge style (Mindmap / Free edge), paragraph annotation cards, hover order tooltip, arrow-follows-line direction, and iThoughts keyboard movement. |

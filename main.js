@@ -517,6 +517,8 @@ var en = {
   "settings.general.anchorDoubleClickTextCard.description": "Place the first editable line near the pointer when creating a text card by double-clicking empty canvas space. Turn off to center the card on the click.",
   "settings.general.squareCanvasGrid.label": "Square grid background",
   "settings.general.squareCanvasGrid.description": "Draw a fine square grid on the canvas. Turn off to return to the Obsidian dot pattern.",
+  "settings.general.canvasHtmlPreviewOnly.label": "Use HTML preview until clicked",
+  "settings.general.canvasHtmlPreviewOnly.description": "Render cards with lightweight HTML preview by default and switch to CodeMirror only when clicked to edit, to compare load and drag performance.",
   "settings.general.alignNewNodesToGrid.label": "Snap new nodes to grid",
   "settings.general.alignNewNodesToGrid.description": "When enabled, new nodes are automatically snapped to the grid.",
   "settings.general.textCardHeadingEnabled.label": "Card heading",
@@ -664,6 +666,11 @@ var en = {
   "settings.cardCodeMirrorPreviewScope.description": "Visible area only loads cards as you pan and releases them when they leave the viewport. Whole canvas loads visible cards first, then preloads offscreen cards in batches.",
   "settings.cardCodeMirrorPreviewScope.whole": "Whole canvas",
   "settings.cardCodeMirrorPreviewScope.viewport": "Visible area only",
+  "settings.cardCodeMirrorPendingMode.label": "Unmounted card fallback display",
+  "settings.cardCodeMirrorPendingMode.description": "What to show while panning to cards before read-only CodeMirror finishes mounting: lightweight striped placeholder (lowest overhead), temporary native HTML preview (no blank frame), or blank.",
+  "settings.cardCodeMirrorPendingMode.placeholder": "Striped text placeholder (lowest overhead)",
+  "settings.cardCodeMirrorPendingMode.html": "Temporary HTML preview (no blank frame)",
+  "settings.cardCodeMirrorPendingMode.blank": "Blank until ready",
   "settings.stableCardSpacingEnabled.description": "Use the same body font and line height in text cards, and preserve leading indentation and repeated spaces in preview paragraphs. Reduce the first heading inset while editing.",
   "settings.previewTableBorderZoomPercent.label": "Preview table border snapping zoom (%)",
   "settings.previewTableBorderZoomPercent.description": "Preview table borders snap to screen pixels once the canvas settles at this zoom level. The default is 200%. Native borders are used during zoom and at other levels.",
@@ -703,6 +710,8 @@ var en = {
   "settings.overviewModeFeatureEnabled.description": "When zoomed out, text cards show their opening content, wrapped and clipped to the card size. Group labels can counter-scale.",
   "settings.overviewModeFeatureEnabled.overviewModeZoomThreshold.label": "Zoom threshold",
   "settings.overviewModeFeatureEnabled.overviewModeZoomThreshold.description": "Overview mode is entered when the canvas zoom drops below this value (default 0.4, i.e. 40%).",
+  "settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.label": "Read-only CodeMirror zoom threshold",
+  "settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.description": "When 'Read-only CodeMirror preview (experimental)' is enabled, auto-mounting read-only CodeMirror starts at this zoom (default 0.7, i.e. 70%, never below 'Zoom threshold'). Between the two thresholds, cards show and preload HTML and only load CodeMirror on left-click edit (keeping 1 recent card).",
   "settings.overviewModeFeatureEnabled.overviewModeDirectLeftDrag.label": "Direct left-click drag in overview",
   "settings.overviewModeFeatureEnabled.overviewModeDirectLeftDrag.description": "Note: When below the zoom threshold (overview mode), allow dragging cards directly with left-click without using the top-right grip handle.",
   "settings.overviewModeFeatureEnabled.overviewModeFileNodeTitle.label": "File card overview content",
@@ -1022,6 +1031,8 @@ var zhCn = {
   "settings.general.edgeMenuStyles.label": "\u663E\u793A\u8FDE\u7EBF\u6837\u5F0F\u5B50\u83DC\u5355",
   "settings.general.edgeMenuStyles.description": "\u5728\u8FDE\u7EBF\u53F3\u952E\u83DC\u5355\u4E2D\u663E\u793A\u7C97\u7EC6\u3001\u8DEF\u5F84\u6837\u5F0F\u3001\u7BAD\u5934\u6837\u5F0F\u4E0E\u8FDE\u7EBF\u8D70\u5411\u3002",
   "settings.general.edgeMenuCleanOrder.label": "\u9690\u85CF\u201C\u8DDF\u968F\u8FDE\u63A5\u201D\u5E76\u5C06\u201C\u79FB\u9664\u201D\u7F6E\u5E95",
+  "settings.general.canvasHtmlPreviewOnly.label": "\u5E73\u65F6\u4F7F\u7528 HTML \u9884\u89C8\uFF08\u70B9\u51FB\u518D\u8FDB\u5165\u7F16\u8F91\uFF09",
+  "settings.general.canvasHtmlPreviewOnly.description": "\u5F00\u542F\u540E\uFF0C\u753B\u5E03\u5E73\u65F6\u4F7F\u7528\u8F7B\u91CF HTML \u6E32\u67D3\u5361\u7247\uFF0C\u70B9\u51FB\u6B63\u6587\u65F6\u518D\u8FDB\u5165 CodeMirror \u7F16\u8F91\u6A21\u5F0F\uFF0C\u53EF\u7528\u4E8E\u5BF9\u6BD4\u753B\u5E03\u52A0\u8F7D\u4E0E\u62D6\u52A8\u6027\u80FD\u3002",
   "settings.general.edgeMenuCleanOrder.description": "\u79FB\u9664\u91CD\u590D\u7684\u201C\u8DDF\u968F\u8FDE\u63A5\u201D\u9879\uFF0C\u5E76\u5C06\u201C\u79FB\u9664\u201D\u9009\u9879\u653E\u5728\u8FDE\u7EBF\u53F3\u952E\u83DC\u5355\u6700\u5E95\u90E8\u3002",
   "settings.general.nodeTypeOnDoubleClick.label": "\u53CC\u51FB\u521B\u5EFA\u7684\u8282\u70B9\u7C7B\u578B",
   "settings.general.nodeTypeOnDoubleClick.description": "\u5728\u753B\u5E03\u4E0A\u53CC\u51FB\u65F6\u521B\u5EFA\u7684\u8282\u70B9\u7C7B\u578B\u3002\u9009\u62E9\u300C\u539F\u751F\u300D\u5219\u4E0D\u62E6\u622A\uFF0C\u4F7F\u7528 Obsidian \u9ED8\u8BA4\u884C\u4E3A\u3002",
@@ -1179,6 +1190,11 @@ var zhCn = {
   "settings.cardCodeMirrorPreviewScope.description": "\u4EC5\u53EF\u89C1\u8303\u56F4\u968F\u5E73\u79FB\u52A0\u8F7D\u5361\u7247\uFF0C\u79FB\u51FA\u89C6\u91CE\u540E\u91CA\u653E\u3002\u6574\u5F20\u767D\u677F\u4F18\u5148\u52A0\u8F7D\u53EF\u89C1\u5361\u7247\uFF0C\u518D\u5206\u6279\u9884\u52A0\u8F7D\u5C4F\u5E55\u5916\u5361\u7247\u3002",
   "settings.cardCodeMirrorPreviewScope.whole": "\u6574\u5F20\u767D\u677F",
   "settings.cardCodeMirrorPreviewScope.viewport": "\u4EC5\u53EF\u89C1\u8303\u56F4",
+  "settings.cardCodeMirrorPendingMode.label": "\u672A\u5C31\u7EEA\u5361\u7247\u5360\u4F4D\u65B9\u5F0F",
+  "settings.cardCodeMirrorPendingMode.description": "\u62D6\u52A8\u770B\u5230\u5C1A\u672A\u6302\u8F7D只读 CodeMirror \u7684\u65B0\u5361\u7247\u65F6\u7684\u8FC7\u6E21\u663E\u793A\u65B9\u5F0F\uFF1A\u6781\u4F4E\u5F00\u9500\u6761\u7EB9\u5360\u4F4D\u3001\u6682\u65F6\u663E\u793A HTML \u6E32\u67D3\u7ED3\u679C\u6216\u4FDD\u6301\u7A7A\u767D\u3002",
+  "settings.cardCodeMirrorPendingMode.placeholder": "\u8F7B\u91CF\u6761\u7EB9\u5360\u4F4D\u7B26\uFF08\u6781\u4F4E\u5F00\u9500\uFF09",
+  "settings.cardCodeMirrorPendingMode.html": "\u6682\u65F6\u663E\u793A HTML \u6E32\u67D3\u7ED3\u679C\uFF08\u65E0\u7A7A\u767D\u8FC7\u6E21\uFF09",
+  "settings.cardCodeMirrorPendingMode.blank": "\u4FDD\u6301\u7A7A\u767D\u76F4\u5230\u5C31\u7EEA",
   "settings.stableCardSpacingEnabled.description": "\u7EDF\u4E00\u6587\u672C\u5361\u7247\u7684\u6B63\u6587\u5B57\u4F53\u3001\u884C\u9AD8\u548C\u6BB5\u843D\u95F4\u8DDD\u3002\u9884\u89C8\u4FDD\u7559\u666E\u901A\u6BB5\u843D\u7684\u884C\u9996\u7F29\u8FDB\u548C\u8FDE\u7EED\u7A7A\u683C\uFF0C\u51CF\u5C11\u9996\u884C\u6807\u9898\u7684\u989D\u5916\u4E0A\u8FB9\u8DDD\u3002",
   "settings.previewTableBorderZoomPercent.label": "\u9884\u89C8\u8868\u683C\u8FB9\u6846\u5BF9\u9F50\u500D\u7387\uFF08%\uFF09",
   "settings.previewTableBorderZoomPercent.description": "\u753B\u5E03\u505C\u5728\u6240\u8BBE\u500D\u7387\u65F6\uFF0C\u9884\u89C8\u8868\u683C\u7684\u8FB9\u7EBF\u5BF9\u9F50\u5C4F\u5E55\u50CF\u7D20\u3002\u9ED8\u8BA4 200%\u3002\u7F29\u653E\u8FC7\u7A0B\u4E2D\u548C\u5176\u4ED6\u500D\u7387\u4F7F\u7528\u539F\u751F\u8FB9\u6846\u3002",
@@ -1218,6 +1234,8 @@ var zhCn = {
   "settings.overviewModeFeatureEnabled.description": "\u7F29\u5C0F\u753B\u5E03\u65F6\uFF0C\u6587\u672C\u5361\u7247\u4ECE\u9876\u90E8\u663E\u793A\u6B63\u6587\u5F00\u5934\u3002\u6982\u89C8\u6839\u636E\u5361\u7247\u5BBD\u9AD8\u6362\u884C\u548C\u622A\u65AD\uFF0C\u5206\u7EC4\u6807\u7B7E\u53EF\u53CD\u5411\u7F29\u653E\u3002",
   "settings.overviewModeFeatureEnabled.overviewModeZoomThreshold.label": "\u89E6\u53D1\u7F29\u653E\u9608\u503C",
   "settings.overviewModeFeatureEnabled.overviewModeZoomThreshold.description": "\u753B\u5E03\u7F29\u653E\u4F4E\u4E8E\u6B64\u503C\u65F6\u8FDB\u5165\u6982\u89C8\u6A21\u5F0F\uFF08\u9ED8\u8BA4 0.4\uFF0C\u5373 40%\uFF09\u3002",
+  "settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.label": "\u53EA\u8BFB CodeMirror \u9884\u89C8\u7F29\u653E\u9608\u503C",
+  "settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.description": "\u5907\u6CE8\uFF1A\u4EC5\u5728\u5F00\u542F\u300C\u53EA\u8BFB CodeMirror \u9884\u89C8 (\u5B9E\u9A8C)\u300D\u65F6\u751F\u6548\uFF0C\u4E14\u5B9E\u9645\u503C\u4E0D\u4F4E\u4E8E\u4E0A\u65B9\u300C\u89E6\u53D1\u7F29\u653E\u9608\u503C\u300D\u3002\u8FBE\u5230\u6B64\u503C\u65F6\u81EA\u52A8\u9010\u6B65\u5207\u6362\u4E3A\u53EA\u8BFB CodeMirror\uFF08\u9ED8\u8BA4 0.7\uFF0C\u5373 70%\uFF09\uFF1B\u4ECB\u4E8E\u4E24\u8005\u4E4B\u95F4\u65F6\u4EC5\u6E32\u67D3\u5E76\u9884\u52A0\u8F7D HTML\uFF0C\u5DE6\u952E\u70B9\u51FB\u8FDB\u5165\u7F16\u8F91\u624D\u52A0\u8F7D CodeMirror\uFF08\u9000\u51FA\u540E\u4EC5\u4FDD\u7559\u6700\u8FD1\u7F16\u8F91\u7684 1 \u5F20\uFF09\u3002",
   "settings.overviewModeFeatureEnabled.overviewModeDirectLeftDrag.label": "\u6982\u89C8\u6A21\u5F0F\u4E0B\u76F4\u63A5\u5DE6\u952E\u62D6\u52A8\u5361\u7247",
   "settings.overviewModeFeatureEnabled.overviewModeDirectLeftDrag.description": "\u5907\u6CE8\uFF1A\u89E6\u53D1\u4E0A\u65B9\u7F29\u653E\u9608\u503C\u8FDB\u5165\u6982\u89C8\u6A21\u5F0F\u540E\uFF0C\u53EF\u76F4\u63A5\u5DE6\u952E\u6309\u4F4F\u5361\u7247\u62D6\u52A8\uFF0C\u65E0\u9700\u5BF9\u51C6\u53F3\u4E0A\u89D2\u62D6\u62FD\u624B\u67C4\u3002",
   "settings.overviewModeFeatureEnabled.overviewModeFileNodeTitle.label": "\u6587\u4EF6\u5361\u7247\u6982\u89C8\u5185\u5BB9",
@@ -18039,6 +18057,20 @@ var cardListTheme = import_view2.EditorView.baseTheme({
     textIndent: "calc(-1 * var(--mdc-task-indent, calc(var(--checkbox-size, 1em) + 0.45em))) !important"
   }
 });
+var setTaskIndents = import_state2.StateEffect.define();
+var taskIndentField = import_state2.StateField.define({
+  create() {
+    return import_view2.Decoration.none;
+  },
+  update(decorations, tr) {
+    for (const effect of tr.effects) {
+      if (effect.is(setTaskIndents)) return effect.value;
+    }
+    if (tr.docChanged) return decorations.map(tr.changes);
+    return decorations;
+  },
+  provide: (field) => import_view2.EditorView.decorations.from(field)
+});
 var taskIndentMeasure = {};
 function measureTaskIndents(view) {
   view.requestMeasure({
@@ -18047,23 +18079,55 @@ function measureTaskIndents(view) {
       const win = view.dom.ownerDocument.defaultView;
       if (!win) return [];
       const indents = [];
+      const seenLines = /* @__PURE__ */ new Set();
       for (const marker of Array.from(view.contentDOM.querySelectorAll(".mdc-list-check"))) {
         const line = marker.closest(".cm-line");
         if (!(line == null ? void 0 : line.offsetWidth)) continue;
         const lineRect = line.getBoundingClientRect();
         const markerRect = marker.getBoundingClientRect();
         if (!lineRect.width || !markerRect.width) continue;
-        const end = win.getComputedStyle(line).direction === "rtl" ? lineRect.right - markerRect.left : markerRect.right - lineRect.left;
-        const width = end * line.offsetWidth / lineRect.width;
-        if (width > 0) indents.push({ line, value: width.toFixed(2) + "px" });
+        const isRtl = win.getComputedStyle(line).direction === "rtl";
+        const scaleX = line.offsetWidth / lineRect.width;
+        const prefix = (isRtl ? lineRect.right - markerRect.right : markerRect.left - lineRect.left) * scaleX;
+        const end = isRtl ? lineRect.right - markerRect.left : markerRect.right - lineRect.left;
+        const width = end * scaleX;
+        const markerInline = parseFloat(win.getComputedStyle(marker).inlineSize) || 0;
+        if (prefix <= 0.5 && (!markerInline || Math.abs(width - markerInline) <= 0.5)) continue;
+        if (width > 0) {
+          let lineFrom = -1;
+          try {
+            lineFrom = view.state.doc.lineAt(view.posAtDOM(line, 0)).from;
+          } catch (e) {}
+          if (lineFrom < 0 || seenLines.has(lineFrom)) continue;
+          seenLines.add(lineFrom);
+          const snapped = (Math.round(width * 20) / 20).toFixed(2).replace(/\.?0+$/, "");
+          indents.push({ from: lineFrom, value: snapped + "px" });
+        }
       }
       return indents;
     },
     write(indents) {
-      for (const { line, value } of indents) {
-        if (line.style.getPropertyValue("--mdc-task-indent") !== value)
-          line.style.setProperty("--mdc-task-indent", value);
+      for (const marker of Array.from(view.contentDOM.querySelectorAll(".mdc-list-check"))) {
+        const line = marker.closest(".cm-line");
+        if (line && line.style.getPropertyValue("--mdc-task-indent"))
+          line.style.removeProperty("--mdc-task-indent");
       }
+      const field = view.state.field(taskIndentField, false);
+      if (!field) return;
+      const cur = [];
+      const iter = field.iter();
+      while (iter.value) {
+        cur.push(iter.from + ":" + iter.value.spec.attributes.style);
+        iter.next();
+      }
+      const nxt = indents.map(({ from, value }) => from + ":--mdc-task-indent:" + value);
+      if (cur.length === nxt.length && cur.every((v, i) => v === nxt[i])) return;
+      const targetDoc = view.state.doc;
+      const nextDecos = nxt.length ? import_view2.Decoration.set(indents.map(({ from, value }) => import_view2.Decoration.line({ attributes: { style: "--mdc-task-indent:" + value } }).range(from)), true) : import_view2.Decoration.none;
+      queueMicrotask(() => {
+        if (!view.dom.isConnected || view.state.doc !== targetDoc || !view.state.field(taskIndentField, false)) return;
+        view.dispatch({ effects: setTaskIndents.of(nextDecos), userEvent: "set" });
+      });
     }
   });
 }
@@ -18507,6 +18571,7 @@ var MinDirectorCanvas = class {
         return (_b2 = (_a2 = view.plugin(extension)) == null ? void 0 : _a2.decorations.tags) != null ? _b2 : import_view3.Decoration.none;
       })),
       cardListTheme,
+      taskIndentField,
       import_state2.Prec.highest(import_view3.keymap.of([
         { key: "Mod-b", run: (view) => this.applyKeyFormat(view, "bold") },
         { key: "Mod-i", run: (view) => this.applyKeyFormat(view, "italic") },
@@ -19074,6 +19139,7 @@ var DEFAULT_SETTINGS_VALUES = {
   anchorDoubleClickTextCard: true,
   anchorPastedCardTopLeft: true,
   highlightUpwardEdgesGreen: true,
+  canvasHtmlPreviewOnly: false,
   openFileNodeInSplit: true,
   alignNewNodesToGrid: true,
   squareCanvasGrid: true,
@@ -19126,6 +19192,7 @@ var DEFAULT_SETTINGS_VALUES = {
   stableCardSpacingEnabled: true,
   cardCodeMirrorPreviewEnabled: true,
   cardCodeMirrorPreviewScope: "viewport",
+  cardCodeMirrorPendingMode: "html",
   previewTableBorderZoomPercent: TABLE_BORDER_ZOOM_RANGE.max,
   cardHoverEditingEnabled: true,
   growCardWhileEditingEnabled: true,
@@ -19154,6 +19221,7 @@ var DEFAULT_SETTINGS_VALUES = {
   selectEdgeByDirection: false,
   overviewModeFeatureEnabled: true,
   overviewModeZoomThreshold: 0.4,
+  cardCodeMirrorZoomThreshold: 0.7,
   overviewModeDirectLeftDrag: true,
   overviewModeFileNodeTitle: "first-line",
   overviewModeGroupLabelScale: true,
@@ -19433,6 +19501,15 @@ var SETTINGS = {
         },
         get description() {
           return t("settings.general.highlightUpwardEdgesGreen.description");
+        },
+        type: "boolean"
+      },
+      canvasHtmlPreviewOnly: {
+        get label() {
+          return t("settings.general.canvasHtmlPreviewOnly.label");
+        },
+        get description() {
+          return t("settings.general.canvasHtmlPreviewOnly.description");
         },
         type: "boolean"
       }
@@ -20007,6 +20084,22 @@ var SETTINGS = {
           return {
             whole: t("settings.cardCodeMirrorPreviewScope.whole"),
             viewport: t("settings.cardCodeMirrorPreviewScope.viewport")
+          };
+        }
+      },
+      cardCodeMirrorPendingMode: {
+        get label() {
+          return t("settings.cardCodeMirrorPendingMode.label");
+        },
+        get description() {
+          return t("settings.cardCodeMirrorPendingMode.description");
+        },
+        type: "dropdown",
+        get options() {
+          return {
+            placeholder: t("settings.cardCodeMirrorPendingMode.placeholder"),
+            html: t("settings.cardCodeMirrorPendingMode.html"),
+            blank: t("settings.cardCodeMirrorPendingMode.blank")
           };
         }
       }
@@ -20605,6 +20698,16 @@ var SETTINGS = {
         type: "number",
         parse: (value) => Math.max(0.05, Math.min(2, parseFloat(value) || 0.4))
       },
+      cardCodeMirrorZoomThreshold: {
+        get label() {
+          return t("settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.label");
+        },
+        get description() {
+          return t("settings.overviewModeFeatureEnabled.cardCodeMirrorZoomThreshold.description");
+        },
+        type: "number",
+        parse: (value) => Math.max(0.05, Math.min(2, parseFloat(value) || 0.7))
+      },
       overviewModeDirectLeftDrag: {
         get label() {
           return t("settings.overviewModeFeatureEnabled.overviewModeDirectLeftDrag.label");
@@ -20868,6 +20971,7 @@ var SETTINGS_TABS = {
       return t("settings.tabs.nodeEdge");
     },
     groups: [
+      "cardCodeMirrorPreviewEnabled",
       "cardToolbarSettings",
       "cardContextMenuSettings",
       "editorContextMenuSettings",
@@ -20876,7 +20980,6 @@ var SETTINGS_TABS = {
       "cardHoverEditingEnabled",
       "zoomWhileEditingEnabled",
       "stableCardSpacingEnabled",
-      "cardCodeMirrorPreviewEnabled",
       "oneNoteCardTypographyEnabled",
       "cardTableWidthsEnabled",
       "smoothCardEditingEnabled",
@@ -21975,6 +22078,8 @@ function applyDynamicHorizontalEdgePath(edge, plugin) {
   const isAnnotationEdge = Boolean((attrs == null ? void 0 : attrs.annotationAnchor) && plugin.settings.getSetting("mindmapParagraphAnnotationEnabled"));
   (_b = edge.lineGroupEl) == null ? void 0 : _b.classList.toggle("ce-annotation-edge", isAnnotationEdge);
   (_c = edge.lineEndGroupEl) == null ? void 0 : _c.classList.toggle("ce-annotation-edge", isAnnotationEdge);
+  if (edge.fromLineEnd && edge.fromLineEnd.el) edge.fromLineEnd.el.classList.toggle("ce-annotation-edge", isAnnotationEdge);
+  if (edge.toLineEnd && edge.toLineEnd.el) edge.toLineEnd.el.classList.toggle("ce-annotation-edge", isAnnotationEdge);
   if (!edge.bezier || !edge.from || !edge.to || !edge.from.node || !edge.to.node) return;
   const fromSide = edge.from.side;
   const toSide = edge.to.side;
@@ -25987,6 +26092,8 @@ var EdgeHighlightCanvasExtension = class extends CanvasExtension {
     var _a, _b, _c, _d, _e;
     (_a = edge.lineGroupEl) == null ? void 0 : _a.classList.toggle("ce-edge-upward-highlight", highlighted);
     (_c = (_b = edge.lineEndGroupEl) == null ? void 0 : _b.classList) == null ? void 0 : _c.toggle("ce-edge-upward-highlight", highlighted);
+    if (edge.fromLineEnd && edge.fromLineEnd.el) edge.fromLineEnd.el.classList.toggle("ce-edge-upward-highlight", highlighted);
+    if (edge.toLineEnd && edge.toLineEnd.el) edge.toLineEnd.el.classList.toggle("ce-edge-upward-highlight", highlighted);
     if (highlighted) {
       if ((_d = edge.lineGroupEl) == null ? void 0 : _d.parentElement) {
         edge.lineGroupEl.parentElement.appendChild(edge.lineGroupEl);
@@ -26076,15 +26183,118 @@ function getCardPreviewRenderer(node) {
   const renderer = (_b = (_a = node.child) == null ? void 0 : _a.previewMode) == null ? void 0 : _b.renderer;
   if (typeof (renderer == null ? void 0 : renderer.parseFinish) === "function" && typeof renderer.rerender === "function") return renderer;
 }
-function matchPreviewTableGaps(result) {
+function injectGapStyle(tagHtml, gapLines) {
+  return tagHtml.replace(/^<([a-z0-9-]+)([^>]*)>/i, (_m, tag, attrs) => {
+    const withAttr = /data-ce-has-gap=/i.test(attrs) ? attrs : attrs + ' data-ce-has-gap="true"';
+    if (/style="([^"]*)"/i.test(withAttr)) {
+      return "<" + tag + withAttr.replace(/style="([^"]*)"/i, (_s, existing) => `style="${existing};--ce-gap-lines:${gapLines};"`) + ">";
+    }
+    return "<" + tag + withAttr + ` style="--ce-gap-lines:${gapLines};">`;
+  });
+}
+function splitParagraphBrLines(html) {
+  const m = html.match(/^<p(\b[^>]*)>([\s\S]*)<\/p>$/i);
+  if (!m) return html;
+  const attrs = m[1];
+  const inner = m[2];
+  if (!/<br\s*\/?>/i.test(inner)) return html;
+  const parts = inner.split(/<br\s*\/?>\r?\n?/i);
+  if (parts.length <= 1) return html;
+  return parts.map((part) => `<p${attrs}>${part || "<br>"}</p>`).join("");
+}
+function splitListLazyContinuations(html, doc) {
+  if (!doc || !/<br\s*\/?>/i.test(html)) return html;
+  const tpl = doc.createElement("template");
+  tpl.innerHTML = html;
+  const listEl = tpl.content.firstElementChild;
+  if (!listEl || (listEl.tagName !== "UL" && listEl.tagName !== "OL")) return html;
+  let hasSplit = false;
+  const outNodes = [];
+  let curList = null;
+  const ensureList = () => {
+    if (!curList) {
+      curList = doc.createElement(listEl.tagName);
+      curList.className = listEl.className;
+      outNodes.push(curList);
+    }
+    return curList;
+  };
+  for (const child of Array.from(listEl.children)) {
+    if (child.tagName !== "LI") {
+      ensureList().appendChild(child);
+      continue;
+    }
+    const innerP = child.querySelector(":scope > p");
+    const container = innerP || child;
+    const rawInner = container.innerHTML;
+    if (!/<br\s*\/?>/i.test(rawInner)) {
+      ensureList().appendChild(child);
+      continue;
+    }
+    const parts = rawInner.split(/<br\s*\/?>\r?\n?/i);
+    if (parts.length <= 1) {
+      ensureList().appendChild(child);
+      continue;
+    }
+    hasSplit = true;
+    container.innerHTML = parts[0];
+    ensureList().appendChild(child);
+    curList = null;
+    for (let k = 1; k < parts.length; k++) {
+      const p = doc.createElement("p");
+      p.className = "ce-card-continuation";
+      p.setAttribute("dir", "auto");
+      p.innerHTML = parts[k] || "<br>";
+      outNodes.push(p);
+    }
+  }
+  if (!hasSplit) return html;
+  const wrap = doc.createElement("div");
+  for (const n of outNodes) wrap.appendChild(n);
+  return wrap.innerHTML;
+}
+function matchPreviewTableGaps(result, source, doc) {
   let changed = false;
+  const sourceLines = typeof source === "string" ? source.split(/\r\n?|\n/) : null;
   const sections = result.sections.map((section, index) => {
+    let nextHtml = splitParagraphBrLines(section.html);
+    if (doc && /^<(?:ul|ol)(?:\s|>)/i.test(nextHtml)) {
+      nextHtml = splitListLazyContinuations(nextHtml, doc);
+    }
     const previous = result.sections[index - 1];
-    if (!previous || !/^<table(?:\s|>)/.test(section.html) || !/^<(?:p|table|h[1-6])(?:\s|>)/.test(previous.html)) return section;
-    const blankLines = section.pos.start.line - previous.pos.end.line - 1;
-    if (!Number.isInteger(blankLines) || blankLines < 1) return section;
-    changed = true;
-    return { ...section, html: section.html.replace("<table", '<table data-ce-table-gap-lines="' + blankLines + '"') };
+    if (previous) {
+      const blankLines = section.pos.start.line - previous.pos.end.line - 1;
+      if (Number.isInteger(blankLines) && blankLines >= 1) {
+        if (/^<table(?:\s|>)/.test(nextHtml) && /^<(?:p|table|h[1-6])(?:\s|>)/.test(previous.html)) {
+          nextHtml = nextHtml.replace("<table", `<table data-ce-table-gap-lines="${blankLines}" style="--ce-table-gap-lines:${blankLines};"`);
+        } else if (/^<(?:p|h[1-6]|ul|ol|blockquote|pre|hr)(?:\s|>)/i.test(nextHtml)) {
+          nextHtml = injectGapStyle(nextHtml, blankLines);
+        }
+      }
+    }
+    if (sourceLines && /^<(?:ul|ol)(?:\s|>)/i.test(nextHtml) && nextHtml.includes("data-line=")) {
+      const baseLine = section.pos.start.line;
+      let firstLi = true;
+      nextHtml = nextHtml.replace(/<li\b[^>]*\bdata-line="(\d+)"[^>]*>/gi, (tag, lineStr) => {
+        const relLine = parseInt(lineStr, 10);
+        if (firstLi) {
+          firstLi = false;
+          return tag;
+        }
+        const absLine = baseLine + relLine;
+        let blanks = 0;
+        for (let k = absLine - 1; k >= baseLine && sourceLines[k] !== void 0; k--) {
+          if (sourceLines[k].trim() === "") blanks++;
+          else break;
+        }
+        return blanks >= 1 ? injectGapStyle(tag, blanks) : tag;
+      });
+    }
+    if (nextHtml !== section.html) {
+      changed = true;
+      return { ...section, html: nextHtml };
+    }
+    return section;
   });
   return changed ? { ...result, sections } : result;
 }
@@ -26124,13 +26334,13 @@ function patchCardPreview(renderer, doc, stableSpacing) {
   let changed = false;
   const unpatch = around(renderer, {
     parseFinish: (next) => function(source, result) {
-      const layout = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result)) : result;
+      const layout = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
       const preview = source.includes("\u2605") ? decorateStars(layout, doc) : layout;
       changed = preview !== result;
       next.call(this, source, preview);
     }
   });
-  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (layoutWhitespace.test(renderer.text) || renderer.text.includes("|")))
+  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|")))
     renderer.rerender(false);
   return (rerender) => {
     unpatch();
@@ -26535,8 +26745,6 @@ var oneNoteFrameTypography = `
   .markdown-source-view.mod-inside-iframe {
 
     --font-text-size: 11pt;
-    --text-normal: #000000;
-    --table-header-color: #000000;
     color: var(--text-normal);
     font-family: var(--font-text);
 
@@ -26545,6 +26753,10 @@ var oneNoteFrameTypography = `
       font-family: var(--font-text);
       font-size: var(--font-text-size);
     }
+  }
+  .theme-light .markdown-source-view.mod-inside-iframe {
+    --text-normal: #000000;
+    --table-header-color: #000000;
   }
 `;
 var CardEditingCanvasExtension = class extends CanvasExtension {
@@ -27298,8 +27510,13 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
   init() {
     const workspace = this.plugin.app.workspace;
     const canvases = /* @__PURE__ */ new Map();
-    const enabled = () => this.plugin.settings.getSetting("cardCodeMirrorPreviewEnabled");
-    const wholeCanvas = () => this.plugin.settings.getSetting("cardCodeMirrorPreviewScope") === "whole";
+      const enabled = () => this.plugin.settings.getSetting("cardCodeMirrorPreviewEnabled") && !this.plugin.settings.getSetting("canvasHtmlPreviewOnly");
+      const wholeCanvas = () => this.plugin.settings.getSetting("cardCodeMirrorPreviewScope") === "whole";
+      const pendingMode = () => {
+        const mode = this.plugin.settings.getSetting("cardCodeMirrorPendingMode");
+        return mode === "placeholder" || mode === "blank" ? mode : "html";
+      };
+      const placeholderEnabled = () => pendingMode() === "placeholder";
     const forget = (canvas) => {
       const session = canvases.get(canvas);
       canvases.delete(canvas);
@@ -27311,17 +27528,41 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       const win = (_a = canvas.canvasEl) == null ? void 0 : _a.ownerDocument.defaultView;
       if (!win) return;
       const nativeCanvas = canvas;
+      const IDLE_SETTLE_MS = 160;
+      const MAX_LRU_SESSIONS = 24;
+      const IDLE_EDITORS_PER_FRAME = 1;
       const sessions = /* @__PURE__ */ new Map();
       const pinned = /* @__PURE__ */ new Map();
       const observedCards = /* @__PURE__ */ new WeakMap();
       const unsupportedHosts = /* @__PURE__ */ new WeakMap();
       let frame = 0;
+      let settleTimer = 0;
+      let viewportSettled = true;
+      let lastVpSig = `${nativeCanvas.tx},${nativeCanvas.ty},${nativeCanvas.tZoom}`;
       let disposed = false;
       let atEditableZoom = false;
+      let atAutoCmZoom = false;
+      const touchLru = (node, session) => {
+        if (!session) return;
+        sessions.delete(node);
+        sessions.set(node, session);
+      };
+      const getThresholds = () => {
+        const settings3 = this.plugin.settings;
+        const overviewOn = settings3.getSetting("overviewModeFeatureEnabled");
+        const overviewThreshold = overviewOn ? settings3.getSetting("overviewModeZoomThreshold") : 0;
+        const cmThreshold = overviewOn ? Math.max(overviewThreshold, settings3.getSetting("cardCodeMirrorZoomThreshold")) : 0;
+        return { overviewOn, overviewThreshold, cmThreshold };
+      };
       const editableZoom = () => {
         const settings3 = this.plugin.settings;
         const passesBreakpoint = settings3.getSetting("bypassNativeZoomBreakpoint") || canvas.zoom > canvas.zoomBreakpoint;
-        return passesBreakpoint && (!settings3.getSetting("overviewModeFeatureEnabled") || 2 ** canvas.zoom >= settings3.getSetting("overviewModeZoomThreshold"));
+        const { overviewOn, overviewThreshold } = getThresholds();
+        return passesBreakpoint && (!overviewOn || 2 ** canvas.zoom >= overviewThreshold);
+      };
+      const autoCmZoom = () => {
+        const { overviewOn, cmThreshold } = getThresholds();
+        return editableZoom() && (!overviewOn || 2 ** canvas.zoom >= cmThreshold);
       };
       const visibleCanvas = () => canvas.canvasEl.isConnected && canvas.wrapperEl.getClientRects().length > 0;
       const hasTextCard = (node) => canvas.nodes.get(node.id) === node && node.getData().type === "text";
@@ -27329,14 +27570,55 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         const card = node;
         return typeof card.alwaysKeepLoaded === "boolean" && typeof card.mountContent === "function" && typeof card.detach === "function";
       };
+      const syncPlaceholder = (node) => {
+        var _a2;
+        if (!node || !node.nodeEl) return;
+        const text = (_a2 = node.getData().text) != null ? _a2 : "";
+        if (!text.trim()) {
+          node.nodeEl.classList.remove("ce-has-text-placeholder");
+          node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          return;
+        }
+        const availW = Math.max(80, (Number.isFinite(node.width) ? node.width : 300) - 32);
+        const lines = text.split(/\r\n?|\n/);
+        let totalUnits = 0;
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (!line.trim()) {
+            totalUnits += 1.45;
+            continue;
+          }
+          let linePx = 0;
+          for (let c = 0; c < line.length; c++) {
+            linePx += line.charCodeAt(c) > 255 ? 14.7 : 7.8;
+          }
+          const wrapped = Math.max(1, Math.ceil(linePx / availW));
+          totalUnits += wrapped + (i < lines.length - 1 ? 0.45 : 0);
+        }
+        const maxH = Math.max(22, (Number.isFinite(node.height) ? node.height : 300) - 32);
+        const estH = Math.min(maxH, Math.max(22, Math.round(totalUnits * 22)));
+        node.nodeEl.classList.add("ce-has-text-placeholder");
+        node.nodeEl.style.setProperty("--ce-placeholder-h", `${estH}px`);
+      };
       const markDirectCard = (node) => {
-        if (isMountable(node) && hasTextCard(node) && (!node.child || unsupportedHosts.get(node) !== node.child))
+        if (isMountable(node) && hasTextCard(node) && (!node.child || unsupportedHosts.get(node) !== node.child)) {
           node.nodeEl.classList.add(directCardClass);
+          if (placeholderEnabled()) syncPlaceholder(node);
+        }
       };
       const syncDirectDisplay = () => {
         const active = enabled() && editableZoom();
-        if (atEditableZoom === active) return;
+        const autoCm = active && autoCmZoom();
+        const mode = !active ? "blank" : !autoCm ? "html" : pendingMode();
+        const wasPlaceholder = canvas.wrapperEl.classList.contains("ce-cm-placeholder-enabled");
+        canvas.wrapperEl.classList.toggle("ce-cm-placeholder-enabled", mode === "placeholder");
+        canvas.wrapperEl.classList.toggle("ce-cm-pending-html", mode === "html");
+        if (mode === "placeholder" && !wasPlaceholder) {
+          for (const node of canvas.nodes.values()) markDirectCard(node);
+        }
+        if (atEditableZoom === active && atAutoCmZoom === autoCm) return;
         atEditableZoom = active;
+        atAutoCmZoom = autoCm;
         if (active) for (const node of canvas.nodes.values()) markDirectCard(node);
         canvas.wrapperEl.classList.toggle(directPreviewClass, active);
         schedule();
@@ -27365,13 +27647,14 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         previewObserver.unobserve(node.nodeEl);
         session == null ? void 0 : session.dispose();
         unpin(node);
+        if (placeholderEnabled() && hasTextCard(node)) syncPlaceholder(node);
       };
-      const mount = (node, whole) => {
+      const mount = (node, keepLoaded) => {
         const current = sessions.get(node);
         if (current == null ? void 0 : current.isCurrent()) return false;
         if (current) remove(node);
         if (node.child && unsupportedHosts.get(node) === node.child) return false;
-        if (whole && isMountable(node) && !pinned.has(node)) {
+        if (keepLoaded && isMountable(node) && !pinned.has(node)) {
           pin(node);
           if (!node.initialized) node.render();
           if (!node.nodeEl.isConnected) node.attach();
@@ -27392,51 +27675,132 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         observedCards.set(node.nodeEl, node);
         previewObserver.observe(node.nodeEl);
         notify();
-        if (!whole) session.settlePreview();
+        if (!keepLoaded) session.settlePreview();
         return true;
       };
       const schedule = () => {
         if (!disposed && !frame) frame = win.requestAnimationFrame(sync);
       };
+      const noteViewportActivity = () => {
+        if (disposed) return;
+        viewportSettled = false;
+        if (frame) {
+          win.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        if (settleTimer) win.clearTimeout(settleTimer);
+        settleTimer = win.setTimeout(() => {
+          settleTimer = 0;
+          if (disposed) return;
+          viewportSettled = true;
+          syncDirectDisplay();
+          schedule();
+        }, IDLE_SETTLE_MS);
+      };
+      const getPreloadBBox = () => {
+        if (typeof nativeCanvas.getViewportBBox !== "function") return null;
+        const vp = nativeCanvas.getViewportBBox();
+        if (!vp) return null;
+        const pad = Math.min(vp.maxX - vp.minX, vp.maxY - vp.minY) * 0.4;
+        return { minX: vp.minX - pad, maxX: vp.maxX + pad, minY: vp.minY - pad, maxY: vp.maxY + pad };
+      };
+      const intersectsBBox = (node, box) => {
+        if (!box) return false;
+        return node.x + node.width >= box.minX && node.x <= box.maxX && node.y + node.height >= box.minY && node.y <= box.maxY;
+      };
       const sync = () => {
         frame = 0;
+        if (nativeCanvas.isDragging || !viewportSettled) return;
         const active = enabled() && editableZoom();
+        const autoCm = active && autoCmZoom();
         const visible = visibleCanvas();
         syncDirectDisplay();
-        const whole = active && wholeCanvas();
+        const whole = autoCm && wholeCanvas();
+        const htmlPreload = !whole && (!autoCm || pendingMode() === "html");
         const inViewport = nativeCanvas.lastNodesInViewport;
+        const preloadBox = active && visible && !whole ? getPreloadBBox() : null;
         const isVisible = (node) => {
           var _a2;
           return ((_a2 = node.contentEl) == null ? void 0 : _a2.isConnected) && (!inViewport || inViewport.has(node));
         };
-        for (const [node, session] of sessions) {
+        const inPreloadZone = (node) => isVisible(node) || intersectsBBox(node, preloadBox);
+        for (const [node, session] of Array.from(sessions.entries())) {
           if (!session.isCurrent() || !hasTextCard(node)) {
             remove(node);
             continue;
           }
           if (canvas.readonly && node.isEditing) session.syncEditing(false);
-          if (!node.isEditing && (!active || !whole && (!visible || !isVisible(node)))) {
+          if (!node.isEditing && (!active || !whole && (!visible || (!autoCm ? !isVisible(node) : !inPreloadZone(node))))) {
             remove(node);
             continue;
           }
-          if (!whole) unpin(node);
+          if (!whole && isVisible(node)) unpin(node);
+        }
+        for (const node of Array.from(pinned.keys())) {
+          if (sessions.has(node)) continue;
+          if (!active || whole || !visible || !htmlPreload || !inPreloadZone(node) || isVisible(node)) {
+            unpin(node);
+          }
         }
         if (!active || !visible) return;
-        let remaining = editorsPerFrame;
-        const candidates = whole ? [inViewport != null ? inViewport : [], canvas.nodes.values()] : [inViewport != null ? inViewport : canvas.nodes.values()];
+        if (autoCm) {
+          if (inViewport) {
+            for (const node of inViewport) {
+              const session = sessions.get(node);
+              if (session) touchLru(node, session);
+            }
+          }
+          if (!whole && sessions.size > MAX_LRU_SESSIONS) {
+            for (const node of Array.from(sessions.keys())) {
+              if (sessions.size <= MAX_LRU_SESSIONS) break;
+              if (!node.isEditing && !isVisible(node)) remove(node);
+            }
+          }
+        } else {
+          for (const node of Array.from(sessions.keys())) {
+            if (sessions.size <= 1) break;
+            if (!node.isEditing) remove(node);
+          }
+        }
+        let remaining = IDLE_EDITORS_PER_FRAME;
+        let htmlRemaining = 2;
+        let needMoreWork = false;
+        const candidates = [inViewport != null ? inViewport : [], canvas.nodes.values()];
         for (const batch of candidates) {
           for (const node of batch) {
-            if (!hasTextCard(node) || (whole ? !isMountable(node) : !isVisible(node))) continue;
-            if (sessions.has(node)) {
-              if (whole && !pinned.has(node) && isMountable(node)) pin(node);
+            const nodeVisible = isVisible(node);
+            const needPin = whole || !nodeVisible;
+            if (!hasTextCard(node) || (whole ? !isMountable(node) : !inPreloadZone(node))) continue;
+            if (htmlPreload && !nodeVisible) {
+              if (!sessions.has(node) && isMountable(node) && (!pinned.has(node) || !(node.contentEl && node.contentEl.isConnected))) {
+                if (htmlRemaining > 0) {
+                  pin(node);
+                  if (!node.initialized) node.render();
+                  if (!node.nodeEl.isConnected) node.attach();
+                  node.mountContent();
+                  htmlRemaining--;
+                } else {
+                  needMoreWork = true;
+                }
+              }
               continue;
             }
-            if (mount(node, whole) && --remaining === 0) {
-              schedule();
-              return;
+            if (!autoCm) continue;
+            if (sessions.has(node)) {
+              if (needPin && !pinned.has(node) && isMountable(node)) pin(node);
+              continue;
+            }
+            if (!whole && sessions.size >= MAX_LRU_SESSIONS && !nodeVisible) continue;
+            if (remaining > 0) {
+              if (mount(node, needPin) && --remaining === 0) {
+                needMoreWork = true;
+              }
+            } else {
+              needMoreWork = true;
             }
           }
         }
+        if (needMoreWork) schedule();
       };
       const pin = (node) => {
         markDirectCard(node);
@@ -27445,31 +27809,56 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       };
       const unpatchVirtualize = nativeCanvas.virtualize ? around(nativeCanvas, {
         virtualize: (next) => function() {
+          const vpSig = `${this.tx},${this.ty},${this.tZoom}`;
+          if (vpSig !== lastVpSig) {
+            lastVpSig = vpSig;
+            syncDirectDisplay();
+            noteViewportActivity();
+            next.call(this);
+            return;
+          }
           syncDirectDisplay();
           next.call(this);
         }
       }) : () => {
       };
       const observer = new win.MutationObserver((records) => {
-        if (records.some((record) => record.type === "childList") || atEditableZoom !== (enabled() && editableZoom()))
+        const vpSig = `${nativeCanvas.tx},${nativeCanvas.ty},${nativeCanvas.tZoom}`;
+        if (vpSig !== lastVpSig) {
+          lastVpSig = vpSig;
+          noteViewportActivity();
+          return;
+        }
+        if (records.some((record) => record.type === "childList") || atEditableZoom !== (enabled() && editableZoom()) || atAutoCmZoom !== (enabled() && autoCmZoom()))
           schedule();
       });
       observer.observe(canvas.canvasEl, { childList: true, attributes: true, attributeFilter: ["style"] });
       canvases.set(canvas, {
         schedule,
+        noteViewportActivity,
         remove,
         rendered(node) {
           if (atEditableZoom) markDirectCard(node);
-          schedule();
+          if (viewportSettled && !nativeCanvas.isDragging) schedule();
         },
         prepare(node) {
           var _a2;
-          if (editableZoom() && hasTextCard(node) && ((_a2 = node.contentEl) == null ? void 0 : _a2.isConnected))
-            mount(node, wholeCanvas());
+          if (editableZoom() && hasTextCard(node) && ((_a2 = node.contentEl) == null ? void 0 : _a2.isConnected)) {
+            const autoCm = autoCmZoom();
+            if (!autoCm) {
+              for (const other of Array.from(sessions.keys())) {
+                if (other !== node && !other.isEditing) remove(other);
+              }
+            }
+            mount(node, autoCm && wholeCanvas());
+            touchLru(node, sessions.get(node));
+          }
         },
         edit(node, editing) {
           var _a2;
-          (_a2 = sessions.get(node)) == null ? void 0 : _a2.syncEditing(editing);
+          const session = sessions.get(node);
+          (_a2 = session) == null ? void 0 : _a2.syncEditing(editing);
+          if (session) touchLru(node, session);
           if (!editing) schedule();
         },
         dispose() {
@@ -27477,7 +27866,8 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
           observer.disconnect();
           previewObserver.disconnect();
           unpatchVirtualize();
-          canvas.wrapperEl.classList.remove(directPreviewClass);
+          canvas.wrapperEl.classList.remove(directPreviewClass, "ce-cm-placeholder-enabled", "ce-cm-pending-html");
+          if (settleTimer) win.clearTimeout(settleTimer);
           if (frame) win.cancelAnimationFrame(frame);
           for (const node of sessions.keys()) remove(node);
           for (const node of pinned.keys()) unpin(node);
@@ -27508,13 +27898,11 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => {
       var _a;
-      if (canvas && canvas.isDragging) return;
-      return (_a = canvases.get(canvas)) == null ? void 0 : _a.schedule();
+      return (_a = canvases.get(canvas)) == null ? void 0 : _a.noteViewportActivity();
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-breakpoint-changed", (canvas) => {
       var _a;
-      if (canvas && canvas.isDragging) return;
-      return (_a = canvases.get(canvas)) == null ? void 0 : _a.schedule();
+      return (_a = canvases.get(canvas)) == null ? void 0 : _a.noteViewportActivity();
     }));
     this.plugin.registerEvent(workspace.on(
       "canvas-enhance:node-removed",
@@ -30492,6 +30880,7 @@ function parseAllSegments(text) {
   let offset = 0;
   let current = null;
   let nonBlankIndex = 0;
+  let inCodeFence = false;
   const flush = () => {
     if (current && current.text.trim().length > 0) {
       current.fingerprint = current.text.trim().slice(0, 24);
@@ -30507,22 +30896,13 @@ function parseAllSegments(text) {
     const trimmed = line.trim();
     if (!trimmed) {
       flush();
-      segments.push({
-        index: nonBlankIndex,
-        isBlank: true,
-        startLine: i,
-        endLine: i,
-        startOffset: lineStart,
-        endOffset: lineEnd,
-        firstLineEndOffset: lineEnd,
-        isTable: false,
-        text: "",
-        fingerprint: ""
-      });
       continue;
     }
-    const isTable = /^\s*\|/.test(line);
-    const isBlockStart = /^\s*(?:#{1,6}\s|[-+*]\s|\d+[.)]\s|>\s)/.test(line);
+    const isFence = /^\s*(?:```|~~~)/.test(line);
+    if (isFence) inCodeFence = !inCodeFence;
+    const isTable = !inCodeFence && /^\s*\|/.test(line);
+    const isListLine = !inCodeFence && /^\s*(?:[-+*]\s|\d+[.)]\s)/.test(line);
+    const lineHasGapAfter = !inCodeFence && !isFence && !isTable && !isListLine;
     if (current) {
       if (current.isTable && isTable) {
         current.endLine = i;
@@ -30530,10 +30910,11 @@ function parseAllSegments(text) {
         current.text += "\n" + line;
         continue;
       }
-      if (!current.isTable && !isTable && !isBlockStart) {
+      if (!current.isTable && !isTable && !current.lastLineHasGap) {
         current.endLine = i;
         current.endOffset = lineEnd;
         current.text += "\n" + line;
+        current.lastLineHasGap = lineHasGapAfter;
         continue;
       }
       flush();
@@ -30547,6 +30928,7 @@ function parseAllSegments(text) {
       endOffset: lineEnd,
       firstLineEndOffset: lineEnd,
       isTable,
+      lastLineHasGap: lineHasGapAfter,
       text: line,
       fingerprint: ""
     };
@@ -30597,12 +30979,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
         this.createAnnotationCard(node, block, measured);
       }));
       menu3.addItem((item) => item.setTitle(t3("\u94FE\u63A5\u5361\u7247\u6807\u6CE8", "Link card as annotation")).setIcon("link").onClick(() => {
-        if (node.isEditing) {
-          node.setIsEditing(false);
-          window.requestAnimationFrame(() => this.startSegmentPickAndLink(node));
-        } else {
-          this.startSegmentPickAndLink(node);
-        }
+        this.startSegmentPickAndLink(node);
       }));
     }));
     this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3, node) => {
@@ -30684,49 +31061,60 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     if (parentRect && cm && cm.dom && cm.dom.isConnected && cm.contentDOM && cm.dom.getBoundingClientRect().height > 0) {
       try {
         const contentRect = cm.contentDOM.getBoundingClientRect();
-        const contentTopOffset = (contentRect.top - parentRect.top) / scale;
+        const iframeEl = cm.dom.ownerDocument !== node.nodeEl.ownerDocument ? node.nodeEl.querySelector("iframe.embed-iframe") : null;
+        const contentTopOffset = iframeEl ? (iframeEl.getBoundingClientRect().top - parentRect.top) / scale + contentRect.top : (contentRect.top - parentRect.top) / scale;
         const docLen = cm.state.doc.length;
-        return segments.map((seg) => {
+        const results = [];
+        for (const seg of segments) {
           const firstLine = cm.lineBlockAt(Math.min(seg.startOffset, docLen));
           const lastLine = cm.lineBlockAt(Math.min(seg.endOffset, docLen));
-          const top = Math.max(4, contentTopOffset + firstLine.top + (seg.isBlank ? 2 : 0));
-          const height = Math.max(seg.isBlank ? 10 : 14, lastLine.bottom - firstLine.top - (seg.isBlank ? 4 : 0));
-          return {
+          const rawTop = contentTopOffset + firstLine.top;
+          const rawBottom = contentTopOffset + lastLine.bottom - 4;
+          if (rawBottom <= 4 || rawTop >= node.height - 4) continue;
+          const top = Math.max(4, rawTop);
+          const height = Math.max(12, Math.min(node.height - 4, rawBottom) - top);
+          results.push({
             seg,
             top,
             height,
             anchorOffsetY: Math.max(12, Math.min(node.height - 12, top + Math.min(height, 20))),
             blockHeight: Math.max(16, height)
-          };
-        });
+          });
+        }
+        if (results.length > 0) return results;
       } catch (e) {
       }
     }
     const cmContent = node.nodeEl ? node.nodeEl.querySelector(".cm-content") : null;
     if (parentRect && cmContent && cmContent.getBoundingClientRect().height > 0) {
       const cmLines = Array.from(cmContent.children).filter((el) => el.classList.contains("cm-line"));
-      if (cmLines.length > 0) {
-        return segments.map((seg) => {
+      if (cmLines.length === totalLines) {
+        const results = [];
+        for (const seg of segments) {
           const firstEl = cmLines[Math.min(seg.startLine, cmLines.length - 1)];
           const lastEl = cmLines[Math.min(seg.endLine, cmLines.length - 1)];
           const r1 = firstEl.getBoundingClientRect();
           const r2 = lastEl.getBoundingClientRect();
-          const top = Math.max(4, (r1.top - parentRect.top) / scale + (seg.isBlank ? 2 : 0));
-          const height = Math.max(seg.isBlank ? 10 : 14, (r2.bottom - r1.top) / scale - (seg.isBlank ? 4 : 0));
-          return {
+          const rawTop = (r1.top - parentRect.top) / scale + (seg.isBlank ? 2 : 0);
+          const rawBottom = (r2.bottom - parentRect.top) / scale - (seg.isBlank ? 3 : 2);
+          if (rawBottom <= 4 || rawTop >= node.height - 4) continue;
+          const top = Math.max(4, rawTop);
+          const height = Math.max(seg.isBlank ? 10 : 14, Math.min(node.height - 4, rawBottom) - top);
+          results.push({
             seg,
             top,
             height,
             anchorOffsetY: Math.max(12, Math.min(node.height - 12, top + Math.min(height, 20))),
             blockHeight: Math.max(16, height)
-          };
-        });
+          });
+        }
+        if (results.length > 0) return results;
       }
     }
     const rawEls = node.nodeEl ? Array.from(node.nodeEl.querySelectorAll(".markdown-preview-view p, .markdown-preview-view h1, .markdown-preview-view h2, .markdown-preview-view h3, .markdown-preview-view h4, .markdown-preview-view h5, .markdown-preview-view h6, .markdown-preview-view li, .markdown-preview-view table, .markdown-preview-view blockquote, .markdown-preview-view pre, .markdown-preview-view hr")) : [];
     const renderedEls = rawEls.filter((el) => {
       const parentBlock = el.parentElement ? el.parentElement.closest("li, blockquote, table, pre") : null;
-      if (parentBlock && parentBlock !== el) return false;
+      if (parentBlock && parentBlock !== el && !(el.matches("li") && parentBlock.matches("li"))) return false;
       const rect = el.getBoundingClientRect();
       return rect.height > 0 && (el.textContent.trim().length > 0 || el.matches("table, hr, img"));
     });
@@ -30735,18 +31123,33 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const doc = node.nodeEl.ownerDocument;
       const boxBySeg = /* @__PURE__ */ new Map();
       const getElBox = (el) => {
-        const target = el.matches("li") && el.children.length === 1 && el.firstElementChild && el.firstElementChild.matches("p") ? el.firstElementChild : el;
+        const directP = el.matches("li") ? el.querySelector(":scope > p") : null;
+        const target = directP || el;
         let elRect = target.getBoundingClientRect();
         try {
           const range = doc.createRange();
-          range.selectNodeContents(target);
+          if (el.matches("li") && !directP) {
+            const nestedList = el.querySelector(":scope > ul, :scope > ol");
+            if (nestedList) {
+              range.setStart(el, 0);
+              range.setEndBefore(nestedList);
+            } else {
+              range.selectNodeContents(target);
+            }
+          } else {
+            range.selectNodeContents(target);
+          }
           const textRect = range.getBoundingClientRect();
           if (textRect && textRect.height > 0) elRect = textRect;
         } catch (e) {
         }
+        const rawTop = (elRect.top - parentRect.top) / scale;
+        const rawBottom = (elRect.bottom - parentRect.top) / scale - 2;
+        if (rawBottom <= 4 || rawTop >= node.height - 4) return null;
+        const top = Math.max(4, rawTop);
         return {
-          top: Math.max(4, (elRect.top - parentRect.top) / scale - 1),
-          height: Math.max(14, elRect.height / scale + 2)
+          top,
+          height: Math.max(12, Math.min(node.height - 4, rawBottom) - top)
         };
       };
       if (renderedEls.length === nonBlankSegs.length) {
@@ -30754,20 +31157,40 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
           boxBySeg.set(nonBlankSegs[k], getElBox(renderedEls[k]));
         }
       } else {
+        const stripPrefix = (s) => s.replace(/^\s*(?:[-+*]\s+\[[ xX]\]\s*|[-+*]\s+|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "").trim().slice(0, 10);
         let elIdx = 0;
         for (const seg of nonBlankSegs) {
-          const key = seg.text.replace(/^\s*(?:[-+*]\s+\[[ xX]\]\s*|[-+*]\s+|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "").trim().slice(0, 10);
+          const segLines = seg.text.split("\n");
+          const firstKey = stripPrefix(segLines[0] || "");
+          const lastKey = segLines.length > 1 && !seg.isTable ? stripPrefix(segLines[segLines.length - 1] || "") : "";
           let matchedIdx = -1;
           for (let j = elIdx; j < renderedEls.length; j++) {
             const elText = renderedEls[j].textContent.trim();
-            if (!key || elText.includes(key) || key.includes(elText.slice(0, 10))) {
+            if (!firstKey || elText.includes(firstKey) || firstKey.includes(elText.slice(0, 10))) {
               matchedIdx = j;
               break;
             }
           }
           if (matchedIdx !== -1) {
-            boxBySeg.set(seg, getElBox(renderedEls[matchedIdx]));
-            elIdx = matchedIdx + 1;
+            const firstBox = getElBox(renderedEls[matchedIdx]);
+            let endIdx = matchedIdx;
+            if (lastKey) {
+              for (let j = matchedIdx + 1; j < renderedEls.length; j++) {
+                const elText = renderedEls[j].textContent.trim();
+                if (elText.includes(lastKey) || lastKey.includes(elText.slice(0, 10))) {
+                  endIdx = j;
+                  break;
+                }
+              }
+            }
+            const lastBox = endIdx !== matchedIdx ? getElBox(renderedEls[endIdx]) : firstBox;
+            if (firstBox && lastBox) {
+              boxBySeg.set(seg, {
+                top: firstBox.top,
+                height: Math.max(firstBox.height, lastBox.top + lastBox.height - firstBox.top)
+              });
+            }
+            elIdx = endIdx + 1;
           }
         }
       }
@@ -30843,13 +31266,13 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     var _a;
     this.cancelCanvasCardPick();
     const canvas = parent.canvas;
-    if (parent.isEditing) parent.setIsEditing(false);
     const text = (_a = parent.getData().text) != null ? _a : "";
     const segments = parseAllSegments(text);
     if (segments.length === 0) {
       segments.push({ index: 0, isBlank: true, startLine: 0, endLine: 0, startOffset: 0, endOffset: 0, firstLineEndOffset: 0, isTable: false, text: "", fingerprint: "" });
     }
     const measuredList = this.measureAllSegments(parent, segments);
+    if (parent.isEditing) parent.setIsEditing(false);
     const wrapperEl = canvas.wrapperEl;
     const doc = wrapperEl.ownerDocument;
     const controller = new AbortController();
@@ -30951,8 +31374,19 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
         activeItem = itemByEl.get(segEl);
         dragStartClient = { x: event.clientX, y: event.clientY };
         updatePreviewPath(event.clientX, event.clientY);
+      } else {
+        this.cancelCanvasCardPick();
       }
     }, { capture: true, signal: controller.signal });
+    if (parent.nodeEl && typeof MutationObserver !== "undefined") {
+      const editObserver = new MutationObserver(() => {
+        if (parent.isEditing || (parent.nodeEl && parent.nodeEl.classList.contains("is-editing"))) {
+          this.cancelCanvasCardPick();
+        }
+      });
+      editObserver.observe(parent.nodeEl, { attributes: true, attributeFilter: ["class"] });
+      controller.signal.addEventListener("abort", () => editObserver.disconnect(), { once: true });
+    }
     doc.addEventListener("pointermove", (event) => {
       if (activeItem) {
         updatePreviewPath(event.clientX, event.clientY);
@@ -31484,6 +31918,18 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       }
     ));
     this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "css-change",
+      () => {
+        for (const canvas of this.plugin.getCanvases()) {
+          if (!this.activeCanvases.has(canvas.wrapperEl)) continue;
+          for (const node of canvas.nodes.values()) {
+            const overlay = this.overlayEls.get(node);
+            if (overlay) this.applyNodeColor(overlay, node.color);
+          }
+        }
+      }
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
       "canvas-enhance:node-removed",
       (_canvas, node) => {
         this.removeOverlay(node);
@@ -31573,7 +32019,10 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     const canvas = node.canvas;
     const settings3 = this.plugin.settings;
     const zoomSettings = settings3.getCardSizingSettings();
-    return settings3.getSetting("cardCodeMirrorPreviewEnabled") && (zoomSettings.bypassNativeZoomBreakpoint || canvas.tZoom > canvas.zoomBreakpoint) && node.getData().type === "text" && node.nodeEl.isConnected && !node.isEditing && !node.nodeEl.classList.contains("ce-card-cm-preview-ready");
+    const overviewOn = settings3.getSetting("overviewModeFeatureEnabled");
+    const overviewThreshold = overviewOn ? settings3.getSetting("overviewModeZoomThreshold") : 0;
+    const cmThreshold = overviewOn ? Math.max(overviewThreshold, settings3.getSetting("cardCodeMirrorZoomThreshold")) : 0;
+    return settings3.getSetting("cardCodeMirrorPreviewEnabled") && !settings3.getSetting("canvasHtmlPreviewOnly") && (zoomSettings.bypassNativeZoomBreakpoint || canvas.tZoom > canvas.zoomBreakpoint) && (!overviewOn || 2 ** canvas.tZoom >= cmThreshold) && node.getData().type === "text" && node.nodeEl.isConnected && !node.isEditing && !node.nodeEl.classList.contains("ce-card-cm-preview-ready");
   }
   // Obsidian re-attaches culled node elements without calling render(),
   // so node-rendered never fires for them; watch the DOM to catch the re-attachment
@@ -31648,12 +32097,32 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     else this.fitText(textEl, node);
   }
   applyNodeColor(overlay, color) {
+    var _a;
     if (!color) {
       overlay.classList.remove("ce-overview-colored");
       overlay.style.removeProperty("--ce-overview-node-color");
       return;
     }
     const colorValue = /^[1-6]$/.test(color) ? `var(--canvas-color-${color})` : color;
+    const isDark = Boolean((_a = overlay.ownerDocument.body) == null ? void 0 : _a.classList.contains("theme-dark"));
+    if (isDark && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(colorValue.trim())) {
+      const hex = colorValue.trim().slice(1);
+      const full = hex.length === 3 ? hex.split("").map((c) => c + c).join("") : hex;
+      const r = parseInt(full.slice(0, 2), 16) / 255;
+      const g = parseInt(full.slice(2, 4), 16) / 255;
+      const b = parseInt(full.slice(4, 6), 16) / 255;
+      const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      if (luminance < 0.08) {
+        overlay.classList.remove("ce-overview-colored");
+        overlay.style.removeProperty("--ce-overview-node-color");
+        return;
+      }
+      if (luminance < 0.22) {
+        overlay.style.setProperty("--ce-overview-node-color", `color-mix(in srgb, ${colorValue} 45%, var(--text-normal))`);
+        overlay.classList.add("ce-overview-colored");
+        return;
+      }
+    }
     overlay.style.setProperty("--ce-overview-node-color", colorValue);
     overlay.classList.add("ce-overview-colored");
   }
@@ -33047,6 +33516,587 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
       for (const canvas of this.getCanvases()) CanvasHelper.refreshLanguage(canvas);
     }));
     this.register(() => this.commandNames.clear());
+    this.addCommand({
+      id: "debug-dump-card-render-styles",
+      name: () => "调试：导出选中卡片 HTML 与编辑模式样式对比",
+      callback: async () => {
+        var _a, _b, _c, _d, _e, _f, _g;
+        const view = (_a = this.app.workspace.getActiveViewOfType(import_obsidian53.ItemView)) != null ? _a : null;
+        const canvas = (_b = view == null ? void 0 : view.canvas) != null ? _b : this.getCanvases()[0];
+        if (!canvas) {
+          new import_obsidian53.Notice("未找到活动画布");
+          return;
+        }
+        let node = null;
+        for (const n of canvas.nodes.values()) {
+          if (n.getData().type === "text" && n.nodeEl && n.nodeEl.isConnected && n.nodeEl.matches(":hover")) {
+            node = n;
+            break;
+          }
+        }
+        if (!node && canvas.selection && canvas.selection.size > 0) {
+          for (const item of canvas.selection) {
+            if (item && typeof item.getData === "function" && item.getData().type === "text") {
+              node = item;
+              break;
+            }
+          }
+        }
+        if (!node) {
+          for (const n of canvas.nodes.values()) {
+            if (n.getData().type === "text" && n.nodeEl && n.nodeEl.isConnected) {
+              node = n;
+              break;
+            }
+          }
+        }
+        if (!node || !node.nodeEl) {
+          new import_obsidian53.Notice("请先悬停或选中一张文本卡片");
+          return;
+        }
+        const win = node.nodeEl.ownerDocument.defaultView || window;
+        const waitMs = (ms) => new Promise((resolve) => win.setTimeout(resolve, ms));
+        const nextFrame = (w) => new Promise((resolve) => (w || win).requestAnimationFrame(() => resolve()));
+        const waitStable = async (getRect, w, maxTries = 30) => {
+          let prev = "";
+          for (let i = 0; i < maxTries; i++) {
+            await nextFrame(w);
+            const r = getRect();
+            if (r && r.width > 0 && r.height > 0) {
+              const sig = `${r.top.toFixed(1)},${r.left.toFixed(1)},${r.width.toFixed(1)},${r.height.toFixed(1)}`;
+              if (sig === prev) return true;
+              prev = sig;
+            }
+            await waitMs(40);
+          }
+          return false;
+        };
+        const getScale = () => {
+          const nr = node.nodeEl.getBoundingClientRect();
+          if (nr.height > 0 && node.height > 0) return nr.height / node.height;
+          const z = Number.isFinite(canvas.tZoom) ? canvas.tZoom : (Number.isFinite(canvas.zoom) ? canvas.zoom : 0);
+          return Math.pow(2, z);
+        };
+        const snapEl = (el, targetWin, rootRect, scale, iframeOffset) => {
+          const cs = targetWin.getComputedStyle(el);
+          const beforeCs = targetWin.getComputedStyle(el, "::before");
+          const afterCs = targetWin.getComputedStyle(el, "::after");
+          const r = el.getBoundingClientRect();
+          const top = iframeOffset ? +(iframeOffset.top + r.top).toFixed(2) : +((r.top - rootRect.top) / scale).toFixed(2);
+          const left = iframeOffset ? +(iframeOffset.left + r.left).toFixed(2) : +((r.left - rootRect.left) / scale).toFixed(2);
+          const width = iframeOffset ? +r.width.toFixed(2) : +(r.width / scale).toFixed(2);
+          const height = iframeOffset ? +r.height.toFixed(2) : +(r.height / scale).toFixed(2);
+          return {
+            tag: el.tagName.toLowerCase(),
+            className: typeof el.className === "string" ? el.className : "",
+            text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40),
+            canvasRect: { top, left, width, height },
+            style: {
+              display: cs.display,
+              flexDirection: cs.flexDirection,
+              justifyContent: cs.justifyContent,
+              alignItems: cs.alignItems,
+              alignContent: cs.alignContent,
+              boxSizing: cs.boxSizing,
+              beforeContent: beforeCs ? beforeCs.content : "",
+              beforeHeight: beforeCs ? beforeCs.height : "",
+              beforeFlex: beforeCs ? beforeCs.flex : "",
+              afterHeight: afterCs ? afterCs.height : "",
+              fontFamily: cs.fontFamily,
+              fontSize: cs.fontSize,
+              fontWeight: cs.fontWeight,
+              lineHeight: cs.lineHeight,
+              letterSpacing: cs.letterSpacing,
+              marginTop: cs.marginTop,
+              marginBottom: cs.marginBottom,
+              paddingTop: cs.paddingTop,
+              paddingBottom: cs.paddingBottom,
+              paddingLeft: cs.paddingLeft,
+              paddingRight: cs.paddingRight,
+              borderTopWidth: cs.borderTopWidth,
+              borderBottomWidth: cs.borderBottomWidth
+            }
+          };
+        };
+        const wasEditing = Boolean(node.isEditing);
+        const captureHtml = async () => {
+          if (node.isEditing) {
+            const activeIframe = node.nodeEl.querySelector("iframe.embed-iframe");
+            if (activeIframe && activeIframe.contentDocument && activeIframe.contentDocument.activeElement && activeIframe.contentDocument.activeElement.blur) {
+              activeIframe.contentDocument.activeElement.blur();
+            }
+            if (activeIframe && activeIframe.blur) activeIframe.blur();
+            if (canvas.wrapperEl && canvas.wrapperEl.focus) canvas.wrapperEl.focus({ preventScroll: true });
+            node.setIsEditing(false);
+            if (canvas.deselectAll) canvas.deselectAll();
+          }
+          await waitStable(() => {
+            const pv = node.nodeEl.querySelector(".markdown-preview-view");
+            const embed = node.nodeEl.querySelector(".markdown-embed-content");
+            const sizer = node.nodeEl.querySelector(".markdown-preview-sizer");
+            if (!pv || (embed && win.getComputedStyle(embed).display === "none") || pv.getBoundingClientRect().height <= 0) return null;
+            return (sizer || pv).getBoundingClientRect();
+          }, win, 40);
+          await waitMs(60);
+          const scalePreview2 = getScale();
+          const rootRectPreview = (node.contentEl || node.nodeEl).getBoundingClientRect();
+          const embedContent = node.nodeEl.querySelector(".markdown-embed-content");
+          const previewView = node.nodeEl.querySelector(".markdown-preview-view");
+          const previewSizer = node.nodeEl.querySelector(".markdown-preview-sizer");
+          const previewSection = node.nodeEl.querySelector(".markdown-preview-section");
+          const items = [];
+          for (const el of [node.contentEl, embedContent, previewView, previewSizer, previewSection]) {
+            if (el) items.push(snapEl(el, win, rootRectPreview, scalePreview2, null));
+          }
+          const leafItems = [];
+          if (previewSection) {
+            const allEls = Array.from(previewSection.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, table, hr"));
+            for (const el of allEls.slice(0, 120)) {
+              if (el.matches("p") && el.parentElement && el.parentElement.matches("li") && el.parentElement.querySelectorAll(":scope > p").length === 1) continue;
+              const snapped = snapEl(el, win, rootRectPreview, scalePreview2, null);
+              items.push(snapped);
+              if (!el.matches("li > p")) leafItems.push(snapped);
+            }
+          }
+          return {
+            scalePreview: scalePreview2,
+            items,
+            leafItems,
+            sectionInnerHTML: previewSection ? previewSection.innerHTML : ""
+          };
+        };
+        const captureEdit = async () => {
+          if (!node.isEditing) {
+            if (canvas.selectOnly) canvas.selectOnly(node);
+            node.setIsEditing(true);
+            await waitMs(40);
+            if (!node.isEditing && typeof node.startEditing === "function") node.startEditing();
+          }
+          let editDoc = node.nodeEl.ownerDocument;
+          let iframeEl2 = null;
+          let cmContent = null;
+          for (let t = 0; t < 40; t++) {
+            await waitMs(45);
+            cmContent = node.nodeEl.querySelector(".cm-content");
+            if (cmContent && cmContent.getBoundingClientRect().height > 0) {
+              editDoc = node.nodeEl.ownerDocument;
+              iframeEl2 = null;
+              break;
+            }
+            const iframe = node.nodeEl.querySelector("iframe.embed-iframe");
+            if (iframe && iframe.contentDocument && iframe.contentDocument.body) {
+              const inner = iframe.contentDocument.querySelector(".cm-content");
+              const bodyReady = iframe.contentDocument.body.classList.contains("canvas-node-iframe-body");
+              if (inner && inner.getBoundingClientRect().height > 0 && bodyReady) {
+                cmContent = inner;
+                editDoc = iframe.contentDocument;
+                iframeEl2 = iframe;
+                break;
+              }
+            }
+          }
+          const editWin = editDoc.defaultView || win;
+          if ((_d = (_c = node.child) == null ? void 0 : _c.editMode) == null ? void 0 : _d.cm) {
+            try { node.child.editMode.cm.requestMeasure(); } catch (e) {}
+          }
+          await waitStable(() => {
+            const sizer = editDoc.querySelector(".cm-sizer");
+            return sizer ? sizer.getBoundingClientRect() : null;
+          }, editWin, 25);
+          await waitMs(60);
+          const scaleEdit = getScale();
+          const rootRectEdit = (node.contentEl || node.nodeEl).getBoundingClientRect();
+          const iframeOffset = iframeEl2 ? (() => {
+            const ir = iframeEl2.getBoundingClientRect();
+            return { top: (ir.top - rootRectEdit.top) / scaleEdit, left: (ir.left - rootRectEdit.left) / scaleEdit };
+          })() : null;
+          const items = [];
+          for (const sel of [".markdown-source-view", ".cm-editor", ".cm-scroller", ".cm-sizer", ".cm-content"]) {
+            const el = (iframeEl2 ? editDoc : node.nodeEl).querySelector(sel);
+            if (el) items.push(snapEl(el, editWin, rootRectEdit, scaleEdit, iframeOffset));
+          }
+          const leafItems = [];
+          if (cmContent) {
+            for (const el of Array.from(cmContent.children).slice(0, 120)) {
+              const snapped = snapEl(el, editWin, rootRectEdit, scaleEdit, iframeOffset);
+              items.push(snapped);
+              if (snapped.text.length > 0) leafItems.push(snapped);
+            }
+          }
+          return { scaleEdit, isIframeEditor: Boolean(iframeEl2), items, leafItems };
+        };
+        let htmlSnap;
+        let editSnap;
+        if (wasEditing) {
+          editSnap = await captureEdit();
+          htmlSnap = await captureHtml();
+          node.setIsEditing(true);
+        } else {
+          htmlSnap = await captureHtml();
+          editSnap = await captureEdit();
+          node.setIsEditing(false);
+        }
+        const scalePreview = htmlSnap.scalePreview;
+        const previewItems = htmlSnap.items;
+        const previewLeafItems = htmlSnap.leafItems;
+        const htmlDump = htmlSnap.sectionInnerHTML;
+        const iframeEl = editSnap.isIframeEditor;
+        const editItems = editSnap.items;
+        const editLeafItems = editSnap.leafItems;
+        const lineByLineDiff = [];
+        let ei = 0;
+        for (let hi = 0; hi < previewLeafItems.length; hi++) {
+          const hp = previewLeafItems[hi];
+          const hKey = hp.text.slice(0, 12);
+          let matchIdx = -1;
+          for (let j = ei; j < editLeafItems.length; j++) {
+            const eText = editLeafItems[j].text;
+            if (!hKey || eText.includes(hKey) || hKey.includes(eText.slice(0, 12))) {
+              matchIdx = j;
+              break;
+            }
+          }
+          if (matchIdx === -1) continue;
+          const ep = editLeafItems[matchIdx];
+          ei = matchIdx + 1;
+          lineByLineDiff.push({
+            index: hi,
+            tag: hp.tag,
+            text: hp.text,
+            htmlTop: hp.canvasRect.top,
+            editTop: ep.canvasRect.top,
+            topDiff: +(hp.canvasRect.top - ep.canvasRect.top).toFixed(2),
+            htmlHeight: hp.canvasRect.height,
+            editHeight: ep.canvasRect.height,
+            heightDiff: +(hp.canvasRect.height - ep.canvasRect.height).toFixed(2),
+            htmlFontSize: hp.style.fontSize,
+            editFontSize: ep.style.fontSize,
+            htmlLineHeight: hp.style.lineHeight,
+            editLineHeight: ep.style.lineHeight,
+            htmlMarginBottom: hp.style.marginBottom,
+            editPaddingBottom: ep.style.paddingBottom
+          });
+        }
+        const payload = {
+          capturedAt: new Date().toISOString(),
+          nodeId: node.id,
+          scale: +scalePreview.toFixed(4),
+          isIframeEditor: Boolean(iframeEl),
+          nodeSize: { width: node.width, height: node.height },
+          nodeClasses: node.nodeEl.className,
+          contentClasses: (_e = (_f = node.contentEl) == null ? void 0 : _f.className) != null ? _e : "",
+          markdownText: (_g = node.getData().text) != null ? _g : "",
+          lineByLineDiff,
+          htmlPreview: { items: previewItems, sectionInnerHTML: htmlDump },
+          editMode: { items: editItems }
+        };
+        const dumpDir = this.app.vault.configDir + "/plugins/thoughtnote-canvas/debug-dumps";
+        try {
+          if (!await this.app.vault.adapter.exists(dumpDir)) await this.app.vault.adapter.mkdir(dumpDir);
+        } catch (e) {}
+        const dNow = new Date();
+        const pad2 = (v) => String(v).padStart(2, "0");
+        const stamp = `${dNow.getFullYear()}${pad2(dNow.getMonth() + 1)}${pad2(dNow.getDate())}-${pad2(dNow.getHours())}${pad2(dNow.getMinutes())}${pad2(dNow.getSeconds())}`;
+        const outPath = `${dumpDir}/dump-${stamp}-${String(node.id || "card").slice(0, 8)}.json`;
+        const latestPath = this.app.vault.configDir + "/plugins/thoughtnote-canvas/debug-card-style-dump.json";
+        const serialized = JSON.stringify(payload, null, 2);
+        await this.app.vault.adapter.write(outPath, serialized);
+        await this.app.vault.adapter.write(latestPath, serialized);
+        new import_obsidian53.Notice(`已导出精准对比 (${lineByLineDiff.length} 行) 到 ${outPath}`);
+      }
+    });
+    this.addCommand({
+      id: "debug-dump-cm-readonly-vs-edit",
+      name: () => "调试：抓拍只读CM6与点击编辑后逐行差异",
+      callback: async () => {
+        var _a, _b, _c, _d, _e;
+        const view = (_a = this.app.workspace.getActiveViewOfType(import_obsidian53.ItemView)) != null ? _a : null;
+        const canvas = (_b = view == null ? void 0 : view.canvas) != null ? _b : this.getCanvases()[0];
+        if (!canvas) {
+          new import_obsidian53.Notice("未找到活动画布");
+          return;
+        }
+        let node = null;
+        for (const n of canvas.nodes.values()) {
+          if (n.isEditing && n.getData().type === "text" && n.nodeEl && n.nodeEl.isConnected) {
+            node = n;
+            break;
+          }
+        }
+        if (!node) {
+          for (const n of canvas.nodes.values()) {
+            if (n.getData().type === "text" && n.nodeEl && n.nodeEl.isConnected && n.nodeEl.matches(":hover")) {
+              node = n;
+              break;
+            }
+          }
+        }
+        if (!node && canvas.selection && canvas.selection.size > 0) {
+          for (const item of canvas.selection) {
+            if (item && typeof item.getData === "function" && item.getData().type === "text") {
+              node = item;
+              break;
+            }
+          }
+        }
+        if (!node || !node.nodeEl) {
+          new import_obsidian53.Notice("请先将鼠标悬停在卡片上，或点击进入要排查的任务行后再执行命令");
+          return;
+        }
+        const getCm = () => {
+          var _a2, _b2, _c2;
+          return (_c2 = persistentCardEditors.get(node)) != null ? _c2 : (_b2 = (_a2 = node.child) == null ? void 0 : _a2.editMode) == null ? void 0 : _b2.cm;
+        };
+        const cm = getCm();
+        if (!cm || !cm.dom || !cm.dom.isConnected) {
+          new import_obsidian53.Notice("当前卡片未挂载内联只读 CM6，请先确认处于只读 CodeMirror 模式并停留在视口内");
+          return;
+        }
+        const win = node.nodeEl.ownerDocument.defaultView || window;
+        const waitMs = (ms) => new Promise((resolve) => win.setTimeout(resolve, ms));
+        const nextFrame = () => new Promise((resolve) => win.requestAnimationFrame(() => resolve()));
+        const getScale = () => {
+          const nr = node.nodeEl.getBoundingClientRect();
+          if (nr.height > 0 && node.height > 0) return nr.height / node.height;
+          const z = Number.isFinite(canvas.tZoom) ? canvas.tZoom : (Number.isFinite(canvas.zoom) ? canvas.zoom : 0);
+          return Math.pow(2, z);
+        };
+        const snapCm = (stage) => {
+          const scale = getScale();
+          const rootRect = (node.contentEl || node.nodeEl).getBoundingClientRect();
+          const scroller = cm.scrollDOM;
+          const sizer = cm.dom.querySelector(".cm-sizer");
+          const content = cm.contentDOM;
+          const boxOf = (el) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            const cs = win.getComputedStyle(el);
+            return {
+              width: +(r.width / scale).toFixed(2),
+              height: +(r.height / scale).toFixed(2),
+              clientWidth: el.clientWidth,
+              scrollHeight: el.scrollHeight,
+              paddingLeft: cs.paddingLeft,
+              paddingRight: cs.paddingRight,
+              overflowY: cs.overflowY
+            };
+          };
+          const lines = [];
+          const lineEls = Array.from(content.querySelectorAll(":scope > .cm-line"));
+          for (let i = 0; i < lineEls.length; i++) {
+            const el = lineEls[i];
+            let docLine = -1;
+            try {
+              const pos = cm.posAtDOM(el, 0);
+              docLine = cm.state.doc.lineAt(pos).number;
+            } catch (e) {}
+            const r = el.getBoundingClientRect();
+            const cs = win.getComputedStyle(el);
+            const marker = el.querySelector(".mdc-list-marker, .task-list-item-checkbox, .cm-formatting-task");
+            let markerInfo = null;
+            if (marker) {
+              const mr = marker.getBoundingClientRect();
+              const mcs = win.getComputedStyle(marker);
+              markerInfo = {
+                tag: marker.tagName.toLowerCase(),
+                className: typeof marker.className === "string" ? marker.className : "",
+                canvasWidth: +(mr.width / scale).toFixed(2),
+                canvasHeight: +(mr.height / scale).toFixed(2),
+                inlineSize: mcs.inlineSize,
+                marginRight: mcs.marginRight
+              };
+            }
+            lines.push({
+              domIndex: i,
+              docLine,
+              text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60),
+              className: typeof el.className === "string" ? el.className : "",
+              canvasRect: {
+                top: +((r.top - rootRect.top) / scale).toFixed(2),
+                left: +((r.left - rootRect.left) / scale).toFixed(2),
+                width: +(r.width / scale).toFixed(2),
+                height: +(r.height / scale).toFixed(2)
+              },
+              style: {
+                paddingLeft: cs.paddingLeft,
+                paddingRight: cs.paddingRight,
+                paddingTop: cs.paddingTop,
+                paddingBottom: cs.paddingBottom,
+                textIndent: cs.textIndent,
+                mdcTaskIndentVar: el.style.getPropertyValue("--mdc-task-indent") || "",
+                fontSize: cs.fontSize,
+                lineHeight: cs.lineHeight,
+                wordBreak: cs.wordBreak,
+                overflowWrap: cs.overflowWrap,
+                whiteSpace: cs.whiteSpace
+              },
+              markerInfo,
+              innerHTML: el.innerHTML.slice(0, 600)
+            });
+          }
+          return {
+            stage,
+            scale: +scale.toFixed(4),
+            nodeClasses: node.nodeEl.className,
+            isEditing: Boolean(node.isEditing),
+            cmHasFocus: Boolean(cm.hasFocus),
+            cmReadOnly: Boolean(cm.state.readOnly),
+            cmContentEditable: cm.contentDOM.getAttribute("contenteditable"),
+            selectionHead: cm.state.selection.main.head,
+            selectionLine: cm.state.doc.lineAt(cm.state.selection.main.head).number,
+            containers: {
+              scroller: boxOf(scroller),
+              sizer: boxOf(sizer),
+              content: boxOf(content)
+            },
+            lines
+          };
+        };
+
+        const wasEditing = Boolean(node.isEditing);
+        let initialActiveSnap = null;
+        let clickPoint = null;
+        let targetDocLine = -1;
+        const prevHead = cm.state.selection.main.head;
+
+        if (wasEditing) {
+          await nextFrame();
+          initialActiveSnap = snapCm("initial_active_before_exit");
+          targetDocLine = cm.state.doc.lineAt(prevHead).number;
+          const coords = cm.coordsAtPos(prevHead);
+          if (coords) {
+            clickPoint = { x: (coords.left + coords.right) / 2, y: (coords.top + coords.bottom) / 2 };
+          }
+          if (cm.contentDOM && cm.contentDOM.blur) cm.contentDOM.blur();
+          if (canvas.wrapperEl && canvas.wrapperEl.focus) canvas.wrapperEl.focus({ preventScroll: true });
+          node.setIsEditing(false);
+          if (canvas.deselectAll) canvas.deselectAll();
+          await nextFrame();
+          await waitMs(120);
+          await nextFrame();
+        } else if (prevHead > 0) {
+          targetDocLine = cm.state.doc.lineAt(prevHead).number;
+          const coords = cm.coordsAtPos(prevHead);
+          if (coords) {
+            clickPoint = { x: (coords.left + coords.right) / 2, y: (coords.top + coords.bottom) / 2 };
+          }
+        }
+
+        const readonlySameLineSnap = snapCm("readonly_same_line");
+        if (prevHead > 0) {
+          try {
+            cm.dispatch({ selection: { anchor: 0 }, userEvent: "set" });
+          } catch (e) {}
+          await nextFrame();
+          await waitMs(80);
+          await nextFrame();
+        }
+        const readonlySnap = prevHead > 0 ? snapCm("readonly_cursor0_before_click") : readonlySameLineSnap;
+
+        if (!clickPoint) {
+          const vpRect = canvas.wrapperEl ? canvas.wrapperEl.getBoundingClientRect() : null;
+          const tasks = Array.from(cm.contentDOM.querySelectorAll(".cm-line.HyperMD-task-line"));
+          const inViewTask = vpRect ? tasks.find((el) => {
+            const er = el.getBoundingClientRect();
+            return er.bottom > vpRect.top && er.top < vpRect.bottom;
+          }) : null;
+          const candidateEl = (_d = (_c = inViewTask != null ? inViewTask : tasks[0]) != null ? _c : cm.contentDOM.querySelector(".cm-line.HyperMD-list-line")) != null ? _d : cm.contentDOM.querySelector(".cm-line");
+          if (candidateEl) {
+            try {
+              targetDocLine = cm.state.doc.lineAt(cm.posAtDOM(candidateEl, 0)).number;
+            } catch (e) {}
+            const r = candidateEl.getBoundingClientRect();
+            clickPoint = { x: r.left + Math.min(80, r.width * 0.4), y: r.top + Math.min(12, r.height * 0.5) };
+          }
+        }
+
+        if (canvas.selectOnly) canvas.selectOnly(node);
+        if (typeof node.startEditing === "function") node.startEditing(clickPoint || void 0);
+        else node.setIsEditing(true);
+
+        const frame0Snap = snapCm("click_frame0");
+        await nextFrame();
+        const frame1Snap = snapCm("click_frame1");
+        await waitMs(120);
+        await nextFrame();
+        const settledEditSnap = snapCm("click_settled_120ms");
+
+        if (!wasEditing) {
+          if (cm.contentDOM && cm.contentDOM.blur) cm.contentDOM.blur();
+          if (canvas.wrapperEl && canvas.wrapperEl.focus) canvas.wrapperEl.focus({ preventScroll: true });
+          node.setIsEditing(false);
+        }
+
+        const byLineRO = new Map(readonlySnap.lines.map((l) => [l.docLine, l]));
+        const refEditSnap = initialActiveSnap || settledEditSnap;
+        const changedLines = [];
+        for (const el of refEditSnap.lines) {
+          const ro = byLineRO.get(el.docLine);
+          if (!ro) continue;
+          const roClsNorm = ro.className.replace(/\bcm-active\b/g, "").replace(/\s+/g, " ").trim();
+          const edClsNorm = el.className.replace(/\bcm-active\b/g, "").replace(/\s+/g, " ").trim();
+          const diffs = [];
+          if (Math.abs(ro.canvasRect.height - el.canvasRect.height) > 0.05) diffs.push(`height:${ro.canvasRect.height}->${el.canvasRect.height}`);
+          if (Math.abs(ro.canvasRect.width - el.canvasRect.width) > 0.05) diffs.push(`width:${ro.canvasRect.width}->${el.canvasRect.width}`);
+          if (ro.style.paddingLeft !== el.style.paddingLeft) diffs.push(`paddingLeft:${ro.style.paddingLeft}->${el.style.paddingLeft}`);
+          if (ro.style.textIndent !== el.style.textIndent) diffs.push(`textIndent:${ro.style.textIndent}->${el.style.textIndent}`);
+          if (ro.style.mdcTaskIndentVar !== el.style.mdcTaskIndentVar) diffs.push(`--mdc-task-indent:${ro.style.mdcTaskIndentVar}->${el.style.mdcTaskIndentVar}`);
+          if (roClsNorm !== edClsNorm) diffs.push(`class:${roClsNorm}->${edClsNorm}`);
+          const roMW = ro.markerInfo ? ro.markerInfo.canvasWidth : null;
+          const edMW = el.markerInfo ? el.markerInfo.canvasWidth : null;
+          if (roMW !== edMW) diffs.push(`markerWidth:${roMW}->${edMW}`);
+          if (ro.innerHTML !== el.innerHTML) diffs.push("innerHTML_changed");
+          if (diffs.length > 0 || el.docLine === targetDocLine) {
+            changedLines.push({
+              docLine: el.docLine,
+              isTargetLine: el.docLine === targetDocLine,
+              text: el.text,
+              diffs,
+              readonly: ro,
+              active: el
+            });
+          }
+        }
+
+        const payload = {
+          capturedAt: new Date().toISOString(),
+          nodeId: node.id,
+          wasEditing,
+          prevHead,
+          targetDocLine,
+          clickPoint,
+          changedLinesCount: changedLines.length,
+          changedLines,
+          stages: {
+            readonly_same_line: { ...readonlySameLineSnap, lines: void 0 },
+            readonly_cursor0_before_click: { ...readonlySnap, lines: void 0 },
+            click_frame0: { ...frame0Snap, lines: void 0 },
+            click_frame1: { ...frame1Snap, lines: void 0 },
+            click_settled_120ms: { ...settledEditSnap, lines: void 0 },
+            initial_active_before_exit: initialActiveSnap ? { ...initialActiveSnap, lines: void 0 } : null
+          },
+          targetLineTimeline: {
+            readonlySameLine: readonlySameLineSnap.lines.find((l) => l.docLine === targetDocLine) || null,
+            readonlyCursor0: byLineRO.get(targetDocLine) || null,
+            frame0: frame0Snap.lines.find((l) => l.docLine === targetDocLine) || null,
+            frame1: frame1Snap.lines.find((l) => l.docLine === targetDocLine) || null,
+            settled120ms: settledEditSnap.lines.find((l) => l.docLine === targetDocLine) || null,
+            initialActive: initialActiveSnap ? (initialActiveSnap.lines.find((l) => l.docLine === targetDocLine) || null) : null
+          }
+        };
+
+        const dumpDir = this.app.vault.configDir + "/plugins/thoughtnote-canvas/debug-dumps";
+        try {
+          if (!await this.app.vault.adapter.exists(dumpDir)) await this.app.vault.adapter.mkdir(dumpDir);
+        } catch (e) {}
+        const dNow = new Date();
+        const pad2 = (v) => String(v).padStart(2, "0");
+        const stamp = `${dNow.getFullYear()}${pad2(dNow.getMonth() + 1)}${pad2(dNow.getDate())}-${pad2(dNow.getHours())}${pad2(dNow.getMinutes())}${pad2(dNow.getSeconds())}`;
+        const outPath = `${dumpDir}/cm-readonly-vs-edit-${stamp}-${String(node.id || "card").slice(0, 8)}.json`;
+        await this.app.vault.adapter.write(outPath, JSON.stringify(payload, null, 2));
+        new import_obsidian53.Notice(`已导出只读CM6 vs 编辑对比 (${changedLines.length} 条记录) 到 ${outPath}`);
+      }
+    });
     this.windowsManager = new WindowsManager(this);
     this.patchers = PATCHERS.map((Patcher2) => {
       try {
