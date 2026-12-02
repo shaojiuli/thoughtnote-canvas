@@ -403,7 +403,8 @@
   pointer-events: none !important;
   transition: none !important;
 }
-.canvas.is-exporting .collapse-button {
+.canvas.is-exporting .collapse-button,
+.canvas.is-exporting .ce-card-move-handle {
   display: none;
 }
 .canvas.is-exporting #watermark-ac {
@@ -633,6 +634,18 @@
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr) > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, hr) {
   margin-block: 0;
 }
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section :is(p, h1, h2, h3, h4, h5, h6, li, blockquote) {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  -webkit-line-break: after-white-space !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section :is(p, h1, h2, h3, h4, h5, h6) {
+  white-space: pre-wrap !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section blockquote {
+  font-style: normal;
+  padding-inline-start: calc(14px - var(--blockquote-border-thickness, 2px));
+}
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-blockquote, .el-pre, .el-hr) > :is(p, h1, h2, h3, h4, h5, h6, blockquote, pre, hr),
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-ul, .el-ol) > p.ce-card-continuation {
   margin-block-end: 0.45lh;
@@ -651,22 +664,32 @@
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
   line-height: var(--line-height-normal);
 }
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
+  padding-block: 2.4px;
+  min-height: 0;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:not(:nth-child(1 of :not(.markdown-preview-pusher))) {
+  padding-block-start: var(--size-4-2);
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table:not([data-ce-table-gap-lines]) {
+  margin-block-start: 0;
+}
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section [data-ce-has-gap="true"] {
   margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-gap-lines, 1) * 1.45) !important;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-table)) {
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr, .el-table)) {
   padding-block-end: 1lh;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ .el-p > p[data-ce-has-gap="true"]) {
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr) [data-ce-has-gap="true"]) {
   padding-block-end: 0;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-table)) > table {
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr, .el-table)) > table {
   margin-block-end: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ .el-table) {
-  padding-block-end: calc(1lh + var(--size-4-2));
+  padding-block-end: 1lh;
 }
-.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table + :is(.el-p, .el-table) > :is(p, table) {
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table + :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr, .el-table) > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, hr, table):not([data-ce-has-gap="true"], [data-ce-table-gap-lines]) {
   margin-block-start: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ .el-table > table[data-ce-table-gap-lines]) {
@@ -730,6 +753,18 @@
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-line.HyperMD-header.ce-card-first-content-line {
   padding-block-start: 0 !important;
+}
+.canvas-node.ce-card-text .canvas-node-content .cm-fold-indicator {
+  position: relative;
+}
+.canvas-node.ce-card-text .canvas-node-content :is(.cm-fold-indicator, .markdown-preview-view .collapse-indicator) {
+  z-index: 5;
+  cursor: pointer;
+}
+.canvas-node.ce-card-text .canvas-node-content :is(.cm-fold-indicator, .markdown-preview-view .collapse-indicator)::before {
+  content: "";
+  position: absolute;
+  inset: -8px -8px -8px -12px;
 }
 .canvas-node.ce-card-persistent-editor-readonly :is(iframe.embed-iframe.is-controlled, .ce-card-persistent-editor-inline) {
   pointer-events: none;
@@ -800,33 +835,40 @@
 .canvas-node.ce-card-smooth-editing .canvas-node-content > .markdown-embed-content:has(> .markdown-preview-view) + .markdown-embed-content > iframe.embed-iframe.is-controlled:not(.ce-card-editor-ready) {
   opacity: 0;
 }
+.canvas-wrapper .canvas-node:not(.canvas-node-group, .is-dummy) > .canvas-node-container {
+  border-radius: 4px;
+}
 .canvas-node > .ce-card-move-handle {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
+  inset-block-end: 100%;
+  inset-inline-end: 6px;
   z-index: 5;
   display: grid;
   place-items: center;
-  width: min(44px, 100%);
-  height: min(32px, 100%);
+  width: min(32px, 100%);
+  height: 15px;
   overflow: hidden;
-  border-start-end-radius: var(--ce-card-grip-corner-radius, var(--radius-m, 8px));
-  border-end-start-radius: var(--radius-s, 4px);
-  background: color-mix(in srgb, var(--text-muted) 7%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-muted) 14%, transparent);
-  color: color-mix(in srgb, var(--text-muted) 42%, transparent);
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--mytheme-card-paper, var(--background-primary)) 82%, #000);
+  border-bottom: none;
+  background: color-mix(in srgb, var(--mytheme-card-paper, var(--background-primary)) 93%, #000);
+  color: color-mix(in srgb, var(--text-muted) 42%, var(--mytheme-card-paper, var(--background-primary)));
   cursor: grab;
   user-select: none;
 }
 .canvas-node > .ce-card-move-handle:hover,
 .canvas-node > .ce-card-move-handle.ce-card-move-over-resizer {
-  background: color-mix(in srgb, var(--text-muted) 18%, transparent);
-  color: color-mix(in srgb, var(--text-muted) 85%, transparent);
+  background: color-mix(in srgb, var(--mytheme-card-paper, var(--background-primary)) 87%, #000);
+  color: color-mix(in srgb, var(--text-muted) 68%, var(--mytheme-card-paper, var(--background-primary)));
 }
 .canvas-node > .ce-card-move-handle svg {
   display: block;
-  width: min(26px, 100%);
-  height: min(26px, 100%);
+  width: 18px;
+  height: 10px;
+  stroke-width: 1.8;
   pointer-events: none;
 }
 .canvas-node-resizer.ce-card-move-over-resizer {
@@ -923,6 +965,14 @@ button.mindmap-collapse-toggle[data-branch=bottom] {
   left: 50%;
   transform: translate(-50%, calc(16px * var(--zoom-multiplier))) scale(var(--zoom-multiplier));
   transform-origin: center top;
+}
+button.mindmap-collapse-toggle[aria-expanded=true] {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.canvas-node:is(:hover, .is-focused, .is-selected, .is-editing) > button.mindmap-collapse-toggle[aria-expanded=true],
+button.mindmap-collapse-toggle[aria-expanded=true]:is(:hover, :focus-visible) {
+  opacity: 1;
 }
 .ce-branch-controls {
   position: absolute;
@@ -3591,7 +3641,7 @@ button.ce-branch-button[data-side=bottom] {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 10;
+  z-index: 25;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -3935,16 +3985,40 @@ button.ce-branch-button[data-side=bottom] {
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
 }
+.ce-recommended-plugin-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
 .ce-recommended-plugin-name {
   font-weight: 600;
   color: var(--text-normal);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .ce-recommended-plugin-desc {
   font-size: 12px;
   color: var(--text-muted);
   margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ce-recommended-plugin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.ce-recommended-plugin-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ce-recommended-plugin-link:hover {
+  text-decoration: underline;
 }
 .ce-recommended-plugin-status {
+  flex-shrink: 0;
   font-size: 12px;
   padding: 2px 8px;
   border-radius: 999px;
@@ -3955,4 +4029,63 @@ button.ce-branch-button[data-side=bottom] {
 .ce-recommended-plugin-status.is-installed {
   background: rgba(20, 163, 106, 0.14);
   color: #14A36A;
+}
+
+.canvas-wrapper.ce-zoom-freezing .canvas-node:not(.is-editing) > .canvas-node-container > .canvas-node-content,
+.canvas-wrapper.ce-zoom-freezing .canvas-node:not(.is-editing) .ce-overview-overlay {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.setting-item.ce-multiselect-setting {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.setting-item.ce-multiselect-setting .ce-multiselect-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.setting-item.ce-multiselect-setting .ce-multiselect-header .setting-item-control {
+  flex-shrink: 0;
+  gap: 6px;
+}
+.ce-multiselect-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+button.ce-multiselect-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+button.ce-multiselect-chip:hover {
+  border-color: var(--background-modifier-border-hover);
+  color: var(--text-normal);
+}
+button.ce-multiselect-chip.is-selected {
+  background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+  font-weight: 500;
+}
+button.ce-multiselect-chip .ce-multiselect-check {
+  font-size: 11px;
+  opacity: 0.35;
+}
+button.ce-multiselect-chip.is-selected .ce-multiselect-check {
+  color: var(--interactive-accent);
+  opacity: 1;
 }

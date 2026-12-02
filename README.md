@@ -16,11 +16,13 @@ Key Highlights:
    - Switch between **Mindmap** (center-anchored) and **Free edge** styles: edges stay horizontal while the target card center remains within the source card's height, and switch to corner-anchored diagonals outside that range, paired with a narrow default arrowhead that rotates along the incoming line direction and tucks cleanly beneath the parent card.
 
 3. **iThoughts-Style Mindmap Shortcuts & Branch Folding**
-   - Green `+` branch buttons on left/right/bottom card sides with independent multi-level folding for right and bottom branches.
+   - Green `+` branch buttons on left/right/bottom card sides with independent multi-level folding for right and bottom branches (expanded `-` collapse toggles appear on hover, selection, or editing; collapsed `+` toggles remain visible).
+   - Supports downward mid-insertion when splitting downward branches, partial subtree rearrangement (*Rearrange selected cards* in the multi-card context menu), and `60px` default horizontal/vertical branch spacing.
    - Full keyboard workflow on single-selected cards: `Tab` (child right), `Enter` (sibling below), `Ctrl+→/←` (demote into previous sibling / promote up), `Ctrl+↑/↓` (swap sibling order by canvas position), and `Alt+Arrow` (navigate across cards).
 
-4. **OneNote-Style Writing, Three-Tier Zoom Rendering & Canvas Search**
-   - Hover-to-select, click-anywhere-to-edit, drag-to-resize table column widths, double-click grip/right-border auto-fit, and clean Markdown/table pasting onto blank canvas areas.
+4. **OneNote-Style Writing, Multi-Card PNG Export & Three-Tier Zoom Rendering**
+   - Hover-to-select, click-anywhere-to-edit, `Ctrl/Cmd+Click` multi-selection with multi-selection drag lock, On2Od-style top-right horizontal 6-dot drag handle (`4px` card corners), enlarged heading/list fold hit area, drag-to-resize table column widths, reliable `Backspace`/`Delete` removal of blank lines immediately above tables, double-click grip/right-border auto-fit, and clean Markdown/table pasting onto blank canvas areas.
+   - **Multi-Card PNG Copy & Export**: Right-click multi-selected cards to **Copy card image** or **Export card image** as PNG with full card borders, connecting edges, and arrowheads preserved.
    - **Three-Tier Zoom Rendering** (with *Read-only CodeMirror preview (experimental)* enabled, configured via *Zoom threshold* default `0.4` and *Read-only CodeMirror zoom threshold* default `0.7`):
      1. **Overview Tier (`zoom < 0.4`)**: Renders lightweight wrapped text overviews with direct left-click card dragging and releases parked read-only CodeMirror editors; double-click editing remains allowed.
      2. **Mid-Zoom HTML-First Tier (`0.4 <= zoom < 0.7`)**: Renders and preloads (`0.4×` margin) native **HTML** without progressively mounting read-only CodeMirror during pan/hover. CodeMirror is mounted on demand only when **left-clicking a card to edit**, and only the **1 most recently edited card** stays cached as read-only CodeMirror after exiting edit (released back to HTML when editing another card, panning out of view, or zooming `< 0.4`), keeping pan/zoom overhead minimal.
@@ -35,7 +37,7 @@ Key Highlights:
 | --- | --- |
 | **Basic** | Language, double-click card creation type, paste alignment, default card fonts, and collapsible companion plugins list (`Flexplorer`, `Hider`, `Open in New Tab`). |
 | **Canvas** | Overview zoom threshold (`0.4`), read-only CodeMirror zoom threshold (`0.7`) & overview styling, status/word-count/size badges, canvas toolbar & zoom scaling, square grid, and batch split/merge tools. |
-| **Cards** | Default card dimensions, hover/smooth editing, read-only CodeMirror preview & table widths, granular toggles for card/editor context menus & editor toolbar, auto-resize, node styles, and collapsible groups. |
+| **Cards** | Default card dimensions, hover/smooth editing, read-only CodeMirror preview & table widths, pill-chip multi-select toggles for single/multi-card floating toolbars, card/editor context menus & `min-Director` toolbar items, auto-resize, node styles, and collapsible groups. |
 | **Edges** | Granular toggles for the edge context menu, line width/path/arrowhead styles, floating & flip edges, and edge highlight/selection. |
 | **Mindmap** | Branch buttons & spacing, default child edge style (Mindmap / Free edge), paragraph annotation cards, hover order tooltip, arrow-follows-line direction, and iThoughts keyboard movement. |
 | **Advanced** | Canvas metadata link compatibility, Portals, Focus mode, and Canvas encapsulation. |

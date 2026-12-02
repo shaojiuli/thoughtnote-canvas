@@ -444,8 +444,24 @@ var en = {
   "settings.general.defaultCardLatinFont.description": "Enter an installed font family. Defaults to Calibri in preview and editing.",
   "settings.general.hideBottomCardMenu.label": "Hide bottom canvas toolbar",
   "settings.general.hideBottomCardMenu.description": "Hide the card creation, group, and mind map rearrangement buttons at the bottom of all canvases immediately.",
-  "settings.general.hideCardSelectionToolbar.label": "Disable the floating toolbar above selected cards",
-  "settings.general.hideCardSelectionToolbar.description": "Skip building the toolbar above selected Canvas cards. The context menu remains available. On by default and takes effect immediately.",
+  "settings.cardFloatingToolbarSettings.label": "Card floating toolbar",
+  "settings.cardFloatingToolbarSettings.description": "Control whether the floating toolbar above selected cards appears for single-card or multi-card selections. Takes effect immediately.",
+  "settings.general.showSingleCardSelectionToolbar.label": "Show when 1 card is selected",
+  "settings.general.showSingleCardSelectionToolbar.description": "Display the native floating toolbar above a single selected card (off by default; use the right-click menu instead).",
+  "settings.general.showMultiCardSelectionToolbar.label": "Show when 2+ cards are selected",
+  "settings.general.showMultiCardSelectionToolbar.description": "Display the native floating toolbar above multiple selected cards for alignment and distribution (on by default).",
+  "settings.general.singleCardToolbarItems.label": "Single-card toolbar buttons",
+  "settings.general.singleCardToolbarItems.description": "Click chips to pick which buttons appear when 1 card is selected.",
+  "settings.general.multiCardToolbarItems.label": "Multi-card toolbar buttons",
+  "settings.general.multiCardToolbarItems.description": "Click chips to pick which buttons appear when 2+ cards are selected.",
+  "settings.general.singleCardContextMenuItems.label": "Single-card right-click menu",
+  "settings.general.singleCardContextMenuItems.description": "Click chips to pick which items appear when right-clicking 1 card.",
+  "settings.general.multiCardContextMenuItems.label": "Multi-card right-click menu",
+  "settings.general.multiCardContextMenuItems.description": "Click chips to pick which items appear when right-clicking 2+ selected cards.",
+  "settings.general.editorContextMenuItems.label": "Editor right-click menu items",
+  "settings.general.editorContextMenuItems.description": "Click chips to pick which items appear in the right-click menu while editing a card.",
+  "settings.general.edgeContextMenuItems.label": "Edge right-click menu items",
+  "settings.general.edgeContextMenuItems.description": "Click chips to pick which options appear in the enhanced edge right-click menu.",
   "settings.cardContextMenuSettings.label": "Card context menu & toolbar",
   "settings.cardContextMenuSettings.description": "Control the floating toolbar and right-click menu behavior for selected cards.",
   "settings.editorContextMenuSettings.label": "Editor context menu",
@@ -492,6 +508,8 @@ var en = {
   "settings.general.cardMenuExportImage.description": "Show Copy card image and Export card image in the card right-click menu.",
   "settings.general.cardMenuSelectSameColor.label": "Show 'Select same color cards'",
   "settings.general.cardMenuSelectSameColor.description": "Show Select same color cards in the card right-click menu.",
+  "settings.general.cardMenuRearrangeSelection.label": "Show 'Rearrange selected'",
+  "settings.general.cardMenuRearrangeSelection.description": "Show Rearrange selected in the right-click menu when 2 or more cards are selected.",
   "settings.general.cardMenuStyleAttributes.label": "Show 'Manage card attributes'",
   "settings.general.cardMenuStyleAttributes.description": "Show Manage card attributes in the card right-click menu.",
   "settings.general.cardMenuRemove.label": "Show 'Remove'",
@@ -662,6 +680,8 @@ var en = {
   "settings.stableCardSpacingEnabled.label": "Match preview and editor spacing",
   "settings.cardCodeMirrorPreviewEnabled.label": "Read-only CodeMirror preview (experimental)",
   "settings.cardCodeMirrorPreviewEnabled.description": "At editable zoom, load read-only CodeMirror directly, show the text once the layout stabilizes, and reuse the editor when editing. Zooming out releases read-only editors and restores the overview.",
+  "settings.smoothZoomDeferReflowEnabled.label": "Zoom layer freeze (experimental)",
+  "settings.smoothZoomDeferReflowEnabled.description": "OneNote-style zoom handling: keeps card GPU layers locked while zooming (temporarily blurry without vertical text jitter) and defers overview, read-only CodeMirror, table, and anchor reflows until zoom settles (~180ms).",
   "settings.cardCodeMirrorPreviewScope.label": "Loading scope",
   "settings.cardCodeMirrorPreviewScope.description": "Visible area only loads cards as you pan and releases them when they leave the viewport. Whole canvas loads visible cards first, then preloads offscreen cards in batches.",
   "settings.cardCodeMirrorPreviewScope.whole": "Whole canvas",
@@ -932,6 +952,7 @@ var en = {
   "cmd.editSelectedNode": "Edit selected node",
   "cmd.splitByH1": "Split into mindmap by H1 headings",
   "mindmap.rearrange": "Rearrange all",
+  "mindmap.rearrangeSelected": "Rearrange selected",
   "mindmap.notice.finishEditing": "Finish editing or dragging the card before rearranging.",
   "mindmap.notice.changedDuringRearrange": "The canvas changed during rearrangement. Please rearrange again.",
   "mindmap.notice.rearrangeFailed": "Rearrangement failed. See the console for details.",
@@ -968,8 +989,24 @@ var zhCn = {
   "settings.general.defaultCardLatinFont.description": "\u8F93\u5165\u7CFB\u7EDF\u5B57\u4F53\u540D\u79F0\u3002\u9ED8\u8BA4 Calibri\uFF0C\u9002\u7528\u4E8E\u5361\u7247\u9884\u89C8\u548C\u7F16\u8F91\u3002",
   "settings.general.hideBottomCardMenu.label": "\u9690\u85CF\u767D\u677F\u5E95\u90E8\u5DE5\u5177\u680F",
   "settings.general.hideBottomCardMenu.description": "\u9690\u85CF\u767D\u677F\u5E95\u90E8\u7684\u5361\u7247\u521B\u5EFA\u3001\u7FA4\u7EC4\u548C\u601D\u7EF4\u5BFC\u56FE\u6574\u7406\u6309\u94AE\uFF0C\u7ACB\u5373\u5E94\u7528\u5230\u6240\u6709\u767D\u677F\u3002",
-  "settings.general.hideCardSelectionToolbar.label": "\u505C\u7528\u5361\u7247\u9876\u90E8\u60AC\u6D6E\u5DE5\u5177\u680F",
-  "settings.general.hideCardSelectionToolbar.description": "\u9009\u4E2D\u5361\u7247\u65F6\u8DF3\u8FC7\u9876\u90E8\u5DE5\u5177\u680F\u7684\u6784\u5EFA\uFF0C\u53EF\u7EE7\u7EED\u4F7F\u7528\u53F3\u952E\u83DC\u5355\u3002\u9ED8\u8BA4\u5F00\u542F\uFF0C\u7ACB\u5373\u751F\u6548\u3002",
+  "settings.cardFloatingToolbarSettings.label": "\u5361\u7247\u9876\u90E8\u60AC\u6D6E\u5DE5\u5177\u680F",
+  "settings.cardFloatingToolbarSettings.description": "\u5206\u522B\u8BBE\u7F6E\u9009\u4E2D\u5355\u4E2A\u5361\u7247\u6216\u6846\u9009\u591A\u4E2A\u5361\u7247\u65F6\uFF0C\u662F\u5426\u663E\u793A\u5361\u7247\u9876\u90E8\u7684\u60AC\u6D6E\u5DE5\u5177\u680F\uFF08\u7ACB\u5373\u751F\u6548\uFF09\u3002",
+  "settings.general.showSingleCardSelectionToolbar.label": "\u9009\u4E2D\u5355\u4E2A\u5361\u7247\u65F6\u663E\u793A",
+  "settings.general.showSingleCardSelectionToolbar.description": "\u4EC5\u9009\u4E2D 1 \u5F20\u5361\u7247\u65F6\u663E\u793A\u539F\u751F\u9876\u90E8\u60AC\u6D6E\u5DE5\u5177\u680F\uFF08\u9ED8\u8BA4\u5173\u95ED\uFF0C\u53EF\u7528\u53F3\u952E\u83DC\u5355\u4EE3\u66FF\uFF09\u3002",
+  "settings.general.showMultiCardSelectionToolbar.label": "\u9009\u4E2D\u591A\u4E2A\u5361\u7247\u65F6\u663E\u793A",
+  "settings.general.showMultiCardSelectionToolbar.description": "\u6846\u9009 2 \u5F20\u53CA\u4EE5\u4E0A\u5361\u7247\u65F6\u663E\u793A\u9876\u90E8\u60AC\u6D6E\u5DE5\u5177\u680F\uFF0C\u65B9\u4FBF\u4F7F\u7528\u5BF9\u9F50\u4E0E\u5206\u5E03\u6392\u5E8F\u5DE5\u5177\uFF08\u9ED8\u8BA4\u5F00\u542F\uFF09\u3002",
+  "settings.general.singleCardToolbarItems.label": "\u5355\u9009\u5DE5\u5177\u680F\u663E\u793A\u9879",
+  "settings.general.singleCardToolbarItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u9009\u4E2D\u5355\u4E2A\u5361\u7247\u65F6\u8981\u663E\u793A\u7684\u6309\u94AE\u3002",
+  "settings.general.multiCardToolbarItems.label": "\u591A\u9009\u5DE5\u5177\u680F\u663E\u793A\u9879",
+  "settings.general.multiCardToolbarItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u6846\u9009\u591A\u4E2A\u5361\u7247\u65F6\u8981\u663E\u793A\u7684\u6309\u94AE\uFF08\u5982\u5BF9\u9F50\u4E0E\u5206\u5E03\u3001\u521B\u5EFA\u5206\u7EC4\u7B49\uFF09\u3002",
+  "settings.general.singleCardContextMenuItems.label": "\u5355\u5361\u53F3\u952E\u83DC\u5355\u663E\u793A\u9879",
+  "settings.general.singleCardContextMenuItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u53F3\u952E\u5355\u5F20\u5361\u7247\u65F6\u8981\u663E\u793A\u7684\u83DC\u5355\u9879\u3002",
+  "settings.general.multiCardContextMenuItems.label": "\u591A\u5361\u53F3\u952E\u83DC\u5355\u663E\u793A\u9879",
+  "settings.general.multiCardContextMenuItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u6846\u9009 2 \u5F20\u53CA\u4EE5\u4E0A\u5361\u7247\u53F3\u952E\u65F6\u8981\u663E\u793A\u7684\u83DC\u5355\u9879\u3002",
+  "settings.general.editorContextMenuItems.label": "\u7F16\u8F91\u6A21\u5F0F\u53F3\u952E\u83DC\u5355\u663E\u793A\u9879",
+  "settings.general.editorContextMenuItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u5728\u5361\u7247\u5185\u7F16\u8F91\u6587\u5B57\u53F3\u952E\u65F6\u8981\u663E\u793A\u7684\u83DC\u5355\u9879\u3002",
+  "settings.general.edgeContextMenuItems.label": "\u8FDE\u7EBF\u53F3\u952E\u83DC\u5355\u663E\u793A\u9879",
+  "settings.general.edgeContextMenuItems.description": "\u70B9\u51FB\u591A\u9009\u6807\u7B7E\u52FE\u9009\u589E\u5F3A\u540E\u7684\u8FDE\u7EBF\u53F3\u952E\u83DC\u5355\u4E2D\u8981\u663E\u793A\u7684\u529F\u80FD\u9879\u3002",
   "settings.cardContextMenuSettings.label": "\u5361\u7247\u53F3\u952E\u83DC\u5355\u4E0E\u5DE5\u5177\u680F",
   "settings.cardContextMenuSettings.description": "\u914D\u7F6E\u9009\u4E2D\u5361\u7247\u65F6\u7684\u9876\u90E8\u60AC\u6D6E\u5DE5\u5177\u680F\u4E0E\u53F3\u952E\u83DC\u5355\u884C\u4E3A\u3002",
   "settings.editorContextMenuSettings.label": "\u7F16\u8F91\u6A21\u5F0F\u53F3\u952E\u83DC\u5355",
@@ -1016,6 +1053,8 @@ var zhCn = {
   "settings.general.cardMenuExportImage.description": "\u5728\u5361\u7247\u53F3\u952E\u83DC\u5355\u4E2D\u663E\u793A\u590D\u5236\u548C\u5BFC\u51FA\u5361\u7247\u56FE\u7247\u3002",
   "settings.general.cardMenuSelectSameColor.label": "\u663E\u793A\u201C\u9009\u4E2D\u540C\u8272\u5361\u7247\u201D",
   "settings.general.cardMenuSelectSameColor.description": "\u5728\u5361\u7247\u53F3\u952E\u83DC\u5355\u4E2D\u663E\u793A\u9009\u4E2D\u540C\u8272\u5361\u7247\u3002",
+  "settings.general.cardMenuRearrangeSelection.label": "\u663E\u793A\u201C\u91CD\u6392\u9009\u4E2D\u5361\u7247\u201D",
+  "settings.general.cardMenuRearrangeSelection.description": "\u5F53\u6846\u9009 2 \u5F20\u53CA\u4EE5\u4E0A\u5361\u7247\u65F6\uFF0C\u5728\u53F3\u952E\u83DC\u5355\u4E2D\u663E\u793A\u91CD\u6392\u9009\u4E2D\u5361\u7247\u3002",
   "settings.general.cardMenuStyleAttributes.label": "\u663E\u793A\u201C\u7BA1\u7406\u5361\u7247\u5C5E\u6027\u201D",
   "settings.general.cardMenuStyleAttributes.description": "\u5728\u5361\u7247\u53F3\u952E\u83DC\u5355\u4E2D\u663E\u793A\u7BA1\u7406\u5361\u7247\u5C5E\u6027\u3002",
   "settings.general.cardMenuRemove.label": "\u663E\u793A\u201C\u79FB\u9664\u201D",
@@ -1184,6 +1223,8 @@ var zhCn = {
   "settings.cardHoverEditingEnabled.label": "\u60AC\u505C\u9009\u4E2D\uFF0C\u5355\u51FB\u7F16\u8F91",
   "settings.cardHoverEditingEnabled.description": "\u9F20\u6807\u60AC\u505C\u9009\u4E2D\u6587\u672C\u6216 Markdown \u5361\u7247\uFF0C\u5355\u51FB\u6B63\u6587\u4ECE\u70B9\u51FB\u4F4D\u7F6E\u5F00\u59CB\u7F16\u8F91\u3002\u62D6\u52A8\u3001\u4FEE\u9970\u952E\u591A\u9009\u3001\u94FE\u63A5\u548C\u8868\u683C\u624B\u67C4\u7EE7\u7EED\u4F7F\u7528\u539F\u64CD\u4F5C\u3002",
   "settings.stableCardSpacingEnabled.label": "\u7EDF\u4E00\u9884\u89C8\u4E0E\u7F16\u8F91\u6392\u7248",
+  "settings.smoothZoomDeferReflowEnabled.label": "缩放冻结防偏移（实验）",
+  "settings.smoothZoomDeferReflowEnabled.description": "参考 OneNote 缩放体验：缩放过程中锁定卡片 GPU 合成纹理（略微模糊但抑制文字上下偏移）并延后概览模式、只读 CodeMirror 与表格等重排，待缩放停稳（约 180ms）后逐步恢复清晰渲染。",
   "settings.cardCodeMirrorPreviewEnabled.label": "\u53EA\u8BFB CodeMirror \u9884\u89C8\uFF08\u5B9E\u9A8C\uFF09",
   "settings.cardCodeMirrorPreviewEnabled.description": "\u8FBE\u5230\u53EF\u7F16\u8F91\u500D\u7387\u65F6\u76F4\u63A5\u52A0\u8F7D\u53EA\u8BFB CodeMirror\uFF0C\u6392\u7248\u7A33\u5B9A\u540E\u663E\u793A\u6B63\u6587\uFF0C\u5E76\u5728\u8FDB\u5165\u7F16\u8F91\u65F6\u590D\u7528\u3002\u7F29\u5C0F\u5230\u6982\u89C8\u65F6\u91CA\u653E\u53EA\u8BFB\u7F16\u8F91\u5668\uFF0C\u6062\u590D\u7F29\u7565\u663E\u793A\u3002",
   "settings.cardCodeMirrorPreviewScope.label": "\u52A0\u8F7D\u8303\u56F4",
@@ -1456,6 +1497,7 @@ var zhCn = {
   "cmd.editSelectedNode": "\u7F16\u8F91\u9009\u4E2D\u8282\u70B9",
   "cmd.splitByH1": "\u6309 H1 \u6807\u9898\u62C6\u5206\u4E3A\u601D\u7EF4\u5BFC\u56FE",
   "mindmap.rearrange": "\u6574\u4F53\u91CD\u6392",
+  "mindmap.rearrangeSelected": "\u91CD\u6392\u9009\u4E2D\u5361\u7247",
   "mindmap.notice.finishEditing": "\u8BF7\u5148\u7ED3\u675F\u5361\u7247\u7F16\u8F91\u6216\u62D6\u52A8\uFF0C\u518D\u8FDB\u884C\u6574\u4F53\u91CD\u6392\u3002",
   "mindmap.notice.changedDuringRearrange": "\u753B\u5E03\u5728\u91CD\u6392\u671F\u95F4\u53D1\u751F\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u91CD\u6392\u3002",
   "mindmap.notice.rearrangeFailed": "\u91CD\u6392\u5931\u8D25\uFF0C\u8BF7\u67E5\u770B\u63A7\u5236\u53F0\u3002",
@@ -12443,6 +12485,223 @@ var ExportSingleCardAsImageCommand = class {
     }
   }
 };
+var ExportSelectionAsImageCommand = class {
+  constructor(imageExportService, canvas, nodes, canvasFile, selectImageExportFolder) {
+    this.imageExportService = imageExportService;
+    this.canvas = canvas;
+    this.nodes = nodes;
+    this.canvasFile = canvasFile;
+    this.selectImageExportFolder = selectImageExportFolder;
+  }
+  async writeDebugLog(debugInfo, error) {
+    var _a, _b, _c;
+    try {
+      const app = (_b = (_a = this.canvas) == null ? void 0 : _a.view) == null ? void 0 : _b.app;
+      if (!((_c = app == null ? void 0 : app.vault) == null ? void 0 : _c.adapter)) return;
+      const dumpDir = app.vault.configDir + "/plugins/thoughtnote-canvas/debug-dumps";
+      if (!await app.vault.adapter.exists(dumpDir)) await app.vault.adapter.mkdir(dumpDir);
+      const payload = {
+        capturedAt: new Date().toISOString(),
+        ...debugInfo,
+        error: error ? {
+          name: error.name || "Error",
+          message: error.message || String(error),
+          stack: error.stack || ""
+        } : null
+      };
+      await app.vault.adapter.write(dumpDir + "/export-image-error.json", JSON.stringify(payload, null, 2));
+    } catch (_e) {}
+  }
+  async renderSelectionPngBlob(debugInfo = {}) {
+    var _a, _b;
+    const canvas = this.canvas;
+    debugInfo.stage = "validate-canvas";
+    if (!canvas || !canvas.canvasEl) throw new Error("Canvas unavailable");
+    const selected = this.nodes.filter((node) => node && typeof node.x === "number" && canvas.nodes.has(node.id));
+    debugInfo.selectedIds = selected.map((n) => n.id);
+    if (selected.length === 0) throw new Error("No cards selected");
+    const nodeSet = new Set(selected);
+    for (const node of selected) {
+      var _a2;
+      if (((_a2 = node.getData()) == null ? void 0 : _a2.type) !== "group") continue;
+      for (const candidate of canvas.nodes.values()) {
+        if (candidate !== node && candidate.x >= node.x && candidate.y >= node.y && candidate.x + candidate.width <= node.x + node.width && candidate.y + candidate.height <= node.y + node.height) {
+          nodeSet.add(candidate);
+        }
+      }
+    }
+    const nodesToExport = [...nodeSet];
+    const edgesToExport = [...canvas.edges.values()].filter((edge) => {
+      var _a2, _b2;
+      return nodeSet.has((_a2 = edge.from) == null ? void 0 : _a2.node) && nodeSet.has((_b2 = edge.to) == null ? void 0 : _b2.node);
+    });
+    debugInfo.nodesToExportCount = nodesToExport.length;
+    debugInfo.edgesToExportCount = edgesToExport.length;
+    const doc = canvas.canvasEl.ownerDocument;
+    const win = doc.defaultView;
+    if (!win) throw new Error("Window unavailable");
+    const backgroundColor = win.getComputedStyle(canvas.canvasEl).getPropertyValue("--canvas-background") || win.getComputedStyle(canvas.wrapperEl || doc.body).backgroundColor || void 0;
+    debugInfo.backgroundColor = backgroundColor;
+    canvas.screenshotting = true;
+    canvas.canvasEl.classList.add("is-exporting");
+    canvas.canvasEl.classList.add("is-exporting-detailed");
+    const cachedSelection = new Set(canvas.selection);
+    canvas.deselectAll();
+    const cachedViewport = { x: canvas.x, y: canvas.y, zoom: canvas.zoom };
+    const cachedImageSrcs = /* @__PURE__ */ new Map();
+    try {
+      debugInfo.stage = "convert-images";
+      const convertImages = (root) => {
+        root.querySelectorAll("img").forEach((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            try {
+              const c = doc.createElement("canvas");
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              c.getContext("2d").drawImage(img, 0, 0);
+              cachedImageSrcs.set(img, img.src);
+              img.src = c.toDataURL("image/png");
+            } catch (e) {}
+          }
+        });
+      };
+      convertImages(canvas.canvasEl);
+      debugInfo.stage = "compute-bbox";
+      let enlargedBBox = BBoxHelper.enlargeBBox(CanvasHelper.getBBox([...nodesToExport, ...edgesToExport]), 16);
+      debugInfo.enlargedBBox = enlargedBBox;
+      debugInfo.hasCanvasRect = Boolean(canvas.canvasRect);
+      const canvasRect = canvas.canvasRect || canvas.wrapperEl.getBoundingClientRect();
+      debugInfo.canvasRect = { width: canvasRect.width, height: canvasRect.height };
+      const actualAspectRatio = canvasRect.width / Math.max(1, canvasRect.height);
+      const targetW = enlargedBBox.maxX - enlargedBBox.minX;
+      const targetH = enlargedBBox.maxY - enlargedBBox.minY;
+      const targetAspectRatio = targetW / Math.max(1, targetH);
+      let adjustedBBox = { ...enlargedBBox };
+      if (actualAspectRatio > targetAspectRatio) {
+        adjustedBBox.maxX = enlargedBBox.minX + targetH * actualAspectRatio;
+      } else {
+        adjustedBBox.maxY = enlargedBBox.minY + targetW / actualAspectRatio;
+      }
+      debugInfo.stage = "zoom-1";
+      canvas.zoomToRealBbox(adjustedBBox);
+      canvas.setViewport(canvas.tx, canvas.ty, canvas.tZoom);
+      await sleep(10);
+      let canvasScale = parseFloat(((_a = canvas.canvasEl.style.transform.match(/scale\((\d+(?:\.\d+)?)\)/)) == null ? void 0 : _a[1]) || "1");
+      if (edgesToExport.length > 0) {
+        debugInfo.stage = "zoom-edges";
+        const edgePathsBBox = BBoxHelper.combineBBoxes(edgesToExport.map((edge) => {
+          const edgeCenter = edge.getCenter();
+          const labelWidth = edge.labelElement ? edge.labelElement.wrapperEl.getBoundingClientRect().width / canvasScale : 0;
+          return { minX: edgeCenter.x - labelWidth / 2, minY: edgeCenter.y, maxX: edgeCenter.x + labelWidth / 2, maxY: edgeCenter.y };
+        }));
+        const enlargedEdgeBBox = BBoxHelper.enlargeBBox(edgePathsBBox, 16);
+        enlargedBBox = BBoxHelper.combineBBoxes([enlargedBBox, enlargedEdgeBBox]);
+        adjustedBBox = BBoxHelper.combineBBoxes([adjustedBBox, enlargedEdgeBBox]);
+        canvas.zoomToRealBbox(adjustedBBox);
+        canvas.setViewport(canvas.tx, canvas.ty, canvas.tZoom);
+        await sleep(10);
+      }
+      canvasScale = parseFloat(((_b = canvas.canvasEl.style.transform.match(/scale\((\d+(?:\.\d+)?)\)/)) == null ? void 0 : _b[1]) || "1");
+      const width = (enlargedBBox.maxX - enlargedBBox.minX) * canvasScale;
+      const height = (enlargedBBox.maxY - enlargedBBox.minY) * canvasScale;
+      const pixelRatio = Math.max(1, Math.min(2 / canvasScale, 14e3 / Math.max(1, width, height)));
+      debugInfo.metrics = { canvasScale, width, height, pixelRatio, transform: canvas.canvasEl.style.transform };
+      debugInfo.stage = "wait-mount";
+      let unloadedNodes = nodesToExport.filter((node) => node.initialized === false || node.isContentMounted === false);
+      const startTimestamp = performance.now();
+      while (unloadedNodes.length > 0 && performance.now() - startTimestamp < MAX_ALLOWED_LOADING_TIME) {
+        await sleep(10);
+        unloadedNodes = nodesToExport.filter((node) => node.initialized === false || node.isContentMounted === false);
+      }
+      if (unloadedNodes.length > 0) {
+        debugInfo.unloadedNodes = unloadedNodes.map((n) => ({ id: n.id, initialized: n.initialized, isContentMounted: n.isContentMounted }));
+        throw new Error("Timed out waiting for selected cards to render");
+      }
+      const nodeElements = nodesToExport.map((node) => node.nodeEl);
+      const edgePathAndArrowElements = edgesToExport.map((edge) => [edge.lineGroupEl, edge.lineEndGroupEl]).flat();
+      const edgeLabelElements = edgesToExport.map((edge) => {
+        var _a2;
+        return (_a2 = edge.labelElement) == null ? void 0 : _a2.wrapperEl;
+      }).filter((labelElement) => labelElement !== void 0);
+      const filter = (element) => {
+        var _a2, _b2, _c, _d;
+        if (((_a2 = element.classList) == null ? void 0 : _a2.contains("ce-zoom-badge")) || ((_b2 = element.classList) == null ? void 0 : _b2.contains("ce-card-move-handle"))) return false;
+        if (((_c = element.classList) == null ? void 0 : _c.contains("canvas-node")) && !nodeElements.includes(element)) return false;
+        if (((_d = element.parentElement) == null ? void 0 : _d.classList) == null ? false : element.parentElement.classList.contains("canvas-edges") && !edgePathAndArrowElements.includes(element)) return false;
+        if (element.classList && element.classList.contains("canvas-path-label-wrapper") && !edgeLabelElements.includes(element)) return false;
+        return true;
+      };
+      debugInfo.stage = "toBlob";
+      const pngBlob = await toBlob(canvas.canvasEl, {
+        pixelRatio,
+        backgroundColor,
+        width,
+        height,
+        filter,
+        skipFonts: true,
+        fontEmbedCSS: ""
+      });
+      if (!pngBlob) throw new Error("Failed to encode PNG");
+      debugInfo.blobSize = pngBlob.size;
+      return { pngBlob, win };
+    } finally {
+      cachedImageSrcs.forEach((src, img) => {
+        img.src = src;
+      });
+      canvas.screenshotting = false;
+      canvas.canvasEl.classList.remove("is-exporting");
+      canvas.canvasEl.classList.remove("is-exporting-detailed");
+      canvas.updateSelection(() => canvas.selection = cachedSelection);
+      canvas.setViewport(cachedViewport.x, cachedViewport.y, cachedViewport.zoom);
+    }
+  }
+  async copyToClipboard() {
+    var _a, _b;
+    const debugInfo = { action: "copy", stage: "start" };
+    try {
+      const win = (_b = (_a = this.canvas) == null ? void 0 : _a.canvasEl) == null ? void 0 : _b.ownerDocument.defaultView;
+      if (!(win == null ? void 0 : win.ClipboardItem) || !((_a = win.navigator.clipboard) == null ? void 0 : _a.write)) {
+        throw new Error("Clipboard image write unsupported");
+      }
+      const pngPromise = this.renderSelectionPngBlob(debugInfo).then((r) => {
+        debugInfo.stage = "clipboard-write";
+        return r.pngBlob;
+      });
+      debugInfo.stage = "clipboard-write";
+      await win.navigator.clipboard.write([new win.ClipboardItem({ "image/png": pngPromise })]);
+      new import_obsidian19.Notice(t2("notice.cardImageCopied"));
+    } catch (error) {
+      console.error("Failed to copy selected cards as an image:", error, debugInfo);
+      await this.writeDebugLog(debugInfo, error);
+      new import_obsidian19.Notice(t2("notice.cardImageCopyFailed") + ": " + ((error == null ? void 0 : error.message) || String(error)));
+    }
+  }
+  async execute() {
+    if (!this.canvasFile || this.canvasFile.extension !== "canvas") {
+      new import_obsidian19.Notice(t2("notice.useWithOpenCanvasFile"));
+      return;
+    }
+    const debugInfo = { action: "export", stage: "select-folder" };
+    try {
+      const outputFolderPath = await this.selectImageExportFolder(this.canvasFile);
+      if (outputFolderPath === null) return;
+      const { pngBlob } = await this.renderSelectionPngBlob(debugInfo);
+      debugInfo.stage = "write-file";
+      const arrayBuffer = await pngBlob.arrayBuffer();
+      const file = await this.imageExportService.writer.createWorkbenchPreviewImage(
+        arrayBuffer,
+        this.canvasFile,
+        this.nodes.length,
+        outputFolderPath
+      );
+      new import_obsidian19.Notice(t2("notice.cardImageExported", { filePath: file.path }));
+    } catch (error) {
+      console.error("Failed to export selected cards as an image:", error, debugInfo);
+      await this.writeDebugLog(debugInfo, error);
+      new import_obsidian19.Notice(t2("notice.cardImageExportFailed") + ": " + ((error == null ? void 0 : error.message) || String(error)));
+    }
+  }
+};
 
 // vendor/canvas-loom/src/presentation/modals/BadgeModal.ts
 var import_obsidian20 = require("obsidian");
@@ -13816,6 +14075,21 @@ var CanvasLoomPlugin = class extends import_obsidian26.Component {
     );
     this.commandRegistry.registerCommand("open-preview-workbench", openPreviewCommand);
     this.commandRegistry.addCommandToMenu(menu3, "open-preview-workbench", this.translate("menu.previewCardGroup"), "panel-right");
+    const exportSelectionCommand = new ExportSelectionAsImageCommand(
+      this.workbenchImageExportService,
+      canvas,
+      selectionArray,
+      canvasFile,
+      (file) => this.selectImageExportFolder(file)
+    );
+    menu3.addItem((item) => item.setTitle(this.translate("menu.copyCardAsImage")).setIcon("image").onClick(() => void exportSelectionCommand.copyToClipboard()));
+    this.commandRegistry.registerCommand("export-selection-cards-as-image", exportSelectionCommand);
+    this.commandRegistry.addCommandToMenu(
+      menu3,
+      "export-selection-cards-as-image",
+      this.translate("menu.exportCardAsImage"),
+      "image"
+    );
     menu3.addSeparator();
     const propertiesCommand = new OpenCardPropertiesCommand(
       this.app,
@@ -16821,9 +17095,45 @@ function renderToolbarSettings(containerEl, visibility, setButton, openPalette) 
     "In a Canvas text card, right-click and choose Create card below or Create card to the right. Selected text moves to the new card and the rest stays in the original. With no selection, all text from the right-click position onward moves to the new card."
   ));
   for (const group of groups) {
-    new import_obsidian27.Setting(containerEl).setName(group.name).setHeading();
-    for (const id of Object.keys(group.buttons)) {
-      new import_obsidian27.Setting(containerEl).setName(toolbarButtonLabels[id]).addToggle((toggle) => toggle.setValue(visibility[id] !== false).onChange((visible) => setButton(id, visible)));
+    const row = new import_obsidian27.Setting(containerEl).setName(group.name);
+    row.settingEl.classList.add("ce-multiselect-setting");
+    const doc = row.settingEl.ownerDocument;
+    const header = doc.createElement("div");
+    header.className = "ce-multiselect-header";
+    while (row.settingEl.firstChild) header.appendChild(row.settingEl.firstChild);
+    row.settingEl.appendChild(header);
+    const grid = row.settingEl.createDiv({ cls: "ce-multiselect-grid" });
+    const ids = Object.keys(group.buttons);
+    const chips = /* @__PURE__ */ new Map();
+    const syncGroup = () => {
+      for (const id of ids) {
+        var _a;
+        (_a = chips.get(id)) == null ? void 0 : _a.classList.toggle("is-selected", visibility[id] !== false);
+      }
+    };
+    const setGroup = (visible) => {
+      const updates = {};
+      for (const id of ids) {
+        visibility[id] = visible;
+        updates[id] = visible;
+      }
+      syncGroup();
+      setButton(updates);
+    };
+    row.addButton((btn) => btn.setButtonText(t3("\u5168\u9009", "All")).onClick(() => setGroup(true)));
+    row.addButton((btn) => btn.setButtonText(t3("\u6E05\u7A7A", "Clear")).onClick(() => setGroup(false)));
+    for (const id of ids) {
+      const chip = grid.createEl("button", { type: "button", cls: "ce-multiselect-chip" });
+      chip.createSpan({ cls: "ce-multiselect-check", text: "\u2713" });
+      chip.createSpan({ text: toolbarButtonLabels[id] });
+      chip.classList.toggle("is-selected", visibility[id] !== false);
+      chip.addEventListener("click", () => {
+        const next = visibility[id] === false;
+        visibility[id] = next;
+        syncGroup();
+        setButton({ [id]: next });
+      });
+      chips.set(id, chip);
     }
   }
   new import_obsidian27.Setting(containerEl).setName(t3("\u5E38\u7528\u8272\u677F", "Colour palettes")).setHeading();
@@ -18312,7 +18622,7 @@ var MinDirectorCanvas = class {
     renderToolbarSettings(
       containerEl,
       this.visibility,
-      (id, visible) => this.setButton(id, visible),
+      (updates) => this.setButton(updates),
       (kind) => this.editPalette(kind)
     );
   }
@@ -18340,8 +18650,9 @@ var MinDirectorCanvas = class {
     toggleEmphasis(view, kind);
     return true;
   }
-  setButton(id, visible) {
-    const visibility = this.visibility = { ...this.visibility, [id]: visible };
+  setButton(idOrUpdates, visible) {
+    const updates = typeof idOrUpdates === "string" ? { [idOrUpdates]: visible } : idOrUpdates;
+    const visibility = this.visibility = { ...this.visibility, ...updates };
     for (const toolbar3 of this.toolbars.values()) toolbar3.setVisibility(visibility);
     return this.queueSave(() => this.saveVisibility(visibility));
   }
@@ -18396,7 +18707,7 @@ var MinDirectorCanvas = class {
           var _a3, _b3, _c2;
           if (!canSplit || !node.isEditing || node.canvas.readonly || ((_c2 = (_b3 = (_a3 = node.child) == null ? void 0 : _a3.editMode) == null ? void 0 : _b3.cm) == null ? void 0 : _c2.dom) !== primaryEditor || editor.getValue() !== original) return;
           this.createSplitBranch(node, side, {
-            text: original.slice(from, to),
+            text: original.slice(from, to).replace(/^(?:[^\S\r\n]*\r?\n)+/, ""),
             commitSource: () => editor.replaceRange("", start, end)
           });
         }));
@@ -19102,39 +19413,20 @@ var DEFAULT_SETTINGS_VALUES = {
     clear: false
   },
   minDirectorPalettes: null,
-  minDirectorHighlightColor: null,
+  minDirectorHighlightColor: "#FBF3DB",
   minDirectorTextColor: "#6940A5",
   minDirectorHideMarkdown: true,
   hideBottomCardMenu: true,
-  hideCardSelectionToolbar: true,
-  cardMenuShowAnnotationLink: true,
-  cardMenuZoom: true,
-  cardMenuEdit: true,
-  cardMenuConvertToNote: true,
-  cardMenuAspectRatio: true,
-  cardMenuZOrdering: true,
-  cardMenuEditBadge: true,
-  cardMenuSplitCard: true,
-  cardMenuCopyMarkdown: true,
-  cardMenuExportImage: true,
-  cardMenuSelectSameColor: true,
-  cardMenuStyleAttributes: true,
-  cardMenuRemove: true,
-  editorMenuCreateCard: true,
-  editorMenuInsertLink: false,
-  editorMenuTextFormat: true,
-  editorMenuParagraph: true,
-  editorMenuInsert: true,
-  editorMenuClipboard: false,
-  editorMenuAnnotation: true,
+  showSingleCardSelectionToolbar: false,
+  singleCardToolbarItems: ["color", "edit", "zoom", "style", "edges", "convert", "remove", "more"],
+  showMultiCardSelectionToolbar: true,
+  multiCardToolbarItems: ["align", "group", "edges", "more"],
+  singleCardContextMenuItems: ["annotationLink", "zoom", "edit", "convert", "aspectRatio", "zOrder", "editBadge", "splitCard", "copyMarkdown", "exportImage", "selectSameColor", "styleAttributes", "remove"],
+  multiCardContextMenuItems: ["zoom", "rearrange", "group", "clipboard", "zOrder", "selectSameColor", "sequence", "quickCopy", "quickMerge", "previewGroup", "exportImage", "encapsulate", "styleAttributes", "remove"],
+  editorContextMenuItems: ["createCard", "textFormat", "paragraph", "insert", "annotation"],
   hideEdgeSelectionToolbar: true,
   edgeContextMenuEnhanced: true,
-  edgeMenuFreeToggle: true,
-  edgeMenuZoom: true,
-  edgeMenuColor: true,
-  edgeMenuArrows: true,
-  edgeMenuStyles: true,
-  edgeMenuCleanOrder: true,
+  edgeContextMenuItems: ["freeToggle", "zoom", "color", "arrows", "styles", "cleanOrder"],
   nodeTypeOnDoubleClick: "text",
   anchorDoubleClickTextCard: true,
   anchorPastedCardTopLeft: true,
@@ -19210,6 +19502,7 @@ var DEFAULT_SETTINGS_VALUES = {
   collapsibleGroupsFeatureEnabled: true,
   collapsedGroupPreviewOnDrag: true,
   focusModeFeatureEnabled: false,
+  smoothZoomDeferReflowEnabled: true,
   canvasEncapsulationEnabled: false,
   portalsFeatureEnabled: true,
   autoFileNodeEdgesFeatureEnabled: false,
@@ -19235,8 +19528,8 @@ var DEFAULT_SETTINGS_VALUES = {
   pastedTextMaxHeight: 600,
   mindmapFeatureEnabled: true,
   mindmapBranchButtons: true,
-  mindmapChildNodeSpacing: 100,
-  mindmapBottomChildNodeSpacing: 100,
+  mindmapChildNodeSpacing: 60,
+  mindmapBottomChildNodeSpacing: 60,
   mindmapRightChildTopInViewport: true,
   mindmapDefaultEdgeAnchorStyle: "mindmap",
   mindmapParagraphAnnotationEnabled: true,
@@ -19326,7 +19619,6 @@ var CanvasExtension = class {
   constructor(plugin) {
     this.initialized = false;
     this.plugin = plugin;
-    this.tryInit();
   }
   /** Initialize if enabled and not already initialized. Idempotent, so it can be
    *  re-invoked on settings changes to activate features enabled after load. */
@@ -20135,6 +20427,78 @@ var SETTINGS = {
     applyToggleImmediately: true,
     children: {}
   },
+  cardFloatingToolbarSettings: {
+    get label() {
+      return t("settings.cardFloatingToolbarSettings.label");
+    },
+    get description() {
+      return t("settings.cardFloatingToolbarSettings.description");
+    },
+    disableToggle: true,
+    children: {
+      showSingleCardSelectionToolbar: {
+        get label() {
+          return t("settings.general.showSingleCardSelectionToolbar.label");
+        },
+        get description() {
+          return t("settings.general.showSingleCardSelectionToolbar.description");
+        },
+        type: "boolean"
+      },
+      singleCardToolbarItems: {
+        get label() {
+          return t("settings.general.singleCardToolbarItems.label");
+        },
+        get description() {
+          return t("settings.general.singleCardToolbarItems.description");
+        },
+        type: "multiSelect",
+        visibleWhen: "showSingleCardSelectionToolbar",
+        get options() {
+          return [
+            { id: "color", label: t3("\u989C\u8272", "Color") },
+            { id: "edit", label: t3("\u7F16\u8F91", "Edit") },
+            { id: "zoom", label: t3("\u805A\u7126\u7F29\u653E", "Zoom") },
+            { id: "style", label: t3("\u5361\u7247\u6837\u5F0F\u5C5E\u6027", "Style attributes") },
+            { id: "edges", label: t3("\u9009\u4E2D\u5173\u8054\u8FDE\u7EBF", "Select edges") },
+            { id: "convert", label: t3("\u8F6C\u6362/\u6253\u5F00", "Convert / Open") },
+            { id: "remove", label: t3("\u79FB\u9664", "Remove") },
+            { id: "more", label: t3("\u66F4\u591A\u9009\u9879", "More") }
+          ];
+        }
+      },
+      showMultiCardSelectionToolbar: {
+        get label() {
+          return t("settings.general.showMultiCardSelectionToolbar.label");
+        },
+        get description() {
+          return t("settings.general.showMultiCardSelectionToolbar.description");
+        },
+        type: "boolean"
+      },
+      multiCardToolbarItems: {
+        get label() {
+          return t("settings.general.multiCardToolbarItems.label");
+        },
+        get description() {
+          return t("settings.general.multiCardToolbarItems.description");
+        },
+        type: "multiSelect",
+        visibleWhen: "showMultiCardSelectionToolbar",
+        get options() {
+          return [
+            { id: "align", label: t3("\u5BF9\u9F50\u4E0E\u5206\u5E03", "Align & distribute") },
+            { id: "group", label: t3("\u521B\u5EFA\u5206\u7EC4", "Create group") },
+            { id: "color", label: t3("\u989C\u8272", "Color") },
+            { id: "style", label: t3("\u5361\u7247\u6837\u5F0F\u5C5E\u6027", "Style attributes") },
+            { id: "edges", label: t3("\u9009\u4E2D\u5173\u8054\u8FDE\u7EBF", "Select edges") },
+            { id: "remove", label: t3("\u79FB\u9664", "Remove") },
+            { id: "more", label: t3("\u66F4\u591A\u9009\u9879", "More") }
+          ];
+        }
+      }
+    }
+  },
   cardContextMenuSettings: {
     get label() {
       return t("settings.cardContextMenuSettings.label");
@@ -20144,131 +20508,58 @@ var SETTINGS = {
     },
     disableToggle: true,
     children: {
-      hideCardSelectionToolbar: {
+      singleCardContextMenuItems: {
         get label() {
-          return t("settings.general.hideCardSelectionToolbar.label");
+          return t("settings.general.singleCardContextMenuItems.label");
         },
         get description() {
-          return t("settings.general.hideCardSelectionToolbar.description");
+          return t("settings.general.singleCardContextMenuItems.description");
         },
-        type: "boolean"
+        type: "multiSelect",
+        get options() {
+          return [
+            { id: "annotationLink", label: t3("\u94FE\u63A5\u4E3A\u6BB5\u843D\u6807\u6CE8", "Link as annotation") },
+            { id: "zoom", label: t3("\u805A\u7126\u5F53\u524D\u5361\u7247", "Zoom to selection") },
+            { id: "edit", label: t3("\u7F16\u8F91", "Edit") },
+            { id: "convert", label: t3("\u8F6C\u6362\u4E3A\u7B14\u8BB0", "Convert to file") },
+            { id: "aspectRatio", label: t3("\u8BBE\u7F6E\u5BBD\u9AD8\u6BD4", "Set aspect ratio") },
+            { id: "zOrder", label: t3("\u7F6E\u4E8E\u9876\u5C42/\u5E95\u5C42", "Bring to front / back") },
+            { id: "editBadge", label: t3("\u7F16\u8F91\u6807\u8BB0", "Edit badge") },
+            { id: "splitCard", label: t3("\u62C6\u5206\u5361\u7247", "Split card") },
+            { id: "copyMarkdown", label: t3("\u590D\u5236 Markdown", "Copy Markdown") },
+            { id: "exportImage", label: t3("\u590D\u5236/\u5BFC\u51FA\u56FE\u7247", "Copy / Export image") },
+            { id: "selectSameColor", label: t3("\u9009\u4E2D\u540C\u8272\u5361\u7247", "Select same color") },
+            { id: "styleAttributes", label: t3("\u7BA1\u7406\u5361\u7247\u5C5E\u6027", "Card attributes") },
+            { id: "remove", label: t3("\u79FB\u9664", "Remove") }
+          ];
+        }
       },
-      cardMenuShowAnnotationLink: {
+      multiCardContextMenuItems: {
         get label() {
-          return t("settings.general.cardMenuShowAnnotationLink.label");
+          return t("settings.general.multiCardContextMenuItems.label");
         },
         get description() {
-          return t("settings.general.cardMenuShowAnnotationLink.description");
+          return t("settings.general.multiCardContextMenuItems.description");
         },
-        type: "boolean"
-      },
-      cardMenuZoom: {
-        get label() {
-          return t("settings.general.cardMenuZoom.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuZoom.description");
-        },
-        type: "boolean"
-      },
-      cardMenuEdit: {
-        get label() {
-          return t("settings.general.cardMenuEdit.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuEdit.description");
-        },
-        type: "boolean"
-      },
-      cardMenuConvertToNote: {
-        get label() {
-          return t("settings.general.cardMenuConvertToNote.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuConvertToNote.description");
-        },
-        type: "boolean"
-      },
-      cardMenuAspectRatio: {
-        get label() {
-          return t("settings.general.cardMenuAspectRatio.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuAspectRatio.description");
-        },
-        type: "boolean"
-      },
-      cardMenuZOrdering: {
-        get label() {
-          return t("settings.general.cardMenuZOrdering.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuZOrdering.description");
-        },
-        type: "boolean"
-      },
-      cardMenuEditBadge: {
-        get label() {
-          return t("settings.general.cardMenuEditBadge.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuEditBadge.description");
-        },
-        type: "boolean"
-      },
-      cardMenuSplitCard: {
-        get label() {
-          return t("settings.general.cardMenuSplitCard.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuSplitCard.description");
-        },
-        type: "boolean"
-      },
-      cardMenuCopyMarkdown: {
-        get label() {
-          return t("settings.general.cardMenuCopyMarkdown.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuCopyMarkdown.description");
-        },
-        type: "boolean"
-      },
-      cardMenuExportImage: {
-        get label() {
-          return t("settings.general.cardMenuExportImage.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuExportImage.description");
-        },
-        type: "boolean"
-      },
-      cardMenuSelectSameColor: {
-        get label() {
-          return t("settings.general.cardMenuSelectSameColor.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuSelectSameColor.description");
-        },
-        type: "boolean"
-      },
-      cardMenuStyleAttributes: {
-        get label() {
-          return t("settings.general.cardMenuStyleAttributes.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuStyleAttributes.description");
-        },
-        type: "boolean"
-      },
-      cardMenuRemove: {
-        get label() {
-          return t("settings.general.cardMenuRemove.label");
-        },
-        get description() {
-          return t("settings.general.cardMenuRemove.description");
-        },
-        type: "boolean"
+        type: "multiSelect",
+        get options() {
+          return [
+            { id: "zoom", label: t3("\u805A\u7126\u5F53\u524D\u5361\u7247", "Zoom to selection") },
+            { id: "rearrange", label: t3("\u91CD\u6392\u9009\u4E2D\u5361\u7247", "Rearrange selected") },
+            { id: "group", label: t3("\u521B\u5EFA\u5206\u7EC4", "Create group") },
+            { id: "clipboard", label: t3("\u526A\u5207/\u590D\u5236/\u7C98\u8D34", "Cut / Copy / Paste") },
+            { id: "zOrder", label: t3("\u7F6E\u4E8E\u9876\u5C42/\u5E95\u5C42", "Bring to front / back") },
+            { id: "selectSameColor", label: t3("\u9009\u4E2D\u540C\u8272\u5361\u7247", "Select same color") },
+            { id: "sequence", label: t3("\u7F16\u8F91\u5E8F\u53F7", "Edit numbers") },
+            { id: "quickCopy", label: t3("\u4E00\u952E\u590D\u5236", "Quick copy") },
+            { id: "quickMerge", label: t3("\u4E00\u952E\u5408\u5E76", "Quick merge") },
+            { id: "previewGroup", label: t3("\u9884\u89C8\u5361\u7247\u5206\u7EC4", "Preview card group") },
+            { id: "exportImage", label: t3("\u590D\u5236/\u5BFC\u51FA\u56FE\u7247", "Copy / Export image") },
+            { id: "encapsulate", label: t3("\u5C01\u88C5", "Encapsulate") },
+            { id: "styleAttributes", label: t3("\u7BA1\u7406\u5361\u7247\u5C5E\u6027", "Card attributes") },
+            { id: "remove", label: t3("\u79FB\u9664", "Remove") }
+          ];
+        }
       }
     }
   },
@@ -20281,68 +20572,25 @@ var SETTINGS = {
     },
     disableToggle: true,
     children: {
-      editorMenuCreateCard: {
+      editorContextMenuItems: {
         get label() {
-          return t("settings.general.editorMenuCreateCard.label");
+          return t("settings.general.editorContextMenuItems.label");
         },
         get description() {
-          return t("settings.general.editorMenuCreateCard.description");
+          return t("settings.general.editorContextMenuItems.description");
         },
-        type: "boolean"
-      },
-      editorMenuInsertLink: {
-        get label() {
-          return t("settings.general.editorMenuInsertLink.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuInsertLink.description");
-        },
-        type: "boolean"
-      },
-      editorMenuTextFormat: {
-        get label() {
-          return t("settings.general.editorMenuTextFormat.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuTextFormat.description");
-        },
-        type: "boolean"
-      },
-      editorMenuParagraph: {
-        get label() {
-          return t("settings.general.editorMenuParagraph.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuParagraph.description");
-        },
-        type: "boolean"
-      },
-      editorMenuInsert: {
-        get label() {
-          return t("settings.general.editorMenuInsert.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuInsert.description");
-        },
-        type: "boolean"
-      },
-      editorMenuClipboard: {
-        get label() {
-          return t("settings.general.editorMenuClipboard.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuClipboard.description");
-        },
-        type: "boolean"
-      },
-      editorMenuAnnotation: {
-        get label() {
-          return t("settings.general.editorMenuAnnotation.label");
-        },
-        get description() {
-          return t("settings.general.editorMenuAnnotation.description");
-        },
-        type: "boolean"
+        type: "multiSelect",
+        get options() {
+          return [
+            { id: "createCard", label: t3("\u5411\u4E0B/\u5411\u53F3\u521B\u5EFA\u5361\u7247", "Create card down / right") },
+            { id: "insertLink", label: t3("\u65B0\u589E\u94FE\u63A5", "Add link") },
+            { id: "textFormat", label: t3("\u6587\u672C\u683C\u5F0F", "Text format") },
+            { id: "paragraph", label: t3("\u6BB5\u843D\u8BBE\u7F6E", "Paragraph") },
+            { id: "insert", label: t3("\u63D2\u5165", "Insert") },
+            { id: "clipboard", label: t3("\u526A\u5207/\u590D\u5236/\u7C98\u8D34/\u5168\u9009", "Clipboard / Select all") },
+            { id: "annotation", label: t3("\u6BB5\u843D\u6807\u6CE8", "Paragraph annotation") }
+          ];
+        }
       }
     }
   },
@@ -20373,59 +20621,25 @@ var SETTINGS = {
         },
         type: "boolean"
       },
-      edgeMenuFreeToggle: {
+      edgeContextMenuItems: {
         get label() {
-          return t("settings.general.edgeMenuFreeToggle.label");
+          return t("settings.general.edgeContextMenuItems.label");
         },
         get description() {
-          return t("settings.general.edgeMenuFreeToggle.description");
+          return t("settings.general.edgeContextMenuItems.description");
         },
-        type: "boolean"
-      },
-      edgeMenuZoom: {
-        get label() {
-          return t("settings.general.edgeMenuZoom.label");
-        },
-        get description() {
-          return t("settings.general.edgeMenuZoom.description");
-        },
-        type: "boolean"
-      },
-      edgeMenuColor: {
-        get label() {
-          return t("settings.general.edgeMenuColor.label");
-        },
-        get description() {
-          return t("settings.general.edgeMenuColor.description");
-        },
-        type: "boolean"
-      },
-      edgeMenuArrows: {
-        get label() {
-          return t("settings.general.edgeMenuArrows.label");
-        },
-        get description() {
-          return t("settings.general.edgeMenuArrows.description");
-        },
-        type: "boolean"
-      },
-      edgeMenuStyles: {
-        get label() {
-          return t("settings.general.edgeMenuStyles.label");
-        },
-        get description() {
-          return t("settings.general.edgeMenuStyles.description");
-        },
-        type: "boolean"
-      },
-      edgeMenuCleanOrder: {
-        get label() {
-          return t("settings.general.edgeMenuCleanOrder.label");
-        },
-        get description() {
-          return t("settings.general.edgeMenuCleanOrder.description");
-        },
-        type: "boolean"
+        type: "multiSelect",
+        visibleWhen: "edgeContextMenuEnhanced",
+        get options() {
+          return [
+            { id: "freeToggle", label: t3("\u81EA\u7531\u8FDE\u63A5\u5F00\u5173", "Free edge toggle") },
+            { id: "zoom", label: t3("\u805A\u7126\u5F53\u524D\u8FDE\u7EBF", "Zoom to selection") },
+            { id: "color", label: t3("\u989C\u8272\u9009\u62E9", "Color picker") },
+            { id: "arrows", label: t3("\u65B9\u5411\u7BAD\u5934\u9009\u9879", "Arrow options") },
+            { id: "styles", label: t3("\u81EA\u5B9A\u4E49\u8FDE\u7EBF\u6837\u5F0F", "Custom edge styles") },
+            { id: "cleanOrder", label: t3("\u7CBE\u7B80\u9009\u9879\u4E0E\u987A\u5E8F", "Clean menu order") }
+          ];
+        }
       }
     }
   },
@@ -20668,6 +20882,16 @@ var SETTINGS = {
       return t("settings.focusModeFeatureEnabled.description");
     },
     infoSection: "\u4EA4\u4E92\u4E0E\u5DE5\u4F5C\u6D41",
+    children: {}
+  },
+  smoothZoomDeferReflowEnabled: {
+    get label() {
+      return t("settings.smoothZoomDeferReflowEnabled.label");
+    },
+    get description() {
+      return t("settings.smoothZoomDeferReflowEnabled.description");
+    },
+    applyToggleImmediately: true,
     children: {}
   },
   overviewModeFeatureEnabled: {
@@ -20973,6 +21197,7 @@ var SETTINGS_TABS = {
     groups: [
       "cardCodeMirrorPreviewEnabled",
       "cardToolbarSettings",
+      "cardFloatingToolbarSettings",
       "cardContextMenuSettings",
       "editorContextMenuSettings",
       "cardAutoSizing",
@@ -21022,6 +21247,7 @@ var SETTINGS_TABS = {
       "canvasMetadataCompatibilityEnabled",
       "portalsFeatureEnabled",
       "focusModeFeatureEnabled",
+      "smoothZoomDeferReflowEnabled",
       "canvasEncapsulationEnabled"
     ]
   }
@@ -21100,6 +21326,18 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
             case "boolean":
               this.createBooleanSetting(childrenEl, settingId, setting, () => conditionalRows.forEach((update) => update()));
               break;
+            case "multiSelect": {
+              const row = this.createMultiSelectSetting(childrenEl, settingId, setting);
+              const condition = setting.visibleWhen;
+              if (condition) {
+                const update = () => {
+                  row.settingEl.style.display = this.settingsManager.getSetting(condition) ? "" : "none";
+                };
+                conditionalRows.push(update);
+                update();
+              }
+              break;
+            }
             case "dropdown":
               this.createDropdownSetting(childrenEl, settingId, setting);
               break;
@@ -21128,40 +21366,65 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
           {
             id: "flexplorer",
             name: "Flexplorer",
+            repoUrl: "https://github.com/kh4f/flexplorer",
             desc: t3("\u589E\u5F3A\u6587\u4EF6\u5217\u8868\uFF0C\u652F\u6301\u81EA\u5B9A\u4E49\u6392\u5E8F\u3001\u7F6E\u9876\u4E0E\u9690\u85CF\u3002", "Enhance the file explorer with custom sorting, pinning, and hiding.")
           },
           {
             id: "obsidian-hider",
             name: "Hider",
+            repoUrl: "https://github.com/kepano/obsidian-hider",
             desc: t3("\u9690\u85CF\u72B6\u6001\u680F\u3001\u6807\u9898\u680F\u3001\u60AC\u6D6E\u63D0\u793A\u7B49\u754C\u9762\u5143\u7D20\uFF0C\u4FDD\u6301\u4E13\u6CE8\u3002", "Hide UI elements such as tooltips, status, titlebar and more.")
           },
           {
             id: "sfb-open-in-new-tab",
             name: "Open in New Tab",
+            repoUrl: "https://github.com/saltyfireball/obsidian-sfb-open-in-new-tab",
             desc: t3("\u5F3A\u5236\u5728\u65B0\u6807\u7B7E\u9875\u6253\u5F00\u6587\u4EF6\uFF0C\u4E0D\u8986\u76D6\u5F53\u524D\u767D\u677F\u3002", "Forces files to open in new tabs instead of replacing the current tab.")
           },
           {
             id: "obsidian-custom-attachment-location",
             name: "Custom Attachment Location",
+            repoUrl: "https://github.com/mnaoumov/obsidian-custom-attachment-location",
             desc: t3("支持像 Typora 一样使用变量（如 {{noteFileName}}、{{date:format}} 等）自定义附件保存路径。", "Customize attachment location with variables ({{noteFileName}}, {{date:format}}, etc) like Typora.")
           },
           {
             id: "advanced-rename-and-delete-handler",
             name: "Advanced Rename and Delete Handler",
+            repoUrl: "https://github.com/mnaoumov/obsidian-advanced-rename-and-delete-handler",
             desc: t3("统一处理全库文件重命名与删除：自动更新双链、移动附件文件夹，并清理删除后的残留文件。", "Handles renames and deletes for the whole vault in one place: updates links, moves attachment files and folders, and cleans up deletions.")
           },
           {
             id: "OA-file-hider",
             name: "File Hider",
+            repoUrl: "https://github.com/eldritch-oliver/file-hider",
             desc: t3("在内置文件浏览器中隐藏指定文件或文件夹，保持目录整洁。", "Allows hiding files and folders in the built-in file explorer.")
           }
         ];
         const manifests = this.canvasPlugin.app.plugins && this.canvasPlugin.app.plugins.manifests ? this.canvasPlugin.app.plugins.manifests : {};
         for (const p of companions) {
           const row = listEl.createDiv({ cls: "ce-recommended-plugin-item" });
-          const info = row.createDiv();
+          const info = row.createDiv({ cls: "ce-recommended-plugin-info" });
           info.createDiv({ cls: "ce-recommended-plugin-name", text: `${p.name} (${p.id})` });
           info.createDiv({ cls: "ce-recommended-plugin-desc", text: p.desc });
+          const linksEl = info.createDiv({ cls: "ce-recommended-plugin-links" });
+          linksEl.createEl("a", {
+            cls: "ce-recommended-plugin-link",
+            text: t3("Obsidian 社区插件页", "Community Plugin"),
+            href: `obsidian://show-plugin?id=${encodeURIComponent(p.id)}`
+          });
+          if (p.repoUrl) {
+            const repoLink = linksEl.createEl("a", {
+              cls: "ce-recommended-plugin-link",
+              text: "GitHub",
+              href: p.repoUrl
+            });
+            repoLink.setAttr("target", "_blank");
+            repoLink.setAttr("rel", "noopener noreferrer");
+            repoLink.addEventListener("click", (event) => {
+              event.preventDefault();
+              openExternalUrl(p.repoUrl);
+            });
+          }
           const installed = Boolean(manifests[p.id]);
           row.createSpan({
             cls: "ce-recommended-plugin-status" + (installed ? " is-installed" : ""),
@@ -21226,6 +21489,48 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
     }).addText((text) => {
       text2 = text.setValue(this.settingsManager.getSetting(settingId)[1].toString()).onChange(async (value) => await this.settingsManager.setSetting({ [settingId]: setting.parse([text1.getValue(), value]) }));
     });
+  }
+  createMultiSelectSetting(containerEl, settingId, setting) {
+    const row = new import_obsidian33.Setting(containerEl).setName(setting.label).setDesc(setting.description);
+    row.settingEl.classList.add("ce-multiselect-setting");
+    const doc = row.settingEl.ownerDocument;
+    const header = doc.createElement("div");
+    header.className = "ce-multiselect-header";
+    while (row.settingEl.firstChild) header.appendChild(row.settingEl.firstChild);
+    row.settingEl.appendChild(header);
+    const grid = row.settingEl.createDiv({ cls: "ce-multiselect-grid" });
+    const options = setting.options;
+    const optionIds = options.map((opt) => opt.id);
+    const readSelected = () => {
+      const saved = this.settingsManager.getSetting(settingId);
+      return new Set(Array.isArray(saved) ? saved : optionIds);
+    };
+    const chips = /* @__PURE__ */ new Map();
+    const syncUi = (selected) => {
+      for (const [id, chip] of chips) chip.classList.toggle("is-selected", selected.has(id));
+    };
+    const commit = async (selected) => {
+      const ordered = optionIds.filter((id) => selected.has(id));
+      syncUi(selected);
+      await this.settingsManager.setSetting({ [settingId]: ordered });
+    };
+    row.addButton((btn) => btn.setButtonText(t3("\u5168\u9009", "All")).onClick(() => void commit(new Set(optionIds))));
+    row.addButton((btn) => btn.setButtonText(t3("\u6E05\u7A7A", "Clear")).onClick(() => void commit(/* @__PURE__ */ new Set())));
+    const initial = readSelected();
+    for (const opt of options) {
+      const chip = grid.createEl("button", { type: "button", cls: "ce-multiselect-chip" });
+      chip.createSpan({ cls: "ce-multiselect-check", text: "\u2713" });
+      chip.createSpan({ text: opt.label });
+      chip.classList.toggle("is-selected", initial.has(opt.id));
+      chip.addEventListener("click", () => {
+        const next = readSelected();
+        if (next.has(opt.id)) next.delete(opt.id);
+        else next.add(opt.id);
+        void commit(next);
+      });
+      chips.set(opt.id, chip);
+    }
+    return row;
   }
   createBooleanSetting(containerEl, settingId, setting, onChange) {
     new import_obsidian33.Setting(containerEl).setName(setting.label).setDesc(setting.description).addToggle(
@@ -22163,29 +22468,21 @@ var CanvasPatcher = class extends Patcher {
     this.pendingInitUninstallers = /* @__PURE__ */ new Map();
   }
   async patch() {
-    let toolbarDisabled = this.plugin.settings.getSetting("hideCardSelectionToolbar");
-    this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3) => {
-      const rules = [
-        ["cardMenuZoom", /聚焦当前卡片|Zoom to selection/i],
-        ["cardMenuEdit", /^(?:编辑|Edit)$/i],
-        ["cardMenuConvertToNote", /转换为笔记|Convert to file/i],
-        ["cardMenuAspectRatio", /设置宽高比|Set aspect ratio/i],
-        ["cardMenuZOrdering", /置于顶层|置于底层|Bring to front|Send to back/i],
-        ["cardMenuEditBadge", /编辑标记|Edit badge/i],
-        ["cardMenuSplitCard", /拆分卡片|Split card/i],
-        ["cardMenuCopyMarkdown", /复制 Markdown|Copy Markdown/i],
-        ["cardMenuExportImage", /复制卡片图片|导出卡片图片|Copy card image|Export card image/i],
-        ["cardMenuSelectSameColor", /选中同色卡片|Select same color/i],
-        ["cardMenuStyleAttributes", /管理卡片属性|Manage card attributes/i],
-        ["cardMenuRemove", /^(?:移除|Remove)$/i]
-      ];
-      const filterMenu = () => {
+    let singleToolbarShown = this.plugin.settings.getSetting("showSingleCardSelectionToolbar");
+    let multiToolbarShown = this.plugin.settings.getSetting("showMultiCardSelectionToolbar");
+    let singleItemsSig = JSON.stringify(this.plugin.settings.getSetting("singleCardToolbarItems"));
+    let multiItemsSig = JSON.stringify(this.plugin.settings.getSetting("multiCardToolbarItems"));
+    const filterMenuByAllowed = (menu3, rules, settingKey) => {
+      const allowedList = this.plugin.settings.getSetting(settingKey);
+      if (!Array.isArray(allowedList)) return;
+      const allowed = new Set(allowedList);
+      const applyFilter = () => {
         if (!menu3 || !menu3.dom) return;
         const container = menu3.dom.querySelector(".menu-scroll") || menu3.dom;
         for (const el of Array.from(container.querySelectorAll(".menu-item"))) {
           const txt = (el.textContent || "").trim();
-          for (const [key, pattern] of rules) {
-            if (!this.plugin.settings.getSetting(key) && pattern.test(txt)) {
+          for (const [id, pattern] of rules) {
+            if (!allowed.has(id) && pattern.test(txt)) {
               const grp = el.parentElement;
               el.remove();
               if (grp && grp !== container && grp.classList.contains("menu-group") && grp.children.length === 0) grp.remove();
@@ -22194,42 +22491,69 @@ var CanvasPatcher = class extends Patcher {
           }
         }
       };
-      queueMicrotask(filterMenu);
-      window.requestAnimationFrame(filterMenu);
+      queueMicrotask(applyFilter);
+      window.requestAnimationFrame(applyFilter);
+    };
+    const singleCardMenuRules = [
+      ["zoom", /聚焦当前卡片|Zoom to selection/i],
+      ["edit", /^(?:编辑|Edit)$/i],
+      ["convert", /转换为笔记|Convert to file/i],
+      ["aspectRatio", /设置宽高比|Set aspect ratio/i],
+      ["zOrder", /置于顶层|置于底层|Bring to front|Send to back/i],
+      ["editBadge", /编辑标记|Edit badge/i],
+      ["splitCard", /拆分卡片|Split card/i],
+      ["copyMarkdown", /复制 Markdown|Copy Markdown/i],
+      ["exportImage", /复制卡片图片|导出卡片图片|Copy card image|Export card image/i],
+      ["selectSameColor", /选中同色卡片|Select same color/i],
+      ["styleAttributes", /管理卡片属性|Manage card attributes/i],
+      ["remove", /^(?:移除|Remove)$/i]
+    ];
+    const multiCardMenuRules = [
+      ["zoom", /聚焦当前卡片|Zoom to selection/i],
+      ["rearrange", /重排选中卡片|Rearrange selected/i],
+      ["group", /创建分组|Create group/i],
+      ["clipboard", /^(?:剪切|复制|粘贴|Cut|Copy|Paste)$/i],
+      ["zOrder", /置于顶层|置于底层|Bring to front|Send to back/i],
+      ["selectSameColor", /选中同色卡片|Select same color/i],
+      ["sequence", /编辑序号|Edit numbers/i],
+      ["quickCopy", /一键复制|Quick copy/i],
+      ["quickMerge", /一键合并|Quick merge/i],
+      ["previewGroup", /预览.*分组|Preview.*group/i],
+      ["exportImage", /复制卡片图片|导出卡片图片|Copy card image|Export card image/i],
+      ["encapsulate", /封装|Encapsulate/i],
+      ["styleAttributes", /管理卡片属性|Manage card attributes/i],
+      ["remove", /^(?:移除|Remove)$/i]
+    ];
+    const editorMenuRules = [
+      ["createCard", /向下创建卡片|向右创建卡片|Create card/i],
+      ["insertLink", /新增链接|新增外部链接|Add link|Add external link/i],
+      ["textFormat", /文本格式|Text format/i],
+      ["paragraph", /段落设置|Paragraph/i],
+      ["insert", /^(?:插入|Insert)$/i],
+      ["clipboard", /^(?:剪切|复制|粘贴|以纯文本形式粘贴|全选|Cut|Copy|Paste|Paste as plain text|Select all)$/i],
+      ["annotation", /插入新建标注卡片|链接卡片标注|Create annotation card|Link card as annotation/i]
+    ];
+    this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3) => {
+      filterMenuByAllowed(menu3, singleCardMenuRules, "singleCardContextMenuItems");
+    }));
+    this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:selection-menu", (menu3, canvas) => {
+      if (!canvas || canvas.selection.size < 2) return;
+      filterMenuByAllowed(menu3, multiCardMenuRules, "multiCardContextMenuItems");
     }));
     this.plugin.registerEvent(this.plugin.app.workspace.on("editor-menu", (menu3, _editor, info) => {
       if (!(info == null ? void 0 : info.node)) return;
-      const rules = [
-        ["editorMenuCreateCard", /向下创建卡片|向右创建卡片|Create card/i],
-        ["editorMenuInsertLink", /新增链接|新增外部链接|Add link|Add external link/i],
-        ["editorMenuTextFormat", /文本格式|Text format/i],
-        ["editorMenuParagraph", /段落设置|Paragraph/i],
-        ["editorMenuInsert", /^(?:插入|Insert)$/i],
-        ["editorMenuClipboard", /^(?:剪切|复制|粘贴|以纯文本形式粘贴|全选|Cut|Copy|Paste|Paste as plain text|Select all)$/i],
-        ["editorMenuAnnotation", /插入新建标注卡片|链接卡片标注|Create annotation card|Link card as annotation/i]
-      ];
-      const filterEditorMenu = () => {
-        if (!menu3 || !menu3.dom) return;
-        const container = menu3.dom.querySelector(".menu-scroll") || menu3.dom;
-        for (const el of Array.from(container.querySelectorAll(".menu-item"))) {
-          const txt = (el.textContent || "").trim();
-          for (const [key, pattern] of rules) {
-            if (!this.plugin.settings.getSetting(key) && pattern.test(txt)) {
-              const grp = el.parentElement;
-              el.remove();
-              if (grp && grp !== container && grp.classList.contains("menu-group") && grp.children.length === 0) grp.remove();
-              break;
-            }
-          }
-        }
-      };
-      queueMicrotask(filterEditorMenu);
-      window.requestAnimationFrame(filterEditorMenu);
+      filterMenuByAllowed(menu3, editorMenuRules, "editorContextMenuItems");
     }));
     this.plugin.registerEvent(this.plugin.app.workspace.on("canvas-enhance:settings-changed", () => {
-      const next = this.plugin.settings.getSetting("hideCardSelectionToolbar");
-      if (next === toolbarDisabled) return;
-      toolbarDisabled = next;
+      const nextSingle = this.plugin.settings.getSetting("showSingleCardSelectionToolbar");
+      const nextMulti = this.plugin.settings.getSetting("showMultiCardSelectionToolbar");
+      const nextSingleItems = JSON.stringify(this.plugin.settings.getSetting("singleCardToolbarItems"));
+      const nextMultiItems = JSON.stringify(this.plugin.settings.getSetting("multiCardToolbarItems"));
+      if (nextSingle === singleToolbarShown && nextMulti === multiToolbarShown && nextSingleItems === singleItemsSig && nextMultiItems === multiItemsSig) return;
+      singleToolbarShown = nextSingle;
+      multiToolbarShown = nextMulti;
+      singleItemsSig = nextSingleItems;
+      multiItemsSig = nextMultiItems;
       for (const canvas of this.plugin.getCanvases()) {
         if (canvas.selection.size) canvas.menu.render(true);
       }
@@ -22600,9 +22924,11 @@ var CanvasPatcher = class extends Patcher {
     Patcher.patchPrototype(this.plugin, view.canvas.menu, {
       render: Patcher.OverrideExisting((next) => function(...args) {
         const selected = Array.from(this.canvas.selection);
-        const hasNodes = selected.some((element) => this.canvas.nodes.get(element.id) === element);
+        const selectedNodes = selected.filter((element) => this.canvas.nodes.get(element.id) === element);
+        const hasNodes = selectedNodes.length > 0;
         const hasEdges = selected.some((element) => this.canvas.edges.get(element.id) === element);
-        if (selected.length > 0 && (hasNodes && that.plugin.settings.getSetting("hideCardSelectionToolbar") || !hasNodes && hasEdges && that.plugin.settings.getSetting("hideEdgeSelectionToolbar"))) {
+        const hideNodeToolbar = selectedNodes.length === 1 ? !that.plugin.settings.getSetting("showSingleCardSelectionToolbar") : !that.plugin.settings.getSetting("showMultiCardSelectionToolbar");
+        if (selected.length > 0 && (hasNodes && hideNodeToolbar || !hasNodes && hasEdges && that.plugin.settings.getSetting("hideEdgeSelectionToolbar"))) {
           if (selected.length === 1) this.selection.hide();
           else this.selection.update(BBoxHelper.combineBBoxes(selected.map((element) => element.getBBox())));
           this.containerEl.remove();
@@ -22611,6 +22937,40 @@ var CanvasPatcher = class extends Patcher {
         }
         const result = next.call(this, ...args);
         that.plugin.app.workspace.trigger("canvas-enhance:popup-menu-created", this.canvas);
+        if (hasNodes && this.menuEl) {
+          const allowedList = selectedNodes.length === 1 ? that.plugin.settings.getSetting("singleCardToolbarItems") : that.plugin.settings.getSetting("multiCardToolbarItems");
+          if (Array.isArray(allowedList)) {
+            const allowed = new Set(allowedList);
+            const classifyBtn = (btn) => {
+              var _a;
+              const id = btn.id || "";
+              if (id === "style-menu-button") return "style";
+              if (id === "select-connected-edges" || id === "select-outgoing-edges" || id === "select-incoming-edges") return "edges";
+              if (id === "create-group") return "group";
+              const label = (btn.getAttribute("aria-label") || btn.getAttribute("data-tooltip") || "").trim();
+              const svgCls = ((_a = btn.querySelector("svg")) == null ? void 0 : _a.getAttribute("class")) || "";
+              if (/对齐|分布|Align|Distribute/i.test(label) || /lucide-align-/.test(svgCls)) return "align";
+              if (/分组|Group/i.test(label) || /lucide-group/.test(svgCls)) return "group";
+              if (/颜色|Color/i.test(label) || /lucide-palette/.test(svgCls)) return "color";
+              if (/^(?:编辑|Edit)$/i.test(label) || /lucide-(?:pencil|edit)/.test(svgCls)) return "edit";
+              if (/聚焦|缩放|Zoom/i.test(label) || /lucide-(?:maximize|scan|focus)/.test(svgCls)) return "zoom";
+              if (/转换为|Convert|打开|Open/i.test(label) || /lucide-(?:file-text|file-plus|arrow-up-right|external-link)/.test(svgCls)) return "convert";
+              if (/移除|删除|Remove|Delete/i.test(label) || /lucide-trash/.test(svgCls)) return "remove";
+              if (/更多|More/i.test(label) || /lucide-more-/.test(svgCls)) return "more";
+              return null;
+            };
+            for (const el of Array.from(this.menuEl.children)) {
+              if (el.tagName !== "BUTTON") continue;
+              const category = classifyBtn(el);
+              if (category && !allowed.has(category)) el.remove();
+            }
+            if (!this.menuEl.querySelector("button")) {
+              this.containerEl.remove();
+              if (this.menuEl.hasChildNodes()) this.menuEl.replaceChildren();
+              return result;
+            }
+          }
+        }
         next.call(this);
         if (this.menuEl && this.menuEl.isConnected) {
           this.menuEl.style.transform = "";
@@ -22638,7 +22998,8 @@ var CanvasPatcher = class extends Patcher {
       })
     });
     this.plugin.registerEditorExtension(import_state3.Prec.highest(import_view4.EditorView.domEventHandlers({
-      paste: (event, editor) => this.pasteTableInCard(event, editor)
+      paste: (event, editor) => this.pasteTableInCard(event, editor),
+      keydown: (event, editor) => this.handleTableAdjacentDelete(event, editor)
     })));
     this.plugin.registerEditorExtension([import_view4.EditorView.updateListener.of((update) => {
       if (!update.docChanged) return;
@@ -22652,6 +23013,89 @@ var CanvasPatcher = class extends Patcher {
       if (!node) return;
       that.plugin.app.workspace.trigger("canvas-enhance:node-text-content-changed", node.canvas, node, update);
     })]);
+  }
+  handleTableAdjacentDelete(event, editor) {
+    var _a, _b, _c, _d;
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+    const isBackspace = event.key === "Backspace";
+    const isDelete = event.key === "Delete";
+    if (!isBackspace && !isDelete) return false;
+    const state = editor.state;
+    if (state.readOnly || state.selection.ranges.length !== 1 || !state.selection.main.empty) return false;
+    const cursor = state.selection.main.head;
+    const isTableStartAt = (doc, lineNum) => {
+      if (lineNum < 1 || lineNum >= doc.lines) return false;
+      const header = doc.line(lineNum).text;
+      const delim = doc.line(lineNum + 1).text;
+      if (!header.includes("|")) return false;
+      return /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)+\|?\s*$|^\s*\|\s*:?-{1,}:?\s*\|\s*$/.test(delim);
+    };
+    const deleteEmptyLine = (view, emptyLine, placeCursorBefore = true) => {
+      const doc = view.state.doc;
+      if (emptyLine.text.length !== 0) return false;
+      const from = emptyLine.number > 1 ? emptyLine.from - 1 : emptyLine.from;
+      const to = emptyLine.number > 1 ? emptyLine.to : Math.min(doc.length, emptyLine.to + 1);
+      if (to <= from) return false;
+      view.dispatch({
+        changes: { from, to, insert: "" },
+        selection: placeCursorBefore ? { anchor: from } : void 0,
+        scrollIntoView: placeCursorBefore,
+        annotations: import_state3.Transaction.userEvent.of(isBackspace ? "delete.backward" : "delete.forward")
+      });
+      return true;
+    };
+    const tableWidget = (_a = editor.dom) == null ? void 0 : _a.closest(".cm-table-widget");
+    if (tableWidget) {
+      if (!isBackspace || cursor !== 0) return false;
+      const cell = editor.dom.closest("td, th");
+      const row = cell == null ? void 0 : cell.closest("tr");
+      const table = row == null ? void 0 : row.closest("table");
+      if (!cell || !row || !table || cell.cellIndex !== 0 || ((_b = table.rows) == null ? void 0 : _b[0]) !== row) return false;
+      const outerDom = (_c = tableWidget.parentElement) == null ? void 0 : _c.closest(".cm-editor");
+      const outerView = outerDom ? import_view4.EditorView.findFromDOM(outerDom) : null;
+      if (!outerView || outerView.state.readOnly) return false;
+      let outerInfo = outerView.state.field(import_obsidian35.editorInfoField, false);
+      let outerNode = outerInfo == null ? void 0 : outerInfo.node;
+      if (!(outerNode == null ? void 0 : outerNode.isEditing) || outerNode.canvas.readonly || outerNode.getData().type !== "text") return false;
+      let tableLineNum;
+      try {
+        tableLineNum = outerView.state.doc.lineAt(outerView.posAtDOM(tableWidget, 0)).number;
+      } catch (_e) {
+        return false;
+      }
+      if (!isTableStartAt(outerView.state.doc, tableLineNum) && isTableStartAt(outerView.state.doc, tableLineNum + 1)) {
+        tableLineNum += 1;
+      }
+      if (tableLineNum <= 1 || !isTableStartAt(outerView.state.doc, tableLineNum)) return false;
+      const prevLine = outerView.state.doc.line(tableLineNum - 1);
+      if (prevLine.text.length !== 0) return false;
+      if (deleteEmptyLine(outerView, prevLine, false)) {
+        event.preventDefault();
+        return true;
+      }
+      return false;
+    }
+    const info = state.field(import_obsidian35.editorInfoField, false);
+    const node = info == null ? void 0 : info.node;
+    if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text") return false;
+    const doc = state.doc;
+    const line = doc.lineAt(cursor);
+    if (line.text.length === 0 && isTableStartAt(doc, line.number + 1)) {
+      if (deleteEmptyLine(editor, line, true)) {
+        event.preventDefault();
+        return true;
+      }
+    }
+    if (isDelete && cursor === line.to && line.number + 2 <= doc.lines) {
+      const nextLine = doc.line(line.number + 1);
+      if (nextLine.text.length === 0 && isTableStartAt(doc, line.number + 2)) {
+        if (deleteEmptyLine(editor, nextLine, true)) {
+          event.preventDefault();
+          return true;
+        }
+      }
+    }
+    return false;
   }
   pasteTableInCard(event, editor) {
     var _a, _b;
@@ -26341,32 +26785,245 @@ function matchPreviewTableGaps(result, source, doc) {
   });
   return changed ? { ...result, sections } : result;
 }
-function decorateStars(result, doc) {
+function decorateStarsInRoot(root, doc) {
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const stars = [];
+  for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+    var _a;
+    if (text.data.includes("\u2605") && !((_a = text.parentElement) == null ? void 0 : _a.closest("script, style, textarea, svg, math")))
+      stars.push(text);
+  }
+  if (!stars.length) return false;
+  for (const text of stars) {
+    const parts = text.data.split("\u2605");
+    const replacement = doc.createDocumentFragment();
+    replacement.append(parts[0]);
+    for (const part of parts.slice(1)) {
+      const icon = doc.createElement("span");
+      icon.className = "ce-card-star";
+      icon.textContent = "\u2605";
+      replacement.append(icon, part);
+    }
+    text.replaceWith(replacement);
+  }
+  return true;
+}
+var previewLinkExcludedSelector = "pre, code, script, style, svg, math, mjx-container, textarea, a, .math, .katex";
+var previewLinkSchemeRe = /^(?:[a-zA-Z]:[\\/]|(?:https?|file|obsidian|zotero|mailto|vscode|onenote):(?:\S)|(?:\.{1,2}[\\/]|\/)\S)/;
+function isLikelyMarkdownLinkTarget(url) {
+  if (!url || /[\r\n<>]/.test(url)) return false;
+  if (previewLinkSchemeRe.test(url)) return true;
+  if (/[\\/]/.test(url) && !/^[,.;:!?。，、；：！？]/.test(url)) {
+    return /\.[a-zA-Z0-9]{1,8}(?:$|[?#])/.test(url) || url.includes("://");
+  }
+  return false;
+}
+function stripMarkdownLinkTitle(raw) {
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("<") && trimmed.endsWith(">") && trimmed.length >= 2) {
+    return trimmed.slice(1, -1).trim();
+  }
+  const quoted = trimmed.match(/^(.*?)\s+(?:"[^"\r\n]*"|'[^'\r\n]*')$/);
+  if (quoted && isLikelyMarkdownLinkTarget(quoted[1].trim())) return quoted[1].trim();
+  return trimmed;
+}
+function encodePreviewHref(rawUrl) {
+  const normalized = /^[a-zA-Z]:\\/.test(rawUrl) ? rawUrl.replace(/\\/g, "/") : rawUrl;
+  try {
+    return encodeURI(decodeURI(normalized));
+  } catch {
+    return encodeURI(normalized);
+  }
+}
+function createPreviewLinkElement(doc, label, rawUrl) {
+  const encoded = encodePreviewHref(rawUrl);
+  const link = doc.createElement("a");
+  link.setAttribute("href", encoded);
+  link.className = "external-link";
+  link.setAttribute("rel", "noopener nofollow");
+  link.setAttribute("aria-label", encoded);
+  link.setAttribute("data-tooltip-position", "top");
+  link.setAttribute("target", "_blank");
+  link.textContent = label;
+  return link;
+}
+function countPrecedingBackslashes(str, idx) {
+  let count = 0;
+  for (let i = idx - 1; i >= 0 && str[i] === "\\"; i--) count++;
+  return count;
+}
+function findClosingMarkdownParen(str, openParenIdx) {
+  let depth = 1;
+  for (let i = openParenIdx + 1; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === "\r" || ch === "\n") return -1;
+    if (ch === "\\" && i + 1 < str.length) {
+      i++;
+      continue;
+    }
+    if (ch === "(") depth++;
+    else if (ch === ")") {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+function findMarkdownLinksInText(str) {
+  const matches = [];
+  let cursor = 0;
+  while (cursor < str.length) {
+    const open = str.indexOf("[", cursor);
+    if (open === -1) break;
+    if (countPrecedingBackslashes(str, open) % 2 === 1) {
+      cursor = open + 1;
+      continue;
+    }
+    if (open > 0 && str[open - 1] === "!" && countPrecedingBackslashes(str, open - 1) % 2 === 0) {
+      cursor = open + 1;
+      continue;
+    }
+    let close = -1;
+    let restarted = false;
+    for (let i = open + 1; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\r" || ch === "\n") break;
+      if (ch === "\\" && i + 1 < str.length) {
+        i++;
+        continue;
+      }
+      if (ch === "[") {
+        cursor = i;
+        restarted = true;
+        break;
+      }
+      if (ch === "]") {
+        close = i;
+        break;
+      }
+    }
+    if (restarted) continue;
+    if (close === -1 || close === open + 1 || str[close + 1] !== "(") {
+      cursor = open + 1;
+      continue;
+    }
+    const closeParen = findClosingMarkdownParen(str, close + 1);
+    if (closeParen === -1) {
+      cursor = close + 2;
+      continue;
+    }
+    const label = str.slice(open + 1, close);
+    const url = stripMarkdownLinkTitle(str.slice(close + 2, closeParen));
+    if (label && isLikelyMarkdownLinkTarget(url)) {
+      matches.push({ start: open, end: closeParen + 1, label, url });
+      cursor = closeParen + 1;
+    } else {
+      cursor = close + 2;
+    }
+  }
+  return matches;
+}
+function mergeAutolinkSplitLinks(root, doc) {
+  let changed = false;
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const candidates = [];
+  for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+    var _a;
+    if (!text.data || !text.data.includes("](")) continue;
+    if ((_a = text.parentElement) == null ? void 0 : _a.closest(previewLinkExcludedSelector)) continue;
+    candidates.push(text);
+  }
+  for (const text of candidates) {
+    if (!text.isConnected) continue;
+    const anchor = text.nextSibling;
+    const after = anchor == null ? void 0 : anchor.nextSibling;
+    if (!anchor || anchor.nodeType !== 1 || anchor.tagName !== "A") continue;
+    if (!after || after.nodeType !== 3 || !after.data) continue;
+    const leadMatch = text.data.match(/^(.*)\[([^\[\]\r\n]+)\]\($/s);
+    if (!leadMatch) continue;
+    const prefix = leadMatch[1];
+    const openIdx = prefix.length;
+    if (countPrecedingBackslashes(text.data, openIdx) % 2 === 1) continue;
+    if (openIdx > 0 && text.data[openIdx - 1] === "!" && countPrecedingBackslashes(text.data, openIdx - 1) % 2 === 0) continue;
+    const tailClose = findClosingMarkdownParen("(" + after.data, 0);
+    if (tailClose === -1) continue;
+    const afterUrlPart = after.data.slice(0, tailClose - 1);
+    const suffix = after.data.slice(tailClose);
+    const rawAnchorUrl = anchor.getAttribute("href") || anchor.textContent || "";
+    const fullUrl = stripMarkdownLinkTitle(rawAnchorUrl + afterUrlPart);
+    if (!isLikelyMarkdownLinkTarget(fullUrl)) continue;
+    const frag = doc.createDocumentFragment();
+    if (prefix) frag.append(doc.createTextNode(prefix));
+    frag.append(createPreviewLinkElement(doc, leadMatch[2], fullUrl));
+    if (suffix) frag.append(doc.createTextNode(suffix));
+    text.before(frag);
+    text.remove();
+    anchor.remove();
+    after.remove();
+    changed = true;
+  }
+  return changed;
+}
+function normalizePreviewMarkdownLinksInRoot(root, doc) {
+  let sectionChanged = mergeAutolinkSplitLinks(root, doc);
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const textTargets = [];
+  for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+    var _a;
+    if (!text.data || !text.data.includes("](")) continue;
+    if ((_a = text.parentElement) == null ? void 0 : _a.closest(previewLinkExcludedSelector)) continue;
+    const matches = findMarkdownLinksInText(text.data);
+    if (matches.length) textTargets.push({ text, matches });
+  }
+  for (const { text, matches } of textTargets) {
+    const str = text.data;
+    const frag = doc.createDocumentFragment();
+    let pos = 0;
+    for (const m of matches) {
+      if (m.start > pos) frag.append(doc.createTextNode(str.slice(pos, m.start)));
+      frag.append(createPreviewLinkElement(doc, m.label, m.url));
+      pos = m.end;
+    }
+    if (pos < str.length) frag.append(doc.createTextNode(str.slice(pos)));
+    text.replaceWith(frag);
+    sectionChanged = true;
+  }
+  return sectionChanged;
+}
+var inlinePunctuationBreakFastRe = /<\/(?:strong|b|em|i|del|s|mark|code|a|sup|sub)>[\u3002\uFF0C\u3001\uFF1B\uFF1A\uFF01\uFF1F\uFF09\u3011\u300B\u300D\u300F\u201D\u2019]/i;
+var inlinePunctuationBreakLeadRe = /^[\u3002\uFF0C\u3001\uFF1B\uFF1A\uFF01\uFF1F\uFF09\u3011\u300B\u300D\u300F\u201D\u2019]/;
+var inlineBreakPrevTags = /* @__PURE__ */ new Set(["STRONG", "B", "EM", "I", "DEL", "S", "MARK", "CODE", "A", "SUP", "SUB"]);
+function allowInlinePunctuationBreaksInRoot(root, doc) {
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const targets = [];
+  for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+    var _a;
+    const prev = text.previousSibling;
+    if (prev && prev.nodeType === 1 && inlineBreakPrevTags.has(prev.tagName) && inlinePunctuationBreakLeadRe.test(text.data || "") && !((_a = text.parentElement) == null ? void 0 : _a.closest("pre, code, script, style, svg, math, textarea"))) {
+      targets.push(text);
+    }
+  }
+  if (!targets.length) return false;
+  for (const text of targets) text.before(doc.createElement("wbr"));
+  return true;
+}
+function transformPreviewHtmlResult(result, doc, options) {
+  if (!doc || !Array.isArray(result == null ? void 0 : result.sections)) return result;
+  const { normalizeLinks, punctuationBreaks, stars } = options;
+  if (!normalizeLinks && !punctuationBreaks && !stars) return result;
   let changed = false;
   const sections = result.sections.map((section) => {
-    var _a;
-    if (!section.html.includes("\u2605")) return section;
+    if (!section || typeof section.html !== "string") return section;
+    const wantLinks = Boolean(normalizeLinks && section.html.includes("]("));
+    const wantPunctuation = Boolean(punctuationBreaks && inlinePunctuationBreakFastRe.test(section.html));
+    const wantStars = Boolean(stars && section.html.includes("\u2605"));
+    if (!wantLinks && !wantPunctuation && !wantStars) return section;
     const template = doc.createElement("template");
     template.innerHTML = section.html;
-    const walker = doc.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
-    const stars = [];
-    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
-      if (text.data.includes("\u2605") && !((_a = text.parentElement) == null ? void 0 : _a.closest("script, style, textarea, svg, math")))
-        stars.push(text);
-    }
-    for (const text of stars) {
-      const parts = text.data.split("\u2605");
-      const replacement = doc.createDocumentFragment();
-      replacement.append(parts[0]);
-      for (const part of parts.slice(1)) {
-        const icon = doc.createElement("span");
-        icon.className = "ce-card-star";
-        icon.textContent = "\u2605";
-        replacement.append(icon, part);
-      }
-      text.replaceWith(replacement);
-    }
-    if (!stars.length) return section;
+    const linkChanged = wantLinks && normalizePreviewMarkdownLinksInRoot(template.content, doc);
+    const punctChanged = (wantPunctuation || punctuationBreaks && linkChanged) && allowInlinePunctuationBreaksInRoot(template.content, doc);
+    const starChanged = wantStars && decorateStarsInRoot(template.content, doc);
+    if (!linkChanged && !punctChanged && !starChanged) return section;
     changed = true;
     return { ...section, html: template.innerHTML };
   });
@@ -26378,12 +27035,16 @@ function patchCardPreview(renderer, doc, stableSpacing) {
   const unpatch = around(renderer, {
     parseFinish: (next) => function(source, result) {
       const layout = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
-      const preview = source.includes("\u2605") ? decorateStars(layout, doc) : layout;
+      const preview = transformPreviewHtmlResult(layout, doc, {
+        normalizeLinks: stableSpacing,
+        punctuationBreaks: stableSpacing,
+        stars: source.includes("\u2605")
+      });
       changed = preview !== result;
       next.call(this, source, preview);
     }
   });
-  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|")))
+  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|") || /[*_\x60~\]]/.test(renderer.text)))
     renderer.rerender(false);
   return (rerender) => {
     unpatch();
@@ -26882,6 +27543,7 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     };
     const syncTableZoom = (canvas, afterFrame = false) => {
       var _a;
+      if (isCanvasZoomFrozen(this.plugin, canvas)) return;
       const win = (_a = canvas.canvasEl) == null ? void 0 : _a.ownerDocument.defaultView;
       const targetZoom = Math.min(canvas.tZoom, maximumCanvasZoom);
       const percent = this.plugin.settings.getSetting("previewTableBorderZoomPercent");
@@ -27040,6 +27702,7 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", refresh));
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", syncTableZoom));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:zoom-settled", (canvas) => syncTableZoom(canvas)));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-view-unloaded:before", (view) => {
       if ((activeCardMenu == null ? void 0 : activeCardMenu.canvas) === view.canvas) closeCardMenu();
       clearTableZoom(view.canvas);
@@ -27568,6 +28231,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
     const track = (canvas) => {
       var _a;
       if (!enabled() || canvases.has(canvas)) return;
+      const plugin = this.plugin;
       const win = (_a = canvas.canvasEl) == null ? void 0 : _a.ownerDocument.defaultView;
       if (!win) return;
       const nativeCanvas = canvas;
@@ -27753,7 +28417,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       };
       const sync = () => {
         frame = 0;
-        if (nativeCanvas.isDragging || !viewportSettled) return;
+        if (nativeCanvas.isDragging || !viewportSettled || isCanvasZoomFrozen(plugin, canvas)) return;
         const active = enabled() && editableZoom();
         const autoCm = active && autoCmZoom();
         const visible = visibleCanvas();
@@ -27852,15 +28516,16 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       };
       const unpatchVirtualize = nativeCanvas.virtualize ? around(nativeCanvas, {
         virtualize: (next) => function() {
+          const frozen = isCanvasZoomFrozen(plugin, canvas);
           const vpSig = `${this.tx},${this.ty},${this.tZoom}`;
           if (vpSig !== lastVpSig) {
             lastVpSig = vpSig;
-            syncDirectDisplay();
+            if (!frozen) syncDirectDisplay();
             noteViewportActivity();
             next.call(this);
             return;
           }
-          syncDirectDisplay();
+          if (!frozen) syncDirectDisplay();
           next.call(this);
         }
       }) : () => {
@@ -27879,6 +28544,16 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       canvases.set(canvas, {
         schedule,
         noteViewportActivity,
+        zoomSettled() {
+          if (disposed) return;
+          if (settleTimer) {
+            win.clearTimeout(settleTimer);
+            settleTimer = 0;
+          }
+          viewportSettled = true;
+          syncDirectDisplay();
+          schedule();
+        },
         remove,
         rendered(node) {
           if (atEditableZoom) markDirectCard(node);
@@ -27942,6 +28617,10 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => {
       var _a;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.noteViewportActivity();
+    }));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:zoom-settled", (canvas) => {
+      var _a;
+      return (_a = canvases.get(canvas)) == null ? void 0 : _a.zoomSettled();
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-breakpoint-changed", (canvas) => {
       var _a;
@@ -28020,7 +28699,23 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       let grip = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
       if (!grip) {
         grip = node.nodeEl.createSpan({ cls: "ce-card-move-handle", attr: { title: t("canvas.cardMoveHandle") } });
-        (0, import_obsidian49.setIcon)(grip, "grip-horizontal");
+        const svgNS = "http://www.w3.org/2000/svg";
+        const icon = grip.ownerDocument.createElementNS(svgNS, "svg");
+        icon.setAttribute("viewBox", "0 0 36 20");
+        icon.setAttribute("fill", "none");
+        icon.setAttribute("stroke", "currentColor");
+        icon.setAttribute("stroke-linecap", "round");
+        icon.setAttribute("stroke-linejoin", "round");
+        for (const cy of [5.5, 14.5]) {
+          for (const cx of [6, 18, 30]) {
+            const dot = grip.ownerDocument.createElementNS(svgNS, "circle");
+            dot.setAttribute("cx", String(cx));
+            dot.setAttribute("cy", String(cy));
+            dot.setAttribute("r", "1");
+            icon.appendChild(dot);
+          }
+        }
+        grip.appendChild(icon);
       }
       node.nodeEl.classList.add("ce-has-move-handle");
       if (refreshCorner || !grip.style.getPropertyValue("--ce-card-grip-corner-radius"))
@@ -28120,7 +28815,7 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       const node = nodeAt(target);
       return node && isTextCard(node) ? node : void 0;
     };
-    const available = () => this.plugin.settings.getSetting("cardHoverEditingEnabled") && !locked && !canvas.readonly && !canvas.isDragging && (canvas.selection.size <= 1 || movedMarquee);
+    const available = () => this.plugin.settings.getSetting("cardHoverEditingEnabled") && !locked && !canvas.readonly && !canvas.isDragging && canvas.selection.size <= 1;
     const moved = (event, down) => Math.hypot(event.clientX - down.x, event.clientY - down.y) > 4;
     const workspace = this.plugin.app.workspace;
     const dragging = workspace.on("canvas-enhance:dragging-state-changed", (changed, active) => {
@@ -28133,17 +28828,16 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       }
       if (marquee == null ? void 0 : marquee.dragging) {
         marquee = void 0;
-        moveMode(selectedCards().length > 0);
+        moveMode(selectedCards().length > 1);
       } else if (movingSelection) {
         movingSelection = false;
-        moveMode(false);
-        movedMarquee = true;
+        moveMode(selectedCards().length > 1);
       }
     });
     const selection = workspace.on("canvas-enhance:selection-changed", (changed) => {
       if (changed !== canvas) return;
       movedMarquee = false;
-      if (locked && !selectedCards().length) moveMode(false);
+      moveMode(selectedCards().length > 1);
     });
     signal.addEventListener("abort", () => {
       var _a, _b;
@@ -28167,6 +28861,7 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     };
     const onSelectionBackground = (target) => target === wrapper || (target == null ? void 0 : target.closest(".canvas-selection")) != null;
     const doc = wrapper.ownerDocument;
+    let ctrlSelectPending = false;
     doc.addEventListener("pointerdown", (event) => {
       if (locked && !wrapper.contains(event.target)) moveMode(false);
     }, { signal, capture: true });
@@ -28221,11 +28916,27 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       press = void 0;
       gripPress = void 0;
       blockedDrag = void 0;
-      if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary || canvas.readonly) return;
+      ctrlSelectPending = false;
+      if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
       marquee = void 0;
       const target = elementAt(event);
       const grip = gripAt(event, target);
       const node = nodeAt(grip != null ? grip : target);
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && node && !node.isEditing && (grip || !(target && target.closest("a, button, input, textarea, select, .mindmap-collapse-toggle, .collapse-button")))) {
+        event.preventDefault();
+        event.stopPropagation();
+        ctrlSelectPending = true;
+        for (const selected of canvas.selection) {
+          if (selected !== node && selected.isEditing) selected.setIsEditing(false);
+        }
+        canvas.updateSelection(() => {
+          if (canvas.selection.has(node)) canvas.selection.delete(node);
+          else canvas.selection.add(node);
+        });
+        moveMode(selectedCards().length > 1);
+        return;
+      }
+      if (canvas.readonly) return;
       if ((node == null ? void 0 : node.onPointerdown) && grip && isUnmodified(event)) {
         event.stopPropagation();
         gripPress = { node, pointer: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
@@ -28262,6 +28973,7 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       }
     }, { signal, capture: true });
     doc.addEventListener("pointercancel", () => {
+      ctrlSelectPending = false;
       press = void 0;
       gripPress = void 0;
       lastGripClick = doubleGripClick = void 0;
@@ -28276,6 +28988,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       updateResizeHover();
     }, { signal });
     const blockBodyClick = (event) => {
+      if (ctrlSelectPending) {
+        ctrlSelectPending = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+      }
       const target = elementAt(event);
       const node = bodyAt(target);
       const insideMarquee = locked && (node && canvas.selection.has(node) || onSelectionBackground(target) && inSelectionBounds(event, selectedCards()));
@@ -29692,15 +30410,47 @@ var MindmapCanvasExtension = class extends CanvasExtension {
         fitTextCardHeight(parent, { save: false, preserveScrolling: false })
       ]);
       if (canvas.nodes.get(parent.id) !== parent || canvas.nodes.get(child.id) !== child) return;
-      const pos = side === "right" ? this.rightAppendPosition(canvas, parent) : this.directionalChildPosition(canvas, parent, side);
-      this.makeSpace(
-        canvas,
-        { ...pos, width: child.width, height: child.height },
-        /* @__PURE__ */ new Set([parent.id, child.id]),
-        side === "bottom" ? "x" : "y"
-      );
-      child.setData({ ...child.getData(), ...pos });
-      this.addEdge(canvas, this.createEdgeData(parent, child.id, side), false);
+      const downwardEdges = side === "bottom" ? canvas.getEdgesForNode(parent).filter((e) => e.from.node === parent && e.to.node !== parent && e.to.node !== child && e.getData().fromSide === "bottom") : [];
+      if (side === "bottom" && downwardEdges.length > 0) {
+        const bottomSpacing = this.plugin.settings.getSetting("mindmapBottomChildNodeSpacing");
+        const pos = { x: parent.x, y: parent.y + parent.height + bottomSpacing };
+        const minChildTop = Math.min(...downwardEdges.map((e) => e.to.node.y));
+        const neededTop = pos.y + child.height + bottomSpacing;
+        if (minChildTop < neededTop) {
+          const delta = neededTop - minChildTop;
+          const movedExclude = /* @__PURE__ */ new Set([parent.id, child.id]);
+          const moved = [];
+          for (const edge of downwardEdges) {
+            moved.push(...this.moveSubtree(canvas, edge.to.node, delta, movedExclude, "y"));
+          }
+          for (const n of moved.sort((a, b) => a.y - b.y)) {
+            this.makeSpace(canvas, { x: n.x, y: n.y, width: n.width, height: n.height }, movedExclude, "y");
+          }
+        }
+        this.makeSpace(
+          canvas,
+          { ...pos, width: child.width, height: child.height },
+          /* @__PURE__ */ new Set([parent.id, child.id]),
+          "y"
+        );
+        child.setData({ ...child.getData(), ...pos });
+        const childId = child.getData().id;
+        for (const edge of downwardEdges) {
+          edge.update({ ...edge.from, node: child, side: "bottom" }, edge.to);
+          edge.setData({ ...edge.getData(), fromNode: childId, fromSide: "bottom", fromFloating: void 0 });
+        }
+        this.addEdge(canvas, this.createEdgeData(parent, childId, side), false);
+      } else {
+        const pos = side === "right" ? this.rightAppendPosition(canvas, parent) : this.directionalChildPosition(canvas, parent, side);
+        this.makeSpace(
+          canvas,
+          { ...pos, width: child.width, height: child.height },
+          /* @__PURE__ */ new Set([parent.id, child.id]),
+          side === "bottom" ? "x" : "y"
+        );
+        child.setData({ ...child.getData(), ...pos });
+        this.addEdge(canvas, this.createEdgeData(parent, child.id, side), false);
+      }
       child.nodeEl.style.visibility = visibility;
       if (!canvas.readonly && (canvas.selection.size === 0 || this.getSelectedNode(canvas) === parent)) {
         child.startEditing();
@@ -30029,15 +30779,51 @@ var MindmapCanvasExtension = class extends CanvasExtension {
         CanvasHelper.addCardMenuOption(canvas, button2);
       }
     ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas:selection-menu",
+      (menu3, canvas) => {
+        const multiItems = this.plugin.settings.getSetting("multiCardContextMenuItems");
+        if (canvas.readonly || !this.plugin.settings.getSetting("mindmapFeatureEnabled") || Array.isArray(multiItems) && !multiItems.includes("rearrange")) return;
+        const selectedNodes = CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id));
+        if (selectedNodes.length < 2) return;
+        menu3.addItem((item) => {
+          if (Array.isArray(menu3.sections) && menu3.sections.includes("canvas")) item.setSection("canvas");
+          item.setTitle(t("mindmap.rearrangeSelected")).setIcon("folder-tree").onClick(() => {
+            if (!canvas.readonly) void this.rearrangeSelectedMindmap(canvas);
+          });
+        });
+      }
+    ));
   }
   // ── Auto-layout ──
-  async rearrangeMindmap(canvas, button2) {
+  resolveRearrangeScope(nodes, edges, targetIds) {
+    if (!targetIds) return { scopeIds: null, layoutNodes: nodes, layoutEdges: edges };
+    const scopeIds = new Set(targetIds);
+    for (const group of nodes) {
+      if (group.type !== "group" || !scopeIds.has(group.id)) continue;
+      for (const node of nodes) {
+        if (node.id === group.id) continue;
+        if (node.x >= group.x && node.y >= group.y && node.x + node.width <= group.x + group.width && node.y + node.height <= group.y + group.height) {
+          scopeIds.add(node.id);
+        }
+      }
+    }
+    const layoutNodes = nodes.filter((node) => scopeIds.has(node.id));
+    const layoutEdges = edges.filter((edge) => scopeIds.has(edge.fromNode) && scopeIds.has(edge.toNode));
+    return { scopeIds, layoutNodes, layoutEdges };
+  }
+  async rearrangeSelectedMindmap(canvas) {
+    const selectedIds = new Set(CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id)).map((node) => node.getData().id));
+    if (selectedIds.size < 2) return;
+    return this.rearrangeMindmap(canvas, void 0, selectedIds);
+  }
+  async rearrangeMindmap(canvas, button2, targetIds = null) {
     if (this.unloaded || canvas.readonly || this.rearranging.has(canvas)) return;
     if (canvas.isDragging || [...canvas.nodes.values()].some((node) => node.isEditing)) {
       new import_obsidian51.Notice(t("mindmap.notice.finishEditing"));
       return;
     }
-    if (!this.supportsRearrangement(canvas)) return;
+    if (!this.supportsRearrangement(canvas, targetIds)) return;
     const file = canvas.view.file;
     if (!file || canvas.nodes.size === 0) return;
     const viewport = { x: canvas.tx, y: canvas.ty, zoom: canvas.tZoom };
@@ -30050,16 +30836,17 @@ var MindmapCanvasExtension = class extends CanvasExtension {
     button2 == null ? void 0 : button2.setAttribute("aria-busy", "true");
     try {
       await sleep(10);
-      if (!await this.waitForLayoutFrame(canvas) || !canContinue() || !this.supportsRearrangement(canvas)) return;
+      if (!await this.waitForLayoutFrame(canvas) || !canContinue() || !this.supportsRearrangement(canvas, targetIds)) return;
       const serialized = JSON.stringify(canvas.getData());
       const before = expandCanvasLayoutSnapshot(JSON.parse(serialized));
-      if (before.nodes.length === 0) return;
+      const { scopeIds, layoutNodes, layoutEdges } = this.resolveRearrangeScope(before.nodes, before.edges, targetIds);
+      if (layoutNodes.length === 0) return;
       const options = { childSpacing: this.childSpacing(), siblingSpacing: this.siblingSpacing() };
-      const initialLayout = layoutMindmap(before.nodes, before.edges, options);
-      canvas.zoomToRealBbox(CanvasHelper.getBBox(before.nodes));
+      const initialLayout = layoutMindmap(layoutNodes, layoutEdges, options);
+      canvas.zoomToRealBbox(CanvasHelper.getBBox(layoutNodes));
       canvas.setViewport(canvas.tx, canvas.ty, canvas.tZoom);
       layoutViewport = { x: canvas.tx, y: canvas.ty, zoom: canvas.tZoom };
-      const heights = await this.measureLayoutHeights(canvas, before, initialLayout.rigidNodeIds, canContinue);
+      const heights = await this.measureLayoutHeights(canvas, { nodes: layoutNodes, edges: layoutEdges }, initialLayout.rigidNodeIds, canContinue);
       if (!heights || !canContinue()) return;
       if (JSON.stringify(canvas.getData()) !== serialized || this.childSpacing() !== options.childSpacing || this.siblingSpacing() !== options.siblingSpacing) {
         new import_obsidian51.Notice(t("mindmap.notice.changedDuringRearrange"));
@@ -30069,17 +30856,21 @@ var MindmapCanvasExtension = class extends CanvasExtension {
         ...before,
         nodes: before.nodes.map((node) => {
           var _a;
+          if (scopeIds && !scopeIds.has(node.id)) return node;
           return { ...node, height: (_a = heights.get(node.id)) != null ? _a : node.height };
         })
       };
-      const result = heights.size > 0 ? layoutMindmap(after.nodes, after.edges, {
+      const afterLayoutNodes = scopeIds ? after.nodes.filter((node) => scopeIds.has(node.id)) : after.nodes;
+      const result = heights.size > 0 ? layoutMindmap(afterLayoutNodes, layoutEdges, {
         ...options,
         fixedGroups: initialLayout.rigidGroups
       }) : initialLayout;
       let changed = false;
       after.nodes = after.nodes.map((node, index) => {
-        const position = result.positions.get(node.id);
         const original = before.nodes[index];
+        if (scopeIds && !scopeIds.has(node.id)) return original;
+        const position = result.positions.get(node.id);
+        if (!position) return original;
         const x = Math.abs(position.x - original.x) < 1e-6 ? original.x : position.x;
         const y = Math.abs(position.y - original.y) < 1e-6 ? original.y : position.y;
         changed || (changed = x !== original.x || y !== original.y || node.height !== original.height);
@@ -30088,7 +30879,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       if (!changed) return;
       this.applyMindmapLayout(canvas, before, after);
       applied = true;
-      const visible = [...canvas.nodes.values()].filter((node) => node.nodeEl.getClientRects().length > 0);
+      const visible = [...canvas.nodes.values()].filter((node) => (!scopeIds || scopeIds.has(node.getData().id)) && node.nodeEl.getClientRects().length > 0);
       if (visible.length > 0) {
         canvas.zoomToRealBbox(BBoxHelper.enlargeBBox(CanvasHelper.getBBox(visible.map((node) => node.getData())), 20));
         canvas.setViewport(canvas.tx, canvas.ty, canvas.tZoom);
@@ -30103,9 +30894,10 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       button2 == null ? void 0 : button2.removeAttribute("aria-busy");
     }
   }
-  supportsRearrangement(canvas) {
-    const nodes = [...canvas.nodes.values()].map((node) => node.getData());
-    if (hasCanvasLayoutPortal({ nodes })) {
+  supportsRearrangement(canvas, targetIds = null) {
+    const allNodes = [...canvas.nodes.values()].map((node) => node.getData());
+    const { layoutNodes } = this.resolveRearrangeScope(allNodes, [], targetIds);
+    if (hasCanvasLayoutPortal({ nodes: layoutNodes })) {
       new import_obsidian51.Notice(t("mindmap.notice.portalsUnsupported"));
       return false;
     }
@@ -30559,6 +31351,7 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
   }
   init() {
     const updateNow = (canvas) => {
+      if (!canvas || !canvas.wrapperEl) return;
       const existing = this.rafIds.get(canvas.wrapperEl);
       if (existing !== void 0) {
         window.cancelAnimationFrame(existing);
@@ -30577,6 +31370,29 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
       "canvas-enhance:data-loaded:after",
       (canvas) => updateNow(canvas)
     ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:canvas-changed",
+      (canvas) => updateNow(canvas)
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:dragging-state-changed",
+      (canvas, dragging) => {
+        if (!dragging) this.scheduleUpdate(canvas);
+      }
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:zoom-settled",
+      (canvas) => this.scheduleUpdate(canvas)
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "layout-change",
+      refreshAll
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "active-leaf-change",
+      refreshAll
+    ));
+    this.plugin.app.workspace.onLayoutReady(refreshAll);
     this.plugin.registerEvent(this.plugin.app.workspace.on(
       "canvas-enhance:selection-changed",
       (canvas) => this.scheduleUpdate(canvas)
@@ -30627,6 +31443,7 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
     for (const canvas of this.plugin.getCanvases()) updateNow(canvas);
   }
   scheduleUpdate(canvas) {
+    if (!canvas || !canvas.wrapperEl) return;
     const wrapperEl = canvas.wrapperEl;
     const existing = this.rafIds.get(wrapperEl);
     if (existing !== void 0) window.cancelAnimationFrame(existing);
@@ -30640,35 +31457,40 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
   }
   getNodeTextInfo(node, doc) {
     var _a, _b, _c, _d, _e, _f;
-    const data = node.getData();
-    const editor = (_b = (_a = node.child) == null ? void 0 : _a.editor) != null ? _b : null;
-    let totalText = "";
-    if (editor && typeof editor.getValue === "function") {
-      totalText = editor.getValue();
-    } else if (data.type === "text") {
-      totalText = (_e = (_d = (_c = node.text) != null ? _c : data.text) != null ? _d : (_f = node.child) == null ? void 0 : _f.data) != null ? _e : "";
-    } else if (data.type === "file") {
-      totalText = node.child && typeof node.child.data === "string" ? node.child.data : "";
-    }
-    let selectedText = "";
-    if (editor && typeof editor.getSelection === "function") {
-      selectedText = editor.getSelection();
-    } else if ((_a = node.child) == null ? void 0 : _a.editMode && node.child.editMode.cm && node.child.editMode.cm.state) {
-      const state = node.child.editMode.cm.state;
-      selectedText = state.selection.ranges.map((r) => state.sliceDoc(r.from, r.to)).join("");
-    } else {
-      const sel = doc.getSelection();
-      if (sel && !sel.isCollapsed && sel.anchorNode && node.nodeEl && node.nodeEl.contains(sel.anchorNode)) {
-        selectedText = sel.toString();
+    if (!node || typeof node.getData !== "function") return { selected: 0, total: 0 };
+    try {
+      const data = node.getData() || {};
+      const editor = (_b = (_a = node.child) == null ? void 0 : _a.editor) != null ? _b : null;
+      let totalText = "";
+      if (editor && typeof editor.getValue === "function") {
+        totalText = editor.getValue();
+      } else if (data.type === "text") {
+        totalText = (_e = (_d = (_c = node.text) != null ? _c : data.text) != null ? _d : (_f = node.child) == null ? void 0 : _f.data) != null ? _e : "";
+      } else if (data.type === "file") {
+        totalText = node.child && typeof node.child.data === "string" ? node.child.data : "";
       }
+      let selectedText = "";
+      if (editor && typeof editor.getSelection === "function") {
+        selectedText = editor.getSelection();
+      } else if ((_a = node.child) == null ? void 0 : _a.editMode && node.child.editMode.cm && node.child.editMode.cm.state) {
+        const state = node.child.editMode.cm.state;
+        selectedText = state.selection.ranges.map((r) => state.sliceDoc(r.from, r.to)).join("");
+      } else {
+        const sel = doc.getSelection();
+        if (sel && !sel.isCollapsed && sel.anchorNode && node.nodeEl && node.nodeEl.contains(sel.anchorNode)) {
+          selectedText = sel.toString();
+        }
+      }
+      return {
+        selected: this.countChars(selectedText),
+        total: this.countChars(totalText)
+      };
+    } catch (e) {
+      return { selected: 0, total: 0 };
     }
-    return {
-      selected: this.countChars(selectedText),
-      total: this.countChars(totalText)
-    };
   }
   update(canvas) {
-    if (canvas && canvas.isDragging) return;
+    if (!canvas || !canvas.wrapperEl) return;
     const rawZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : (Number.isFinite(canvas.zoom) ? canvas.zoom : 0);
     const scale = Math.pow(2, rawZoom);
     const wrapperEl = canvas.wrapperEl;
@@ -30717,22 +31539,31 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
       }
     }
     if (showCardSize) {
-      if (primaryNode) {
+      if (primaryNode && Number.isFinite(primaryNode.width) && Number.isFinite(primaryNode.height)) {
         rows.push(`${Math.round(primaryNode.width)}x${Math.round(primaryNode.height)}`);
       } else {
         rows.push("-x-");
       }
     }
-    badge.replaceChildren();
-    for (const text of rows) {
-      const rowEl = wrapperEl.ownerDocument.createElement("div");
-      rowEl.className = "ce-hud-row";
-      rowEl.textContent = text;
-      badge.appendChild(rowEl);
+    if (!(canvas.isDragging && badge.childElementCount > 0)) {
+      badge.replaceChildren();
+      for (const text of rows) {
+        const rowEl = wrapperEl.ownerDocument.createElement("div");
+        rowEl.className = "ce-hud-row";
+        rowEl.textContent = text;
+        badge.appendChild(rowEl);
+      }
     }
     if (controlsEl) {
       if (position === "top-right") {
-        controlsEl.style.marginTop = `${badge.offsetHeight + 8}px`;
+        const badgeHeight = badge.offsetHeight;
+        if (badgeHeight > 0) {
+          badge._retriedLayout = false;
+          controlsEl.style.marginTop = `${badgeHeight + 8}px`;
+        } else if (wrapperEl.getClientRects().length > 0 && !badge._retriedLayout) {
+          badge._retriedLayout = true;
+          this.scheduleUpdate(canvas);
+        }
       } else {
         controlsEl.style.removeProperty("margin-top");
       }
@@ -31033,7 +31864,8 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       }));
     }));
     this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3, node) => {
-      if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled") || !this.plugin.settings.getSetting("cardMenuShowAnnotationLink")) return;
+      const singleItems = this.plugin.settings.getSetting("singleCardContextMenuItems");
+      if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled") || Array.isArray(singleItems) && !singleItems.includes("annotationLink")) return;
       if (!node || !node.canvas || node.canvas.readonly || node.getData().type !== "text") return;
       menu3.addItem((item) => item.setTitle(t3("\u94FE\u63A5\u5361\u7247\u6807\u6CE8", "Link card as annotation")).setIcon("link").onClick(() => {
         this.startSegmentPickAndLink(node);
@@ -32039,6 +32871,10 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       (canvas) => this.scheduleUpdate(canvas)
     ));
     this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:zoom-settled",
+      (canvas) => this.scheduleUpdate(canvas)
+    ));
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
       "canvas-enhance:data-loaded:after",
       (canvas) => {
         const existing = this.rafIds.get(canvas.wrapperEl);
@@ -32152,6 +32988,7 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       canvas.wrapperEl.style.removeProperty("--ce-group-label-scale");
       return;
     }
+    if (isCanvasZoomFrozen(this.plugin, canvas)) return;
     this.updateGroupLabelScale(canvas);
     const threshold = this.plugin.settings.getSetting("overviewModeZoomThreshold");
     const shouldActivate = this.getZoom(canvas) < threshold;
@@ -33055,9 +33892,11 @@ var EdgeStylesExtension = class extends CanvasExtension {
     const targetEdges = selectedEdges.includes(edge) && selectedEdges.length > 0 ? selectedEdges : [edge];
     const edgeData = edge.getData();
     const attrs = (_a = edgeData.styleAttributes) != null ? _a : {};
+    const edgeMenuItems = this.plugin.settings.getSetting("edgeContextMenuItems");
+    const edgeMenuHas = (id) => !Array.isArray(edgeMenuItems) || edgeMenuItems.includes(id);
     const reorder = () => {
       if (!menu3 || !menu3.dom) return;
-      if (!this.plugin.settings.getSetting("edgeMenuCleanOrder")) return;
+      if (!edgeMenuHas("cleanOrder")) return;
       const container = menu3.dom.querySelector(".menu-scroll") || menu3.dom;
       for (const el of Array.from(container.querySelectorAll(".menu-item"))) {
         const txt = (el.textContent || "").trim();
@@ -33097,7 +33936,7 @@ var EdgeStylesExtension = class extends CanvasExtension {
     };
     queueMicrotask(reorder);
     window.requestAnimationFrame(reorder);
-    if (this.plugin.settings.getSetting("edgeMenuFreeToggle")) {
+    if (edgeMenuHas("freeToggle")) {
       const isCurrentlyFree = isEdgeFreeAnchor(edge, this.plugin);
       menu3.addItem((item) => item.setTitle(isCurrentlyFree ? t3("\u8BBE\u7F6E\u4E3A\u6C34\u5E73", "Set to horizontal") : t3("\u8BBE\u7F6E\u4E3A\u81EA\u7531\u8FB9", "Set to free edge")).setIcon("move-vertical").onClick(() => {
         const nextFree = !isCurrentlyFree;
@@ -33109,13 +33948,13 @@ var EdgeStylesExtension = class extends CanvasExtension {
         canvas.pushHistory(canvas.getData());
       }));
     }
-    if (this.plugin.settings.getSetting("edgeMenuZoom")) {
+    if (edgeMenuHas("zoom")) {
       menu3.addItem((item) => item.setTitle(t3("\u805A\u7126\u5F53\u524D\u8FDE\u7EBF", "Zoom to selection")).setIcon("maximize").onClick(() => {
         canvas.selectOnly(edge);
         canvas.zoomToSelection();
       }));
     }
-    if (this.plugin.settings.getSetting("edgeMenuColor")) {
+    if (edgeMenuHas("color")) {
     menu3.addItem((item) => {
       item.setTitle(t3("\u8BBE\u7F6E\u989C\u8272", "Set color")).setIcon("palette");
       const sub = item.setSubmenu();
@@ -33151,7 +33990,7 @@ var EdgeStylesExtension = class extends CanvasExtension {
       }
     });
     }
-    if (this.plugin.settings.getSetting("edgeMenuArrows")) {
+    if (edgeMenuHas("arrows")) {
     menu3.addItem((item) => {
       item.setTitle(t3("\u7BAD\u5934\u65B9\u5411", "Arrows")).setIcon("arrow-right");
       const sub = item.setSubmenu();
@@ -33181,7 +34020,7 @@ var EdgeStylesExtension = class extends CanvasExtension {
       }));
     });
     }
-    if (!this.plugin.settings.getSetting("edgeMenuStyles")) return;
+    if (!edgeMenuHas("styles")) return;
     const styleAttributes = [
       ...BUILTIN_EDGE_STYLE_ATTRIBUTES,
       ...this.plugin.settings.getSetting("customEdgeStyleAttributes"),
@@ -33334,6 +34173,17 @@ var EXPOSED_SETTINGS = [
   "collapsedGroupPreviewOnDrag",
   "allowFloatingEdgeCreation"
 ];
+var ZOOM_FREEZE_SETTLE_MS = 180;
+var zoomFreezeStates = /* @__PURE__ */ new WeakMap();
+function isCanvasZoomFrozen(plugin, canvas) {
+  if (!plugin || !canvas || !plugin.settings.getSetting("smoothZoomDeferReflowEnabled")) return false;
+  const state = zoomFreezeStates.get(canvas);
+  if (!state) return false;
+  if (state.active) return true;
+  const curZoom = Number.isFinite(canvas.zoom) ? canvas.zoom : 0;
+  const curTZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : curZoom;
+  return Math.abs(curTZoom - state.lastTZoom) > 1e-4 || Math.abs(curZoom - state.lastZoom) > 1e-4 || Math.abs(curTZoom - curZoom) > 1e-4;
+}
 var CanvasWrapperExposerExtension = class _CanvasWrapperExposerExtension extends CanvasExtension {
   isEnabled() {
     return true;
@@ -33341,6 +34191,73 @@ var CanvasWrapperExposerExtension = class _CanvasWrapperExposerExtension extends
   init() {
     const workspace = this.plugin.app.workspace;
     const observers = /* @__PURE__ */ new Map();
+    const clearZoomFreeze = (canvas, notify = false) => {
+      var _a;
+      const state = zoomFreezeStates.get(canvas);
+      if (!state) return;
+      const win = (_a = canvas.wrapperEl) == null ? void 0 : _a.ownerDocument.defaultView;
+      if (state.timer && win) {
+        win.clearTimeout(state.timer);
+        state.timer = 0;
+      }
+      state.retries = 0;
+      const wasActive = state.active;
+      state.active = false;
+      const curZoom = Number.isFinite(canvas.zoom) ? canvas.zoom : 0;
+      const curTZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : curZoom;
+      state.lastZoom = curZoom;
+      state.lastTZoom = curTZoom;
+      if (canvas.wrapperEl) canvas.wrapperEl.classList.remove("ce-zoom-freezing");
+      if (wasActive && notify && canvas.canvasEl && canvas.canvasEl.isConnected) {
+        canvas.wrapperEl.style.setProperty("--ce-canvas-inverse-scale", String(2 ** -curZoom));
+        workspace.trigger("canvas-enhance:zoom-settled", canvas);
+      }
+    };
+    const scheduleZoomSettle = (canvas, state, delay) => {
+      var _a;
+      const win = (_a = canvas.wrapperEl) == null ? void 0 : _a.ownerDocument.defaultView;
+      if (!win) {
+        clearZoomFreeze(canvas, true);
+        return;
+      }
+      if (state.timer) win.clearTimeout(state.timer);
+      state.timer = win.setTimeout(() => {
+        state.timer = 0;
+        const curZoom = Number.isFinite(canvas.zoom) ? canvas.zoom : 0;
+        const curTZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : curZoom;
+        if (Math.abs(curTZoom - curZoom) > 1e-4 && state.retries < 25 && canvas.canvasEl && canvas.canvasEl.isConnected) {
+          state.retries += 1;
+          scheduleZoomSettle(canvas, state, 48);
+          return;
+        }
+        clearZoomFreeze(canvas, true);
+      }, delay);
+    };
+    const checkZoomActivity = (canvas) => {
+      if (!canvas || !canvas.wrapperEl) return;
+      const curZoom = Number.isFinite(canvas.zoom) ? canvas.zoom : 0;
+      const curTZoom = Number.isFinite(canvas.tZoom) ? canvas.tZoom : curZoom;
+      let state = zoomFreezeStates.get(canvas);
+      if (!state) {
+        state = { active: false, lastZoom: curZoom, lastTZoom: curTZoom, timer: 0, retries: 0 };
+        zoomFreezeStates.set(canvas, state);
+      }
+      if (!this.plugin.settings.getSetting("smoothZoomDeferReflowEnabled")) {
+        clearZoomFreeze(canvas, true);
+        return;
+      }
+      const zoomChanged = Math.abs(curZoom - state.lastZoom) > 1e-4 || Math.abs(curTZoom - state.lastTZoom) > 1e-4 || Math.abs(curTZoom - curZoom) > 1e-4;
+      state.lastZoom = curZoom;
+      state.lastTZoom = curTZoom;
+      if (zoomChanged) {
+        state.retries = 0;
+        if (!state.active) {
+          state.active = true;
+          canvas.wrapperEl.classList.add("ce-zoom-freezing");
+        }
+        scheduleZoomSettle(canvas, state, ZOOM_FREEZE_SETTLE_MS);
+      }
+    };
     const setSquareGrid = (canvas, enabled) => {
       var _a;
       const pattern = (_a = canvas.wrapperEl) == null ? void 0 : _a.querySelector(".canvas-background > pattern");
@@ -33362,6 +34279,7 @@ var CanvasWrapperExposerExtension = class _CanvasWrapperExposerExtension extends
     };
     const releaseScale = (canvas) => {
       var _a, _b, _c;
+      clearZoomFreeze(canvas, false);
       setSquareGrid(canvas, false);
       (_a = observers.get(canvas)) == null ? void 0 : _a.disconnect();
       observers.delete(canvas);
@@ -33372,13 +34290,15 @@ var CanvasWrapperExposerExtension = class _CanvasWrapperExposerExtension extends
       var _a;
       _CanvasWrapperExposerExtension.updateCanvasExposedSettings(this.plugin, canvas.wrapperEl);
       setSquareGrid(canvas, this.plugin.settings.getSetting("squareCanvasGrid"));
+      if (!this.plugin.settings.getSetting("smoothZoomDeferReflowEnabled")) clearZoomFreeze(canvas, true);
       if (!canvas.canvasEl || !canvas.wrapperEl || observers.has(canvas)) return;
-      let previous;
       const updateScale = () => {
+        checkZoomActivity(canvas);
+        if (isCanvasZoomFrozen(this.plugin, canvas)) return;
         const zoom = Number.isFinite(canvas.zoom) ? canvas.zoom : 0;
-        if (previous === zoom) return;
-        previous = zoom;
-        canvas.wrapperEl.style.setProperty("--ce-canvas-inverse-scale", String(2 ** -zoom));
+        const nextScale = String(2 ** -zoom);
+        if (canvas.wrapperEl.style.getPropertyValue("--ce-canvas-inverse-scale") === nextScale) return;
+        canvas.wrapperEl.style.setProperty("--ce-canvas-inverse-scale", nextScale);
       };
       updateScale();
       const Observer = (_a = canvas.canvasEl.ownerDocument.defaultView) == null ? void 0 : _a.MutationObserver;
@@ -33392,6 +34312,7 @@ var CanvasWrapperExposerExtension = class _CanvasWrapperExposerExtension extends
     };
     this.plugin.registerEvent(workspace.on("canvas-enhance:settings-changed", updateOpenCanvases));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", updateCanvas));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => checkZoomActivity(canvas)));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-view-unloaded:before", (view) => releaseScale(view.canvas)));
     this.plugin.register(() => {
       for (const canvas of observers.keys()) releaseScale(canvas);
@@ -33752,7 +34673,60 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
           const z = Number.isFinite(canvas.tZoom) ? canvas.tZoom : (Number.isFinite(canvas.zoom) ? canvas.zoom : 0);
           return Math.pow(2, z);
         };
-        const snapEl = (el, targetWin, rootRect, scale, iframeOffset) => {
+        const measureVisualLines = (el, targetWin, scale, rootRect, iframeOffset) => {
+          const lines = [];
+          if (!el || !targetWin || !el.isConnected) return lines;
+          const doc = el.ownerDocument;
+          const walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const range = doc.createRange();
+          const padTop = 3 * (iframeOffset ? 1 : scale);
+          let curLine = null;
+          let textNode;
+          let charBudget = 4000;
+          while ((textNode = walker.nextNode()) && charBudget > 0) {
+            const val = textNode.nodeValue || "";
+            if (!val) continue;
+            const parentEl = textNode.parentElement;
+            if (parentEl) {
+              const pcs = targetWin.getComputedStyle(parentEl);
+              if (pcs.display === "none" || pcs.visibility === "hidden" || parseFloat(pcs.fontSize) === 0) continue;
+            }
+            for (let i = 0; i < val.length && charBudget > 0; i++, charBudget--) {
+              const ch = val[i];
+              if (ch === "\n" || ch === "\r") continue;
+              range.setStart(textNode, i);
+              range.setEnd(textNode, i + 1);
+              const cr = range.getBoundingClientRect();
+              if (!cr || cr.height <= 0 || (cr.width <= 0 && !/\s/.test(ch))) continue;
+              const cTop = iframeOffset ? iframeOffset.top + cr.top : (cr.top - rootRect.top) / scale;
+              const cLeft = iframeOffset ? iframeOffset.left + cr.left : (cr.left - rootRect.left) / scale;
+              const cRight = iframeOffset ? iframeOffset.left + cr.right : (cr.right - rootRect.left) / scale;
+              const cHeight = iframeOffset ? cr.height : cr.height / scale;
+              if (!curLine || Math.abs(cTop - curLine._rawTop) > Math.max(2.5, padTop / Math.max(0.25, iframeOffset ? 1 : scale))) {
+                curLine = {
+                  lineIndex: lines.length,
+                  _rawTop: cTop,
+                  top: +cTop.toFixed(2),
+                  left: +cLeft.toFixed(2),
+                  right: +cRight.toFixed(2),
+                  width: +(cRight - cLeft).toFixed(2),
+                  height: +cHeight.toFixed(2),
+                  text: ch
+                };
+                lines.push(curLine);
+              } else {
+                curLine.left = +Math.min(curLine.left, cLeft).toFixed(2);
+                curLine.right = +Math.max(curLine.right, cRight).toFixed(2);
+                curLine.width = +(curLine.right - curLine.left).toFixed(2);
+                curLine.height = +Math.max(curLine.height, cHeight).toFixed(2);
+                curLine.text += ch;
+              }
+            }
+          }
+          for (const l of lines) delete l._rawTop;
+          return lines;
+        };
+        const snapEl = (el, targetWin, rootRect, scale, iframeOffset, withVisualLines = false) => {
           const cs = targetWin.getComputedStyle(el);
           const beforeCs = targetWin.getComputedStyle(el, "::before");
           const afterCs = targetWin.getComputedStyle(el, "::after");
@@ -33761,11 +34735,21 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
           const left = iframeOffset ? +(iframeOffset.left + r.left).toFixed(2) : +((r.left - rootRect.left) / scale).toFixed(2);
           const width = iframeOffset ? +r.width.toFixed(2) : +(r.width / scale).toFixed(2);
           const height = iframeOffset ? +r.height.toFixed(2) : +(r.height / scale).toFixed(2);
-          return {
+          const padL = parseFloat(cs.paddingLeft) || 0;
+          const padR = parseFloat(cs.paddingRight) || 0;
+          const clientW = el.clientWidth;
+          const out = {
             tag: el.tagName.toLowerCase(),
             className: typeof el.className === "string" ? el.className : "",
-            text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40),
+            text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60),
             canvasRect: { top, left, width, height },
+            boxMetrics: {
+              clientWidth: clientW,
+              offsetWidth: el.offsetWidth,
+              scrollWidth: el.scrollWidth,
+              scrollbarWidth: +(el.offsetWidth - clientW).toFixed(2),
+              innerContentWidth: +(clientW - padL - padR).toFixed(2)
+            },
             style: {
               display: cs.display,
               flexDirection: cs.flexDirection,
@@ -33782,8 +34766,18 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
               fontWeight: cs.fontWeight,
               lineHeight: cs.lineHeight,
               letterSpacing: cs.letterSpacing,
+              wordSpacing: cs.wordSpacing,
+              whiteSpace: cs.whiteSpace,
+              wordBreak: cs.wordBreak,
+              overflowWrap: cs.overflowWrap,
+              lineBreak: cs.lineBreak,
+              textRendering: cs.textRendering,
+              fontVariantNumeric: cs.fontVariantNumeric,
+              fontFeatureSettings: cs.fontFeatureSettings,
               marginTop: cs.marginTop,
               marginBottom: cs.marginBottom,
+              marginLeft: cs.marginLeft,
+              marginRight: cs.marginRight,
               paddingTop: cs.paddingTop,
               paddingBottom: cs.paddingBottom,
               paddingLeft: cs.paddingLeft,
@@ -33792,6 +34786,8 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
               borderBottomWidth: cs.borderBottomWidth
             }
           };
+          if (withVisualLines) out.visualLines = measureVisualLines(el, targetWin, scale, rootRect, iframeOffset);
+          return out;
         };
         const wasEditing = Boolean(node.isEditing);
         const captureHtml = async () => {
@@ -33805,40 +34801,63 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
             node.setIsEditing(false);
             if (canvas.deselectAll) canvas.deselectAll();
           }
-          await waitStable(() => {
-            const pv = node.nodeEl.querySelector(".markdown-preview-view");
-            const embed = node.nodeEl.querySelector(".markdown-embed-content");
-            const sizer = node.nodeEl.querySelector(".markdown-preview-sizer");
-            if (!pv || (embed && win.getComputedStyle(embed).display === "none") || pv.getBoundingClientRect().height <= 0) return null;
-            return (sizer || pv).getBoundingClientRect();
-          }, win, 40);
-          await waitMs(60);
-          const scalePreview2 = getScale();
-          const rootRectPreview = (node.contentEl || node.nodeEl).getBoundingClientRect();
-          const embedContent = node.nodeEl.querySelector(".markdown-embed-content");
-          const previewView = node.nodeEl.querySelector(".markdown-preview-view");
-          const previewSizer = node.nodeEl.querySelector(".markdown-preview-sizer");
-          const previewSection = node.nodeEl.querySelector(".markdown-preview-section");
-          const items = [];
-          for (const el of [node.contentEl, embedContent, previewView, previewSizer, previewSection]) {
-            if (el) items.push(snapEl(el, win, rootRectPreview, scalePreview2, null));
-          }
-          const leafItems = [];
-          if (previewSection) {
-            const allEls = Array.from(previewSection.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, table, hr"));
-            for (const el of allEls.slice(0, 120)) {
-              if (el.matches("p") && el.parentElement && el.parentElement.matches("li") && el.parentElement.querySelectorAll(":scope > p").length === 1) continue;
-              const snapped = snapEl(el, win, rootRectPreview, scalePreview2, null);
-              items.push(snapped);
-              if (!el.matches("li > p")) leafItems.push(snapped);
+          const embedEl = node.nodeEl.querySelector(".markdown-embed-content");
+          const inlineSurf = node.nodeEl.querySelector(".ce-card-persistent-editor-inline");
+          const prevEmbedDisplay = embedEl ? embedEl.style.display : "";
+          const prevEmbedVis = embedEl ? embedEl.style.getPropertyValue("visibility") : "";
+          const prevEmbedVisPri = embedEl ? embedEl.style.getPropertyPriority("visibility") : "";
+          const prevEmbedPos = embedEl ? embedEl.style.position : "";
+          const prevInlineDisplay = inlineSurf ? inlineSurf.style.display : "";
+          try {
+            if (embedEl) {
+              embedEl.style.display = "block";
+              embedEl.style.setProperty("visibility", "visible", "important");
+              embedEl.style.position = "relative";
             }
+            if (inlineSurf) inlineSurf.style.display = "none";
+            await waitStable(() => {
+              const pv = node.nodeEl.querySelector(".markdown-preview-view");
+              const embed = node.nodeEl.querySelector(".markdown-embed-content");
+              const sizer = node.nodeEl.querySelector(".markdown-preview-sizer");
+              if (!pv || (embed && win.getComputedStyle(embed).display === "none") || pv.getBoundingClientRect().height <= 0) return null;
+              return (sizer || pv).getBoundingClientRect();
+            }, win, 40);
+            await waitMs(60);
+            const scalePreview2 = getScale();
+            const rootRectPreview = (node.contentEl || node.nodeEl).getBoundingClientRect();
+            const embedContent = node.nodeEl.querySelector(".markdown-embed-content");
+            const previewView = node.nodeEl.querySelector(".markdown-preview-view");
+            const previewSizer = node.nodeEl.querySelector(".markdown-preview-sizer");
+            const previewSection = node.nodeEl.querySelector(".markdown-preview-section");
+            const items = [];
+            for (const el of [node.contentEl, embedContent, previewView, previewSizer, previewSection]) {
+              if (el) items.push(snapEl(el, win, rootRectPreview, scalePreview2, null, false));
+            }
+            const leafItems = [];
+            if (previewSection) {
+              const allEls = Array.from(previewSection.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, table, hr"));
+              for (const el of allEls.slice(0, 120)) {
+                if (el.matches("p") && el.parentElement && el.parentElement.matches("li") && el.parentElement.querySelectorAll(":scope > p").length === 1) continue;
+                const snapped = snapEl(el, win, rootRectPreview, scalePreview2, null, true);
+                items.push(snapped);
+                if (!el.matches("li > p")) leafItems.push(snapped);
+              }
+            }
+            return {
+              scalePreview: scalePreview2,
+              items,
+              leafItems,
+              sectionInnerHTML: previewSection ? previewSection.innerHTML : ""
+            };
+          } finally {
+            if (embedEl) {
+              embedEl.style.display = prevEmbedDisplay;
+              if (prevEmbedVis) embedEl.style.setProperty("visibility", prevEmbedVis, prevEmbedVisPri);
+              else embedEl.style.removeProperty("visibility");
+              embedEl.style.position = prevEmbedPos;
+            }
+            if (inlineSurf) inlineSurf.style.display = prevInlineDisplay;
           }
-          return {
-            scalePreview: scalePreview2,
-            items,
-            leafItems,
-            sectionInnerHTML: previewSection ? previewSection.innerHTML : ""
-          };
         };
         const captureEdit = async () => {
           if (!node.isEditing) {
@@ -33893,7 +34912,7 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
           const leafItems = [];
           if (cmContent) {
             for (const el of Array.from(cmContent.children).slice(0, 120)) {
-              const snapped = snapEl(el, editWin, rootRectEdit, scaleEdit, iframeOffset);
+              const snapped = snapEl(el, editWin, rootRectEdit, scaleEdit, iframeOffset, true);
               items.push(snapped);
               if (snapped.text.length > 0) leafItems.push(snapped);
             }
@@ -33941,6 +34960,8 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
             htmlTop: hp.canvasRect.top,
             editTop: ep.canvasRect.top,
             topDiff: +(hp.canvasRect.top - ep.canvasRect.top).toFixed(2),
+            htmlWidth: hp.canvasRect.width,
+            editWidth: ep.canvasRect.width,
             htmlHeight: hp.canvasRect.height,
             editHeight: ep.canvasRect.height,
             heightDiff: +(hp.canvasRect.height - ep.canvasRect.height).toFixed(2),
@@ -33949,18 +34970,35 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
             htmlLineHeight: hp.style.lineHeight,
             editLineHeight: ep.style.lineHeight,
             htmlMarginBottom: hp.style.marginBottom,
-            editPaddingBottom: ep.style.paddingBottom
+            editPaddingBottom: ep.style.paddingBottom,
+            htmlVisualLineCount: Array.isArray(hp.visualLines) ? hp.visualLines.length : 0,
+            editVisualLineCount: Array.isArray(ep.visualLines) ? ep.visualLines.length : 0,
+            htmlVisualLines: hp.visualLines || [],
+            editVisualLines: ep.visualLines || []
           });
         }
+        const findContainer = (arr, cls) => (arr || []).find((x) => typeof x.className === "string" && x.className.includes(cls)) || null;
+        const htmlViewBox = findContainer(previewItems, "markdown-preview-view");
+        const htmlSectionBox = findContainer(previewItems, "markdown-preview-section");
+        const cmScrollerBox = findContainer(editItems, "cm-scroller");
+        const cmContentBox = findContainer(editItems, "cm-content");
+        const wrapComparison = {
+          htmlPreviewViewWidth: htmlViewBox ? { canvasRect: htmlViewBox.canvasRect, boxMetrics: htmlViewBox.boxMetrics, paddingLeft: htmlViewBox.style.paddingLeft, paddingRight: htmlViewBox.style.paddingRight } : null,
+          htmlPreviewSectionWidth: htmlSectionBox ? { canvasRect: htmlSectionBox.canvasRect, boxMetrics: htmlSectionBox.boxMetrics, paddingLeft: htmlSectionBox.style.paddingLeft, paddingRight: htmlSectionBox.style.paddingRight } : null,
+          cmScrollerWidth: cmScrollerBox ? { canvasRect: cmScrollerBox.canvasRect, boxMetrics: cmScrollerBox.boxMetrics, paddingLeft: cmScrollerBox.style.paddingLeft, paddingRight: cmScrollerBox.style.paddingRight } : null,
+          cmContentWidth: cmContentBox ? { canvasRect: cmContentBox.canvasRect, boxMetrics: cmContentBox.boxMetrics, paddingLeft: cmContentBox.style.paddingLeft, paddingRight: cmContentBox.style.paddingRight } : null
+        };
         const payload = {
           capturedAt: new Date().toISOString(),
           nodeId: node.id,
           scale: +scalePreview.toFixed(4),
+          scaleEdit: +editSnap.scaleEdit.toFixed(4),
           isIframeEditor: Boolean(iframeEl),
           nodeSize: { width: node.width, height: node.height },
           nodeClasses: node.nodeEl.className,
           contentClasses: (_e = (_f = node.contentEl) == null ? void 0 : _f.className) != null ? _e : "",
           markdownText: (_g = node.getData().text) != null ? _g : "",
+          wrapComparison,
           lineByLineDiff,
           htmlPreview: { items: previewItems, sectionInnerHTML: htmlDump },
           editMode: { items: editItems }
@@ -34512,7 +35550,9 @@ var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
     });
     this.canvasExtensions = CANVAS_EXTENSIONS.map((Extension) => {
       try {
-        return new Extension(this);
+        const extension = new Extension(this);
+        extension.tryInit();
+        return extension;
       } catch (e) {
         console.error(`Error initializing ce-extension ${Extension.name}:`, e);
       }
