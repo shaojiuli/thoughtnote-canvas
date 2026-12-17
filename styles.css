@@ -662,10 +662,10 @@
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table,
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
-  line-height: var(--line-height-normal);
+  line-height: var(--table-line-height, 1.3);
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
-  padding-block: 2.4px;
+  padding-block: 4px;
   min-height: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:not(:nth-child(1 of :not(.markdown-preview-pusher))) {
@@ -742,10 +742,24 @@
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget .table-wrapper {
   --ce-table-add-row-gutter: var(--table-drag-handle-size, 16px);
 }
-.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading) {
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row:has(+ .cm-table-widget:not(.is-loading)),
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)),
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-hr, .HyperMD-codeblock, .HyperMD-list-line) + .cm-line:not(.cm-active, .HyperMD-table-row):has(> br:only-child):has(+ .cm-table-widget:not(.is-loading)) {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading),
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading),
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) {
   padding-block-start: 0;
 }
-.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading) .table-col-drag-handle {
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading) .table-col-drag-handle,
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading) .table-col-drag-handle,
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) .table-col-drag-handle {
   inset-block: 0 auto;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget .table-col-drag-handle {
@@ -1186,6 +1200,43 @@ button.ce-branch-button[data-side=bottom] {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--ce-line-clamp);
   overflow: hidden;
+}
+.ce-overview-overlay.ce-overview-summary .ce-overview-text.ce-overview-structured {
+  display: block;
+  max-height: 100%;
+  overflow: hidden;
+  white-space: normal;
+}
+.ce-overview-line.ce-overview-heading {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-block: 0.12em 0.18em;
+}
+.ce-overview-line.ce-overview-heading:first-child {
+  margin-block-start: 0;
+}
+.ce-overview-line.ce-overview-h1 {
+  font-size: 1.38em;
+}
+.ce-overview-line.ce-overview-h2 {
+  font-size: 1.24em;
+}
+.ce-overview-line.ce-overview-h3 {
+  font-size: 1.12em;
+}
+.ce-overview-line.ce-overview-body {
+  display: block;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.ce-overview-line.ce-overview-blank {
+  display: block;
+  height: 0.5em;
 }
 .ce-overview-overlay.ce-overview-colored {
   background: color-mix(in srgb, var(--ce-overview-node-color) 12%, var(--background-primary));
@@ -4088,4 +4139,61 @@ button.ce-multiselect-chip .ce-multiselect-check {
 button.ce-multiselect-chip.is-selected .ce-multiselect-check {
   color: var(--interactive-accent);
   opacity: 1;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-scroller,
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content,
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content.cm-lineWrapping,
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content > .cm-line,
+.canvas-node.ce-card-stable-spacing.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock) {
+  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  tab-size: 4 !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content > .cm-line,
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-codeblock,
+.canvas-node.ce-card-stable-spacing.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-inline: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  text-indent: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-scroller {
+  overflow-x: auto !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view,
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section {
+  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  tab-size: 4 !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section :is(p, pre, code) {
+  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  tab-size: 4 !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .copy-code-button {
+  display: none !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view {
+  overflow-x: auto !important;
 }

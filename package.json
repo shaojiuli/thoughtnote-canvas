@@ -1,10 +1,11 @@
 {
   "name": "thoughtnote-canvas",
-  "version": "1.0.4",
-  "description": "iThoughts-style mindmap branching & OneNote-style freeform cards with paragraph annotations and free edges for Canvas.",
+  "version": "1.0.5",
+  "description": "Turn Canvas into a OneNote-style freeform whiteboard & mind map: click-to-edit cards, iThoughts-style collapsible mindmap branches & shortcuts, paragraph annotations, free edges, formatting toolbar, and PNG export.",
   "main": "main.js",
   "scripts": {
-    "build": "node esbuild.config.mjs"
+    "build": "node esbuild.config.mjs",
+    "check": "node scripts/check.mjs"
   },
   "license": "MIT"
 }

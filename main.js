@@ -16832,37 +16832,288 @@ function includeMarkdownWrappers(text, from, to) {
     return { from, to };
   }
 }
-function styleSelection(view, property, value) {
-  const range = view.state.selection.main;
-  if (range.empty) return;
-  const edits = [];
-  for (const line of selectedLines(view.state.doc, range.from, range.to)) {
-    let from = Math.max(0, range.from - line.from), to = Math.min(line.length, range.to - line.from);
-    if (!property) ({ from, to } = includeMarkdownWrappers(line.text, from, to));
-    const { pieces, layout } = splitStyledLine(line.text);
-    const split = [];
-    const selected = [];
-    for (const piece of pieces) {
-      const left = Math.max(from, piece.from), right = Math.min(to, piece.to);
-      if (piece.markup || left >= right) {
-        split.push(piece);
+var MDC_TABLE_DELIM_RE = /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)+\|?\s*$|^\s*\|\s*:?-{1,}:?\s*\|\s*$/;
+var MDC_BLOCK_PREFIX_RE = /^[ \t]*(?:>[ \t]*)*(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)?/;
+var MDC_FENCE_OR_HR_RE = /^\s*(?:`{3,}|~{3,}|(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\s*$/;
+function isTableDelimiterLine(lineText) {
+  return MDC_TABLE_DELIM_RE.test(lineText);
+}
+function isMarkdownTableLine(doc, lineNumber) {
+  const line = doc.line(lineNumber);
+  if (!line.text.includes("|")) return false;
+  if (isTableDelimiterLine(line.text)) return true;
+  for (let n = lineNumber - 1; n >= 1; n--) {
+    const t = doc.line(n).text;
+    if (!t.includes("|")) break;
+    if (isTableDelimiterLine(t)) return true;
+  }
+  for (let n = lineNumber + 1; n <= doc.lines; n++) {
+    const t = doc.line(n).text;
+    if (!t.includes("|")) break;
+    if (isTableDelimiterLine(t)) return true;
+  }
+  return false;
+}
+function splitTableRowCells(lineText) {
+  const pipes = [];
+  let inCode = false;
+  for (let i = 0; i < lineText.length; i++) {
+    const ch = lineText[i];
+    if (ch === "\\") {
+      i++;
+      continue;
+    }
+    if (ch === "`") {
+      inCode = !inCode;
+      continue;
+    }
+    if (!inCode && ch === "|") pipes.push(i);
+  }
+  const cells = [];
+  if (!pipes.length) return cells;
+  const hasLead = lineText.slice(0, pipes[0]).trim() === "";
+  const hasTrail = lineText.slice(pipes[pipes.length - 1] + 1).trim() === "";
+  const boundaries = [];
+  if (!hasLead) boundaries.push(-1);
+  for (const pipe of pipes) boundaries.push(pipe);
+  if (!hasTrail) boundaries.push(lineText.length);
+  for (let i = 0; i + 1 < boundaries.length; i++) {
+    let cFrom = boundaries[i] + 1;
+    let cTo = boundaries[i + 1];
+    while (cFrom < cTo && (lineText[cFrom] === " " || lineText[cFrom] === "\t")) cFrom++;
+    while (cTo > cFrom && (lineText[cTo - 1] === " " || lineText[cTo - 1] === "\t")) cTo--;
+    cells.push({ from: cFrom, to: cTo });
+  }
+  return cells;
+}
+function collectInlineExcludedRanges(lineText, spanTags) {
+  const sortedTags = [...spanTags].sort((a, b) => a.from - b.from);
+  const cleanChars = [];
+  const cleanToLine = [];
+  let scanPos = 0;
+  for (const tag of sortedTags) {
+    for (let i = scanPos; i < tag.from; i++) {
+      cleanChars.push(lineText[i]);
+      cleanToLine.push(i);
+    }
+    scanPos = Math.max(scanPos, tag.to);
+  }
+  for (let i = scanPos; i < lineText.length; i++) {
+    cleanChars.push(lineText[i]);
+    cleanToLine.push(i);
+  }
+  const cleanText = cleanChars.join("");
+  if (!cleanText || !/[*_~\[\]=]/.test(cleanText)) return [];
+  const mapRange = (cFrom, cTo) => {
+    if (cFrom < 0 || cTo <= cFrom || cTo - 1 >= cleanToLine.length) return null;
+    return { from: cleanToLine[cFrom], to: cleanToLine[cTo - 1] + 1 };
+  };
+  const excluded = [];
+  const codeSpans = [];
+  const innerTree = parser.configure(Strikethrough).parse(cleanText);
+  innerTree.iterate({
+    enter(node) {
+      const name = node.name;
+      if (name === "InlineCode") {
+        codeSpans.push([node.from, node.to]);
+        return false;
+      }
+      if (name === "EmphasisMark" || name === "StrikethroughMark" || name === "LinkMark" || name === "URL") {
+        const mapped = mapRange(node.from, node.to);
+        if (mapped) excluded.push(mapped);
+      }
+    }
+  });
+  const hlRx = /==([^=\n]+?)==/g;
+  let m;
+  while ((m = hlRx.exec(cleanText)) !== null) {
+    const hFrom = m.index;
+    const hTo = hFrom + m[0].length;
+    if (codeSpans.some(([cF, cT]) => hFrom < cT && hTo > cF)) continue;
+    const o = mapRange(hFrom, hFrom + 2);
+    const c = mapRange(hTo - 2, hTo);
+    if (o) excluded.push(o);
+    if (c) excluded.push(c);
+  }
+  excluded.sort((a, b) => a.from - b.from);
+  return excluded;
+}
+var activeTableSelections = /* @__PURE__ */ new WeakMap();
+function getActiveTableCellSelection(view, allowCached = false) {
+  if (!view || !view.dom) return null;
+  let outerView = view;
+  const nestedWidget = view.dom.closest(".cm-table-widget");
+  if (nestedWidget) {
+    const outerDom = nestedWidget.parentElement ? nestedWidget.parentElement.closest(".cm-editor") : null;
+    const found = outerDom && typeof import_view3.EditorView.findFromDOM === "function" ? import_view3.EditorView.findFromDOM(outerDom) : null;
+    if (!found) return allowCached ? activeTableSelections.get(view) || null : null;
+    outerView = found;
+  }
+  const widget = nestedWidget || outerView.contentDOM.querySelector(".cm-table-widget.has-focus") || outerView.contentDOM.querySelector(".cm-table-widget:has(.table-selection)");
+  if (!widget) return allowCached ? activeTableSelections.get(view) || activeTableSelections.get(outerView) || null : null;
+  const overlay = widget.querySelector(".table-selection");
+  if (!overlay) return allowCached ? activeTableSelections.get(view) || activeTableSelections.get(outerView) || null : null;
+  const oRect = overlay.getBoundingClientRect();
+  if (oRect.width < 4 || oRect.height < 4) return allowCached ? activeTableSelections.get(view) || activeTableSelections.get(outerView) || null : null;
+  const table = widget.querySelector("table");
+  if (!table) return null;
+  const cells = [];
+  const rows = Array.from(table.rows);
+  for (let r = 0; r < rows.length; r++) {
+    const rowCells = Array.from(rows[r].cells);
+    for (let c = 0; c < rowCells.length; c++) {
+      const rect = rowCells[c].getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) continue;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      if (cx >= oRect.left - 1 && cx <= oRect.right + 1 && cy >= oRect.top - 1 && cy <= oRect.bottom + 1) {
+        cells.push({ row: r, col: c });
+      }
+    }
+  }
+  if (cells.length < 2) return null;
+  let tableStartLine;
+  try {
+    tableStartLine = outerView.state.doc.lineAt(outerView.posAtDOM(widget, 0)).number;
+  } catch (_e) {
+    return null;
+  }
+  if (!isMarkdownTableLine(outerView.state.doc, tableStartLine)) {
+    if (tableStartLine < outerView.state.doc.lines && isMarkdownTableLine(outerView.state.doc, tableStartLine + 1)) {
+      tableStartLine += 1;
+    } else if (tableStartLine > 1 && isMarkdownTableLine(outerView.state.doc, tableStartLine - 1)) {
+      tableStartLine -= 1;
+    }
+  }
+  if (!isMarkdownTableLine(outerView.state.doc, tableStartLine)) return null;
+  while (tableStartLine > 1 && isMarkdownTableLine(outerView.state.doc, tableStartLine - 1)) {
+    tableStartLine -= 1;
+  }
+  const result = { targetView: outerView, widget, overlay, rect: oRect, tableStartLine, cells };
+  activeTableSelections.set(view, result);
+  activeTableSelections.set(outerView, result);
+  return result;
+}
+function styleLineRanges(lineText, segRanges, property, value, stripAlign = false) {
+  const { pieces, tags: spanTags, layout } = splitStyledLine(lineText);
+  const excluded = property ? collectInlineExcludedRanges(lineText, spanTags) : [];
+  const cuts = new Set();
+  for (const seg of segRanges) {
+    cuts.add(seg.from);
+    cuts.add(seg.to);
+  }
+  for (const ex of excluded) {
+    cuts.add(ex.from);
+    cuts.add(ex.to);
+  }
+  const split = [];
+  const selected = [];
+  const inAny = (list, a, b) => list.some((r) => a >= r.from && b <= r.to);
+  for (const piece of pieces) {
+    if (piece.markup) {
+      split.push(piece);
+      continue;
+    }
+    const pts = [piece.from, piece.to];
+    for (const c of cuts) {
+      if (c > piece.from && c < piece.to) pts.push(c);
+    }
+    pts.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1];
+      if (a >= b) continue;
+      const chunkText = lineText.slice(a, b);
+      const isSelected = inAny(segRanges, a, b);
+      if (!isSelected) {
+        split.push({ ...piece, from: a, to: b, text: chunkText });
         continue;
       }
-      if (piece.from < left) split.push({ ...piece, text: line.text.slice(piece.from, left) });
+      if (property && inAny(excluded, a, b)) {
+        split.push({ ...piece, from: a, to: b, text: chunkText, styles: {} });
+        continue;
+      }
       const styles = property ? { ...piece.styles } : {};
       if (property) {
         const next = typeof value === "function" ? value(styles[property]) : value;
         if (next) styles[property] = next;
         else delete styles[property];
       }
-      const text = line.text.slice(left, right);
       selected.push(split.length);
-      split.push({ ...piece, text: property ? text : removeInlineMarkdown(text), styles });
-      if (right < piece.to) split.push({ ...piece, text: line.text.slice(right, piece.to) });
+      split.push({ ...piece, from: a, to: b, text: property ? chunkText : removeInlineMarkdown(chunkText), styles });
     }
-    if (!selected.length) continue;
-    const { insert, positions } = writePieces(split, !property && from === 0 && to === line.length ? void 0 : layout);
-    edits.push({ from: line.from, to: line.to, insert, start: positions[selected[0]].from, end: positions[selected.at(-1)].to });
+  }
+  if (!selected.length) return null;
+  const { insert, positions } = writePieces(split, stripAlign ? void 0 : layout);
+  return { insert, start: positions[selected[0]].from, end: positions[selected.at(-1)].to };
+}
+function styleSelection(view, property, value) {
+  const range = view.state.selection.main;
+  const tableSel = getActiveTableCellSelection(view, true);
+  if (tableSel && (range.empty || view.dom.closest(".cm-table-widget"))) {
+    const targetView = tableSel.targetView || view;
+    if (targetView.state.readOnly) return;
+    const byLine = new Map();
+    for (const cell of tableSel.cells) {
+      const lineNum = cell.row === 0 ? tableSel.tableStartLine : tableSel.tableStartLine + 1 + cell.row;
+      if (lineNum < 1 || lineNum > targetView.state.doc.lines) continue;
+      let cols = byLine.get(lineNum);
+      if (!cols) {
+        cols = new Set();
+        byLine.set(lineNum, cols);
+      }
+      cols.add(cell.col);
+    }
+    const changes = [];
+    for (const [lineNum, cols] of byLine) {
+      const line = targetView.state.doc.line(lineNum);
+      if (isTableDelimiterLine(line.text)) continue;
+      const rowCells = splitTableRowCells(line.text);
+      const segRanges = [];
+      for (const col of cols) {
+        const c = rowCells[col];
+        if (c && c.to > c.from) segRanges.push(c);
+      }
+      if (!segRanges.length) continue;
+      const res = styleLineRanges(line.text, segRanges, property, value, false);
+      if (res && res.insert !== line.text) {
+        changes.push({ from: line.from, to: line.to, insert: res.insert });
+      }
+    }
+    if (changes.length) {
+      targetView.dispatch({ changes, userEvent: "input.format" });
+    }
+    return;
+  }
+  if (range.empty) return;
+  const doc = view.state.doc;
+  const edits = [];
+  for (const line of selectedLines(doc, range.from, range.to)) {
+    let from = Math.max(0, range.from - line.from), to = Math.min(line.length, range.to - line.from);
+    if (!property) ({ from, to } = includeMarkdownWrappers(line.text, from, to));
+    let segRanges = [];
+    if (property) {
+      if (isMarkdownTableLine(doc, line.number)) {
+        if (isTableDelimiterLine(line.text)) continue;
+        for (const c of splitTableRowCells(line.text)) {
+          const left = Math.max(from, c.from), right = Math.min(to, c.to);
+          if (right > left) segRanges.push({ from: left, to: right });
+        }
+      } else {
+        if (MDC_FENCE_OR_HR_RE.test(line.text)) continue;
+        const { layout } = splitStyledLine(line.text);
+        const bodyStart = layout ? line.text.indexOf(">") + 1 : 0;
+        const lead = MDC_BLOCK_PREFIX_RE.exec(line.text.slice(bodyStart));
+        const prefixEnd = bodyStart + (lead ? lead[0].length : 0);
+        const adjFrom = Math.max(from, prefixEnd);
+        if (to > adjFrom) segRanges.push({ from: adjFrom, to });
+      }
+    } else if (to > from) {
+      segRanges.push({ from, to });
+    }
+    if (!segRanges.length) continue;
+    const res = styleLineRanges(line.text, segRanges, property, value, !property && from === 0 && to === line.length);
+    if (!res) continue;
+    edits.push({ from: line.from, to: line.to, insert: res.insert, start: res.start, end: res.end });
   }
   applyEdits(view, edits);
 }
@@ -17930,10 +18181,11 @@ var SelectionToolbar = class {
   run(action) {
     var _a;
     const view = this.active;
-    if (!view || view.state.readOnly || view.state.selection.main.empty || !((_a = canvasSurface(view)) == null ? void 0 : _a.card.classList.contains("is-editing"))) return;
+    const tableSel = view ? getActiveTableCellSelection(view, true) : null;
+    if (!view || view.state.readOnly || (view.state.selection.main.empty && !tableSel) || !((_a = canvasSurface(view)) == null ? void 0 : _a.card.classList.contains("is-editing"))) return;
     action(view);
     this.closePopup();
-    view.focus();
+    if (!tableSel) view.focus();
     this.update(view);
   }
   addButton(id, icon, click, block = false, row = this.formatRow) {
@@ -18151,7 +18403,9 @@ var SelectionToolbar = class {
     var _a, _b, _c, _d, _e;
     const surface = canvasSurface(view);
     const retainsFocus = this.active === view && (this.el.contains(this.doc.activeElement) || !!((_a = this.popup) == null ? void 0 : _a.contains(this.doc.activeElement)));
-    if (!this.hasVisibleButtons || !surface || surface.doc !== this.doc || !surface.card.classList.contains("is-editing") || surface.canvas.classList.contains("mod-readonly") || view.state.readOnly || view.state.selection.main.empty || !view.hasFocus && !retainsFocus) {
+    const tableSel = view.state.selection.main.empty ? getActiveTableCellSelection(view) : null;
+    const hasEditorFocus = view.hasFocus || retainsFocus || (!!tableSel && (view.dom.contains(this.doc.activeElement) || this.doc.activeElement === this.doc.body));
+    if (!this.hasVisibleButtons || !surface || surface.doc !== this.doc || !surface.card.classList.contains("is-editing") || surface.canvas.classList.contains("mod-readonly") || view.state.readOnly || (view.state.selection.main.empty && !tableSel) || !hasEditorFocus) {
       this.hide(view);
       return;
     }
@@ -18166,7 +18420,7 @@ var SelectionToolbar = class {
       });
       return;
     }
-    const nestedCell = !!view.dom.closest(".cm-table-widget");
+    const nestedCell = !!view.dom.closest(".cm-table-widget") || !!tableSel;
     for (const b of this.blockButtons) b.disabled = nestedCell;
     this.styleLabel.textContent = (_b = toolbarNames[currentHeading(view)]) != null ? _b : toolbarNames.paragraph;
     const styles = selectedStyles(view);
@@ -18207,10 +18461,17 @@ var SelectionToolbar = class {
     const surface = canvasSurface(view);
     if (!surface) return this.hide(view);
     const { from, to } = view.state.selection.main;
-    const a = view.coordsAtPos(from, 1), b = view.coordsAtPos(to, -1);
-    if (!a && !b) return this.hide(view);
-    const low = screenPoint(a != null ? a : b, surface.frame);
-    const high = screenPoint(b != null ? b : a, surface.frame);
+    let low, high;
+    if (from === to) {
+      const tableSel = getActiveTableCellSelection(view);
+      if (!tableSel) return this.hide(view);
+      low = high = screenPoint(tableSel.rect, surface.frame);
+    } else {
+      const a = view.coordsAtPos(from, 1), b = view.coordsAtPos(to, -1);
+      if (!a && !b) return this.hide(view);
+      low = screenPoint(a != null ? a : b, surface.frame);
+      high = screenPoint(b != null ? b : a, surface.frame);
+    }
     const top = Math.min(low.top, high.top), bottom = Math.max(low.bottom, high.bottom);
     const area = surface.canvas.getBoundingClientRect();
     if (bottom < area.top || top > area.bottom) return this.hide(view);
@@ -18226,6 +18487,7 @@ var SelectionToolbar = class {
   hide(view) {
     var _a;
     if (this.active !== view) return;
+    if (view) activeTableSelections.delete(view);
     this.active = void 0;
     this.el.hidden = true;
     this.closePopup();
@@ -18563,6 +18825,68 @@ function formattingDecorations(view, hideMarkdown) {
         const css = cssForStyles(piece.styles);
         if (css) ranges.push(import_view3.Decoration.mark({ attributes: { style: css }, class: "mdc-inline-style" }).range(line.from + piece.from, line.from + piece.to));
       }
+      if (spanTags.length > 0) {
+        const sortedTags = [...spanTags].sort((a, b) => a.from - b.from);
+        const cleanChars = [];
+        const cleanToLine = [];
+        let scanPos = 0;
+        for (const tag of sortedTags) {
+          for (let idx = scanPos; idx < tag.from; idx++) {
+            cleanChars.push(line.text[idx]);
+            cleanToLine.push(idx);
+          }
+          scanPos = Math.max(scanPos, tag.to);
+        }
+        for (let idx = scanPos; idx < line.text.length; idx++) {
+          cleanChars.push(line.text[idx]);
+          cleanToLine.push(idx);
+        }
+        const cleanText = cleanChars.join("");
+        if (cleanText.length > 0 && /[*_~`=]/.test(cleanText)) {
+          const mapRange = (cFrom, cTo) => {
+            if (cFrom < 0 || cTo <= cFrom || cTo - 1 >= cleanToLine.length) return null;
+            return [line.from + cleanToLine[cFrom], line.from + cleanToLine[cTo - 1] + 1];
+          };
+          const overlapsStyled = (mFrom, mTo) => pieces.some((piece) => !piece.markup && mFrom < line.from + piece.to && mTo > line.from + piece.from);
+          const cursorInRange = (mFrom, mTo) => view.hasFocus && view.state.selection.ranges.some((r) => r.from <= mTo && r.to >= mFrom);
+          const codeSpans = [];
+          const innerTree = parser.configure(Strikethrough).parse(cleanText);
+          innerTree.iterate({
+            enter(innerNode) {
+              const name = innerNode.name;
+              const mapped = mapRange(innerNode.from, innerNode.to);
+              if (!mapped || !overlapsStyled(mapped[0], mapped[1])) return;
+              const [mFrom, mTo] = mapped;
+              if (name === "InlineCode") codeSpans.push([innerNode.from, innerNode.to]);
+              const cls = name === "StrongEmphasis" ? "cm-strong" : name === "Emphasis" ? "cm-em" : name === "Strikethrough" ? "cm-strikethrough" : name === "InlineCode" ? "cm-inline-code" : "";
+              if (cls) ranges.push(import_view3.Decoration.mark({ class: cls }).range(mFrom, mTo));
+              if (hideMarkdown && (name === "EmphasisMark" || name === "StrikethroughMark" || name === "CodeMark")) {
+                const parentNode = innerNode.node.parent;
+                const pMapped = parentNode ? mapRange(parentNode.from, parentNode.to) : mapped;
+                if (!pMapped || !cursorInRange(pMapped[0], pMapped[1])) {
+                  ranges.push(hideMarker.range(mFrom, mTo));
+                }
+              }
+            }
+          });
+          const hlRx = /==([^=\n]+?)==/g;
+          let hlMatch;
+          while ((hlMatch = hlRx.exec(cleanText)) !== null) {
+            const hFrom = hlMatch.index;
+            const hTo = hFrom + hlMatch[0].length;
+            if (codeSpans.some(([cF, cT]) => hFrom < cT && hTo > cF)) continue;
+            const mapped = mapRange(hFrom, hTo);
+            if (!mapped || !overlapsStyled(mapped[0], mapped[1])) continue;
+            ranges.push(import_view3.Decoration.mark({ class: "cm-highlight" }).range(mapped[0], mapped[1]));
+            if (hideMarkdown && !cursorInRange(mapped[0], mapped[1])) {
+              const openM = mapRange(hFrom, hFrom + 2);
+              const closeM = mapRange(hTo - 2, hTo);
+              if (openM) ranges.push(hideMarker.range(openM[0], openM[1]));
+              if (closeM) ranges.push(hideMarker.range(closeM[0], closeM[1]));
+            }
+          }
+        }
+      }
     }
   }
   return { format: import_view3.Decoration.set(ranges, true), lists: import_view3.Decoration.set(lists, true), tags: import_view3.Decoration.set(tags2, true) };
@@ -18774,6 +19098,11 @@ var MinDirectorCanvas = class {
         view.dom.addEventListener("pointerdown", this.rememberRightPress, true);
         view.dom.addEventListener("contextmenu", this.captureSplitRange, true);
         view.dom.addEventListener("keydown", this.clearPointerSplit, true);
+        this.scheduleTableSelection = () => {
+          if (!this.view.dom.closest(".cm-table-widget")) this.schedule(true);
+        };
+        view.dom.addEventListener("pointerup", this.scheduleTableSelection, true);
+        view.dom.addEventListener("keyup", this.scheduleTableSelection, true);
         this.updateDecorations();
         this.schedule();
       }
@@ -18784,7 +19113,7 @@ var MinDirectorCanvas = class {
       update(update) {
         const isCanvas = !!canvasSurface(this.view);
         const hidesMarkdown = isCanvas && this.shouldHideMarkdown();
-        if (isCanvas !== this.insideCanvas || hidesMarkdown !== this.hidesMarkdown || update.docChanged || update.viewportChanged || hidesMarkdown && (0, import_language3.syntaxTree)(update.startState) !== (0, import_language3.syntaxTree)(update.state))
+        if (isCanvas !== this.insideCanvas || hidesMarkdown !== this.hidesMarkdown || update.docChanged || update.viewportChanged || (update.selectionSet || update.focusChanged) && update.state.doc.toString().includes("data-min-director") || hidesMarkdown && (0, import_language3.syntaxTree)(update.startState) !== (0, import_language3.syntaxTree)(update.state))
           this.updateDecorations(isCanvas, hidesMarkdown);
         if (this.decorations.lists.size && (update.geometryChanged || update.selectionSet || update.focusChanged))
           measureTaskIndents(this.view);
@@ -18807,7 +19136,8 @@ var MinDirectorCanvas = class {
           return;
         }
         const view = this.view;
-        if (!view.hasFocus && !active.has(view)) return;
+        const tableSelCheck = view.state.selection.main.empty ? getActiveTableCellSelection(view) : null;
+        if (!view.hasFocus && !active.has(view) && !tableSelCheck) return;
         const surface = canvasSurface(view);
         if (!surface && !active.has(view)) return;
         const win = (_a2 = surface == null ? void 0 : surface.doc.defaultView) != null ? _a2 : view.dom.ownerDocument.defaultView;
@@ -18818,7 +19148,8 @@ var MinDirectorCanvas = class {
           this.job = 0;
           const current = canvasSurface(view);
           let toolbar3 = active.get(view);
-          if (current && view.hasFocus && !view.state.readOnly && !view.state.selection.main.empty) {
+          const liveTableSel = view.state.selection.main.empty ? getActiveTableCellSelection(view) : null;
+          if (current && (view.hasFocus || liveTableSel) && !view.state.readOnly && (!view.state.selection.main.empty || liveTableSel)) {
             toolbar3 = toolbars.get(current.doc);
             if (!toolbar3) {
               toolbar3 = new SelectionToolbar(
@@ -18847,6 +19178,8 @@ var MinDirectorCanvas = class {
         this.view.dom.removeEventListener("pointerdown", this.rememberRightPress, true);
         this.view.dom.removeEventListener("contextmenu", this.captureSplitRange, true);
         this.view.dom.removeEventListener("keydown", this.clearPointerSplit, true);
+        this.view.dom.removeEventListener("pointerup", this.scheduleTableSelection, true);
+        this.view.dom.removeEventListener("keyup", this.scheduleTableSelection, true);
         this.clearPointerSplit();
         if (this.job) (_a2 = this.win) == null ? void 0 : _a2.cancelAnimationFrame(this.job);
         (_b2 = active.get(this.view)) == null ? void 0 : _b2.hide(this.view);
@@ -19478,7 +19811,7 @@ var DEFAULT_SETTINGS_VALUES = {
   nativeFileSearchEnabled: true,
   floatingEdgeFeatureEnabled: true,
   allowFloatingEdgeCreation: true,
-  newEdgeFromSideFloating: true,
+  newEdgeFromSideFloating: false,
   flipEdgeFeatureEnabled: true,
   betterExportFeatureEnabled: true,
   stableCardSpacingEnabled: true,
@@ -21963,6 +22296,25 @@ function enforceCardMinimumHeight(node, save = true) {
   resizeCardHeight(node, minHeight);
   if (save) node.canvas.requestSave();
 }
+var calibratedEditorDocs = /* @__PURE__ */ new WeakMap();
+function calibrateCardEditorHeightMap(node) {
+  var _a, _b, _c, _d;
+  const editor = (_a = cardEditor(node)) != null ? _a : (_c = (_b = node == null ? void 0 : node.child) == null ? void 0 : _b.editMode) == null ? void 0 : _c.cm;
+  if (!editor || !((_d = editor.dom) == null ? void 0 : _d.isConnected) || !editor.scrollDOM.clientWidth) return false;
+  if (editor.viewport.from <= 0 && editor.viewport.to >= editor.state.doc.length) return false;
+  if (calibratedEditorDocs.get(editor) === editor.state.doc) return false;
+  const layout = editor.viewState;
+  if (!layout || layout.printing !== false || typeof editor.measure !== "function") return false;
+  calibratedEditorDocs.set(editor, editor.state.doc);
+  try {
+    layout.printing = true;
+    editor.measure(false);
+  } finally {
+    layout.printing = false;
+    editor.requestMeasure();
+  }
+  return true;
+}
 function fitCardEditorHeight(node, editor, heightLimit = Infinity, save = true, direction2 = "both") {
   var _a, _b;
   const scroller = editor.scrollDOM;
@@ -22101,9 +22453,11 @@ function isNativeCanvasClipboardText(clipboard) {
 }
 function convertCanvasClipboardText(vault, clipboard, source) {
   const text = readCanvasClipboardText(vault, clipboard, source);
-  return isNativeCanvasClipboardText(clipboard) ? text : normalizePastedTables(text).text;
+  const formatted = isNativeCanvasClipboardText(clipboard) ? text : normalizePastedTables(text).text;
+  return String(formatted || "").replace(/^(?:[ \t]*\r?\n)+/, "").replace(/(?:\r?\n[ \t]*)+$/, "");
 }
 function prepareCanvasTextPaste(plugin, canvas, text) {
+  text = String(text || "").replace(/^(?:[ \t]*\r?\n)+/, "").replace(/(?:\r?\n[ \t]*)+$/, "");
   const settings3 = plugin.settings;
   const heightLimit = settings3.getSetting("pastedTextLimitHeight") ? settings3.getSetting("pastedTextMaxHeight") : Infinity;
   return {
@@ -22795,8 +23149,10 @@ var CanvasPatcher = class extends Patcher {
           if (clipboard && this.selection && this.selection.size > 0 && ![...this.selection].some((n) => n.isEditing)) {
             const texts = [...this.selection].map((n) => n.getData()).filter((d) => d && d.type === "text" && typeof d.text === "string" && d.text.length > 0).map((d) => d.text);
             if (texts.length > 0) {
-              const joined = texts.join("\n\n");
-              clipboard.setData("text/plain", joined);
+              const joinedMarkdown = texts.join("\n\n");
+              const joinedPlain = texts.map((item) => cardMarkdownToPlainText(item)).filter(Boolean).join("\n\n");
+              clipboard.setData("text/markdown", joinedMarkdown);
+              clipboard.setData("text/plain", joinedPlain || joinedMarkdown);
             }
           }
         } catch (e) {
@@ -22997,9 +23353,16 @@ var CanvasPatcher = class extends Patcher {
         return result;
       })
     });
+    const listenTableDelete = (win) => this.plugin.registerDomEvent(
+      win,
+      "keydown",
+      (event) => this.handleTableAdjacentDelete(event),
+      { capture: true }
+    );
+    for (const win of this.plugin.windowsManager.windows) listenTableDelete(win);
+    this.plugin.registerEvent(this.plugin.app.workspace.on("window-open", (_workspaceWindow, win) => listenTableDelete(win)));
     this.plugin.registerEditorExtension(import_state3.Prec.highest(import_view4.EditorView.domEventHandlers({
-      paste: (event, editor) => this.pasteTableInCard(event, editor),
-      keydown: (event, editor) => this.handleTableAdjacentDelete(event, editor)
+      paste: (event, editor) => this.pasteMarkdownFromCanvas(event, editor) || this.pasteTableInCard(event, editor)
     })));
     this.plugin.registerEditorExtension([import_view4.EditorView.updateListener.of((update) => {
       if (!update.docChanged) return;
@@ -23014,15 +23377,28 @@ var CanvasPatcher = class extends Patcher {
       that.plugin.app.workspace.trigger("canvas-enhance:node-text-content-changed", node.canvas, node, update);
     })]);
   }
-  handleTableAdjacentDelete(event, editor) {
+  handleTableAdjacentDelete(event) {
     var _a, _b, _c, _d;
-    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const isBackspace = event.key === "Backspace";
     const isDelete = event.key === "Delete";
-    if (!isBackspace && !isDelete) return false;
-    const state = editor.state;
-    if (state.readOnly || state.selection.ranges.length !== 1 || !state.selection.main.empty) return false;
-    const cursor = state.selection.main.head;
+    if (!isBackspace && !isDelete) return;
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    const nodeEl = target.closest(".canvas-node.is-editing");
+    if (!nodeEl || !target.closest(".cm-content")) return;
+    const canvas = this.plugin.getCurrentCanvas();
+    if (!canvas || canvas.readonly) return;
+    let node = null;
+    for (const candidate of canvas.nodes.values()) {
+      if (candidate.nodeEl === nodeEl) {
+        node = candidate;
+        break;
+      }
+    }
+    if (!node || !node.isEditing || node.getData().type !== "text") return;
+    const outerView = (_b = (_a = node.child) == null ? void 0 : _a.editMode) == null ? void 0 : _b.cm;
+    if (!outerView || outerView.state.readOnly) return;
     const isTableStartAt = (doc, lineNum) => {
       if (lineNum < 1 || lineNum >= doc.lines) return false;
       const header = doc.line(lineNum).text;
@@ -23030,9 +23406,18 @@ var CanvasPatcher = class extends Patcher {
       if (!header.includes("|")) return false;
       return /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)+\|?\s*$|^\s*\|\s*:?-{1,}:?\s*\|\s*$/.test(delim);
     };
+    const canDeleteBlankBeforeTable = (doc, emptyLine) => {
+      if (emptyLine.number <= 1) return true;
+      const above = doc.line(emptyLine.number - 1).text;
+      if (above.trim().length === 0) return true;
+      if (/^\s{0,3}#{1,6}(?:\s|$)/.test(above)) return true;
+      if (/^\s{0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$/.test(above)) return true;
+      return false;
+    };
     const deleteEmptyLine = (view, emptyLine, placeCursorBefore = true) => {
       const doc = view.state.doc;
-      if (emptyLine.text.length !== 0) return false;
+      if (emptyLine.text.trim().length !== 0) return false;
+      if (!canDeleteBlankBeforeTable(doc, emptyLine)) return "blocked";
       const from = emptyLine.number > 1 ? emptyLine.from - 1 : emptyLine.from;
       const to = emptyLine.number > 1 ? emptyLine.to : Math.min(doc.length, emptyLine.to + 1);
       if (to <= from) return false;
@@ -23044,58 +23429,78 @@ var CanvasPatcher = class extends Patcher {
       });
       return true;
     };
-    const tableWidget = (_a = editor.dom) == null ? void 0 : _a.closest(".cm-table-widget");
+    const tableWidget = target.closest(".cm-table-widget");
     if (tableWidget) {
-      if (!isBackspace || cursor !== 0) return false;
-      const cell = editor.dom.closest("td, th");
+      if (!isBackspace) return;
+      const cell = target.closest("td, th");
       const row = cell == null ? void 0 : cell.closest("tr");
       const table = row == null ? void 0 : row.closest("table");
-      if (!cell || !row || !table || cell.cellIndex !== 0 || ((_b = table.rows) == null ? void 0 : _b[0]) !== row) return false;
-      const outerDom = (_c = tableWidget.parentElement) == null ? void 0 : _c.closest(".cm-editor");
-      const outerView = outerDom ? import_view4.EditorView.findFromDOM(outerDom) : null;
-      if (!outerView || outerView.state.readOnly) return false;
-      let outerInfo = outerView.state.field(import_obsidian35.editorInfoField, false);
-      let outerNode = outerInfo == null ? void 0 : outerInfo.node;
-      if (!(outerNode == null ? void 0 : outerNode.isEditing) || outerNode.canvas.readonly || outerNode.getData().type !== "text") return false;
+      if (!cell || !row || !table || cell.cellIndex !== 0 || ((_c = table.rows) == null ? void 0 : _c[0]) !== row) return;
+      const cellEditorDom = target.closest(".cm-editor");
+      const cellView = cellEditorDom && typeof import_view4.EditorView.findFromDOM === "function" ? import_view4.EditorView.findFromDOM(cellEditorDom) : null;
+      if (cellView) {
+        if (cellView.state.selection.ranges.length !== 1 || !cellView.state.selection.main.empty || cellView.state.selection.main.head !== 0) return;
+      } else {
+        const sel = (_d = target.ownerDocument.defaultView) == null ? void 0 : _d.getSelection();
+        if (!sel || !sel.isCollapsed || sel.anchorOffset !== 0) return;
+      }
       let tableLineNum;
       try {
         tableLineNum = outerView.state.doc.lineAt(outerView.posAtDOM(tableWidget, 0)).number;
-      } catch (_e) {
-        return false;
+      } catch (_err) {
+        return;
       }
       if (!isTableStartAt(outerView.state.doc, tableLineNum) && isTableStartAt(outerView.state.doc, tableLineNum + 1)) {
         tableLineNum += 1;
       }
-      if (tableLineNum <= 1 || !isTableStartAt(outerView.state.doc, tableLineNum)) return false;
+      if (tableLineNum <= 1 || !isTableStartAt(outerView.state.doc, tableLineNum)) return;
       const prevLine = outerView.state.doc.line(tableLineNum - 1);
-      if (prevLine.text.length !== 0) return false;
+      if (prevLine.text.trim().length !== 0) return;
       if (deleteEmptyLine(outerView, prevLine, false)) {
         event.preventDefault();
-        return true;
+        event.stopPropagation();
+        event.stopImmediatePropagation();
       }
-      return false;
+      return;
     }
-    const info = state.field(import_obsidian35.editorInfoField, false);
-    const node = info == null ? void 0 : info.node;
-    if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text") return false;
-    const doc = state.doc;
+    if (outerView.state.selection.ranges.length !== 1 || !outerView.state.selection.main.empty) return;
+    const cursor = outerView.state.selection.main.head;
+    const doc = outerView.state.doc;
     const line = doc.lineAt(cursor);
-    if (line.text.length === 0 && isTableStartAt(doc, line.number + 1)) {
-      if (deleteEmptyLine(editor, line, true)) {
+    if (line.text.trim().length === 0 && isTableStartAt(doc, line.number + 1)) {
+      if (deleteEmptyLine(outerView, line, true)) {
         event.preventDefault();
-        return true;
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        return;
       }
     }
     if (isDelete && cursor === line.to && line.number + 2 <= doc.lines) {
       const nextLine = doc.line(line.number + 1);
-      if (nextLine.text.length === 0 && isTableStartAt(doc, line.number + 2)) {
-        if (deleteEmptyLine(editor, nextLine, true)) {
+      if (nextLine.text.trim().length === 0 && isTableStartAt(doc, line.number + 2)) {
+        if (deleteEmptyLine(outerView, nextLine, true)) {
           event.preventDefault();
-          return true;
+          event.stopPropagation();
+          event.stopImmediatePropagation();
         }
       }
     }
-    return false;
+  }
+  pasteMarkdownFromCanvas(event, editor) {
+    if (isPlainPasteShortcutActive() || event.defaultPrevented || !event.clipboardData) return false;
+    const clipboard = event.clipboardData;
+    if (!clipboard.getData("obsidian/canvas")) return false;
+    const md = clipboard.getData("text/markdown");
+    if (!md) return false;
+    const state = editor.state;
+    if (state.readOnly) return false;
+    const changes = state.changeByRange((range) => ({
+      changes: { from: range.from, to: range.to, insert: md },
+      range: import_state3.EditorSelection.cursor(range.from + md.length)
+    }));
+    editor.dispatch({ ...changes, scrollIntoView: true, annotations: import_state3.Transaction.userEvent.of("input.paste") });
+    event.preventDefault();
+    return true;
   }
   pasteTableInCard(event, editor) {
     var _a, _b;
@@ -26637,6 +27042,54 @@ var ReadingModeFixCanvasExtension = class extends CanvasExtension {
   }
 };
 
+function stripInlineHtmlTags(text) {
+  return String(text || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/?(?:span|mark|strong|b|em|i|u|s|del|sub|sup|font)(?:\s[^>]*)?>/gi, "");
+}
+function cardMarkdownToPlainText(source) {
+  const lines = String(source || "").split(/\r?\n/);
+  const out = [];
+  let textBuffer = [];
+  let inFence = false;
+  const flushText = () => {
+    if (!textBuffer.length) return;
+    const raw = stripInlineHtmlTags(textBuffer.join("\n"));
+    out.push(copyVisibleCardText(raw, [{ from: 0, to: raw.length }]));
+    textBuffer = [];
+  };
+  const isTableRowAt = (idx) => {
+    if (!lines[idx].includes("|")) return false;
+    if (isTableDelimiterLine(lines[idx])) return true;
+    for (let j = idx - 1; j >= 0 && lines[j].includes("|"); j--) {
+      if (isTableDelimiterLine(lines[j])) return true;
+    }
+    for (let j = idx + 1; j < lines.length && lines[j].includes("|"); j++) {
+      if (isTableDelimiterLine(lines[j])) return true;
+    }
+    return false;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*(?:`{3,}|~{3,})/.test(line)) {
+      inFence = !inFence;
+      textBuffer.push(line);
+      continue;
+    }
+    if (!inFence && isTableRowAt(i)) {
+      flushText();
+      if (isTableDelimiterLine(line)) continue;
+      const cells = splitTableRowCells(line).map(({ from, to }) => {
+        const cleanCell = stripInlineHtmlTags(line.slice(from, to));
+        return copyVisibleCardText(cleanCell, [{ from: 0, to: cleanCell.length }]).trim();
+      });
+      out.push(cells.join("\t"));
+    } else {
+      textBuffer.push(line);
+    }
+  }
+  flushText();
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 // src/canvas-extensions/card-editing-canvas-extension.ts
 var import_state4 = require("@codemirror/state");
 var import_view5 = require("@codemirror/view");
@@ -26753,7 +27206,10 @@ function matchPreviewTableGaps(result, source, doc) {
       const blankLines = section.pos.start.line - previous.pos.end.line - 1;
       if (Number.isInteger(blankLines) && blankLines >= 1) {
         if (/^<table(?:\s|>)/.test(nextHtml) && /^<(?:p|table|h[1-6])(?:\s|>)/.test(previous.html)) {
-          nextHtml = nextHtml.replace("<table", `<table data-ce-table-gap-lines="${blankLines}" style="--ce-table-gap-lines:${blankLines};"`);
+          const effectiveBlankLines = /^<p(?:\s|>)/.test(previous.html) ? blankLines - 1 : blankLines;
+          if (effectiveBlankLines >= 1) {
+            nextHtml = nextHtml.replace("<table", `<table data-ce-table-gap-lines="${effectiveBlankLines}" style="--ce-table-gap-lines:${effectiveBlankLines};"`);
+          }
         } else if (/^<(?:p|h[1-6]|ul|ol|blockquote|pre|hr)(?:\s|>)/i.test(nextHtml)) {
           nextHtml = injectGapStyle(nextHtml, blankLines);
         }
@@ -27376,7 +27832,20 @@ var frameTypography = `
       --ce-table-add-row-gutter: var(--table-drag-handle-size, 16px);
     }
 
-    .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading) {
+    .cm-content > .cm-line.HyperMD-table-row:has(+ .cm-table-widget:not(.is-loading)),
+    .cm-content > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)),
+    .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-hr, .HyperMD-codeblock, .HyperMD-list-line) + .cm-line:not(.cm-active, .HyperMD-table-row):has(> br:only-child):has(+ .cm-table-widget:not(.is-loading)) {
+      height: 0 !important;
+      min-height: 0 !important;
+      padding-block: 0 !important;
+      margin-block: 0 !important;
+      line-height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading),
+    .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading),
+    .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) {
       padding-block-start: 0;
 
       .table-col-drag-handle {
@@ -27573,6 +28042,7 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       this.syncNode(node, sessions);
       syncTableBorders(node);
       const data = node.getData();
+      if (node.nodeEl) node.nodeEl.classList.toggle("ce-card-diagram-layout", data.type === "text" && data.diagramLayout === true);
       const renderer = data.type === "text" ? getCardPreviewRenderer(node) : void 0;
       if (renderer && "text" in data && typeof data.text === "string") {
         const leading = (_a = /^(?:[^\S\r\n]*\r?\n)+/.exec(data.text)) == null ? void 0 : _a[0];
@@ -27606,6 +28076,42 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       }
     };
     const workspace = this.plugin.app.workspace;
+    const toggleDiagramLayout = (nodes) => {
+      const textNodes = nodes.filter((n) => n && n.getData().type === "text");
+      if (!textNodes.length) return;
+      const canvas = textNodes[0].canvas;
+      if (!canvas || canvas.readonly) return;
+      const enable = !textNodes.every((n) => n.getData().diagramLayout === true);
+      for (const n of textNodes) {
+        const d = n.getData();
+        const nextData = { ...d };
+        if (enable) nextData.diagramLayout = true;
+        else delete nextData.diagramLayout;
+        n.setData(nextData);
+        if (n.nodeEl) n.nodeEl.classList.toggle("ce-card-diagram-layout", enable);
+        sync(n);
+        const editor = cardEditor(n);
+        if (editor) {
+          calibratedEditorDocs.delete(editor);
+          fitCardEditorHeight(n, editor, Infinity, false);
+        } else {
+          void fitTextCardHeight(n, { save: false, preserveScrolling: false });
+        }
+      }
+      canvas.requestSave();
+    };
+    this.plugin.registerEvent(workspace.on("canvas:node-menu", (menu3, node) => {
+      if (!node || node.canvas.readonly || node.getData().type !== "text") return;
+      const enabled = node.getData().diagramLayout === true;
+      menu3.addItem((item) => item.setTitle(enabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout([node])));
+    }));
+    this.plugin.registerEvent(workspace.on("canvas:selection-menu", (menu3, canvas) => {
+      if (!canvas || canvas.readonly) return;
+      const textNodes = [...canvas.selection].filter((n) => canvas.nodes.get(n.id) === n && n.getData().type === "text");
+      if (textNodes.length < 2) return;
+      const allEnabled = textNodes.every((n) => n.getData().diagramLayout === true);
+      menu3.addItem((item) => item.setTitle(allEnabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout(textNodes)));
+    }));
     this.plugin.registerEvent(workspace.on("editor-menu", (menu3, _editor, info) => {
       var _a;
       const node = info == null ? void 0 : info.node;
@@ -27667,10 +28173,27 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       }
     ));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-rendered", (_canvas, node) => sync(node)));
-    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", (_canvas, node) => syncTableBorders(node)));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", (_canvas, node) => {
+      var _a;
+      syncTableBorders(node);
+      if (node && node.nodeEl) {
+        const d = node.getData();
+        node.nodeEl.classList.toggle("ce-card-diagram-layout", ((_a = d == null ? void 0 : d.type) === "text") && d.diagramLayout === true);
+      }
+    }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", (_canvas, node, editing) => {
       var _a;
-      if (editing) rememberSizing(node);
+      if (editing) {
+        rememberSizing(node);
+        const scheduleCalibrate = () => {
+          var _a2, _b2;
+          if (!calibrateCardEditorHeightMap(node)) {
+            const win = (_b2 = (_a2 = node.nodeEl) == null ? void 0 : _a2.ownerDocument) == null ? void 0 : _b2.defaultView;
+            win == null ? void 0 : win.requestAnimationFrame(() => calibrateCardEditorHeightMap(node));
+          }
+        };
+        scheduleCalibrate();
+      }
       else {
         if ((activeCardMenu == null ? void 0 : activeCardMenu.editing) && activeCardMenu.node === node) closeCardMenu();
         const session = sizingSessions.get(node);
@@ -27689,7 +28212,14 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       }
       sync(node);
     }));
-    this.plugin.registerEvent(workspace.on("canvas-enhance:card-editor-mounted", (_canvas, node) => sync(node)));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:card-editor-mounted", (_canvas, node) => {
+      var _a, _b;
+      sync(node);
+      if (!calibrateCardEditorHeightMap(node)) {
+        const win = (_b = (_a = node.nodeEl) == null ? void 0 : _a.ownerDocument) == null ? void 0 : _b.defaultView;
+        win == null ? void 0 : win.requestAnimationFrame(() => calibrateCardEditorHeightMap(node));
+      }
+    }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-removed", (_canvas, node) => {
       var _a;
       if ((activeCardMenu == null ? void 0 : activeCardMenu.node) === node) closeCardMenu();
@@ -29313,7 +29843,14 @@ var CardTableWidthsCanvasExtension = class extends CanvasExtension {
     };
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-rendered", (_canvas, node) => sync(node)));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", (_canvas, node) => sync(node)));
-    this.plugin.registerEvent(workspace.on("canvas-enhance:card-editor-mounted", (_canvas, node) => sync(node)));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:card-editor-mounted", (_canvas, node) => {
+      var _a, _b;
+      sync(node);
+      if (!calibrateCardEditorHeightMap(node)) {
+        const win = (_b = (_a = node.nodeEl) == null ? void 0 : _a.ownerDocument) == null ? void 0 : _b.defaultView;
+        win == null ? void 0 : win.requestAnimationFrame(() => calibrateCardEditorHeightMap(node));
+      }
+    }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", (_canvas, node) => sync(node)));
     this.plugin.registerEvent(workspace.on(
       "canvas-enhance:node-text-content-changed",
@@ -31321,6 +31858,44 @@ function overviewExcerpt(source, prioritizeStyled = false) {
   const combined = prioritizeStyled && prioritized.length > 0 ? [...prioritized, ...normal.filter((l) => l.length > 0)] : normal;
   return combined.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+function overviewExcerptStructured(source, prioritizeStyled = false) {
+  var _a;
+  const lines = source.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+  if (((_a = lines[0]) == null ? void 0 : _a.trim()) === "---") {
+    const close = lines.findIndex((line, index) => index > 0 && /^(?:---|\.\.\.)$/.test(line.trim()));
+    if (close > 0) lines.splice(0, close + 1);
+  }
+  const prioritized = [];
+  const normal = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^(?:\x60{3,}|~{3,})/.test(trimmed) || /^[-_*]{3,}$/.test(trimmed) || /^#{1,6}$/.test(trimmed) || /^\|[|\s]*\|$/.test(trimmed) || /^(?:\|\s*)?(?::?-+:?\s*\|\s*)+:?-+:?\s*\|?$/.test(trimmed)) continue;
+    const headingMatch = /^(#{1,3})\s+(.+?)(?:\s+#+)?$/.exec(trimmed);
+    const level = headingMatch ? headingMatch[1].length : 0;
+    const cleaned = cleanOverviewLine(trimmed);
+    const item = { level, text: cleaned };
+    if (prioritizeStyled && (level >= 1 || trimmed && OVERVIEW_PRIORITY_STYLE_RE.test(trimmed))) {
+      prioritized.push(item);
+    } else {
+      normal.push(item);
+    }
+  }
+  const rawItems = prioritizeStyled && prioritized.length > 0 ? [...prioritized, ...normal.filter((item) => item.text.length > 0)] : normal;
+  const items = [];
+  for (const item of rawItems) {
+    if (!item.text.length) {
+      if (items.length === 0 || items[items.length - 1].text.length === 0) continue;
+    }
+    items.push(item);
+  }
+  while (items.length > 0 && items[items.length - 1].text.length === 0) items.pop();
+  if (!items.length) return null;
+  const plain = items.map((item) => item.text).join("\n").trim();
+  if (!plain) return null;
+  const hasHeadings = items.some((item) => item.level >= 1 && item.level <= 3);
+  const sig = hasHeadings ? items.map((item) => item.level + ":" + item.text).join("\u0000") : plain;
+  return { text: plain, items, hasHeadings, sig, summary: true };
+}
 function getOverviewSummarySize(width, height, zoom, maxFontSize, screenFontSize = SUMMARY_SCREEN_FONT_SIZE) {
   const fontSize = Math.min(
     maxFontSize,
@@ -33071,8 +33646,7 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
         content = cached;
       } else {
         const prioritize = Boolean(this.plugin.settings.getSetting("overviewModePrioritizeHighlighted"));
-        const text = overviewExcerpt((_c = (_b = nodeData.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
-        content = text ? { text, summary: true } : null;
+        content = overviewExcerptStructured((_c = (_b = nodeData.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
         this.contentCache.set(node, content);
       }
       this.applyNodeOverlay(node, content);
@@ -33104,7 +33678,32 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     }
     this.applyNodeColor(overlay, node.color);
     overlay.classList.toggle("ce-overview-summary", content.summary);
-    if (textEl.textContent !== content.text) textEl.textContent = content.text;
+    if (content.summary && content.hasHeadings && Array.isArray(content.items)) {
+      textEl.classList.add("ce-overview-structured");
+      if (textEl.dataset.ceOverviewSig !== content.sig) {
+        const doc = textEl.ownerDocument;
+        const frag = doc.createDocumentFragment();
+        for (const item of content.items) {
+          const lineEl = doc.createElement("div");
+          if (item.level >= 1 && item.level <= 3) {
+            lineEl.className = "ce-overview-line ce-overview-heading ce-overview-h" + item.level;
+            lineEl.textContent = item.text;
+          } else if (!item.text.length) {
+            lineEl.className = "ce-overview-line ce-overview-blank";
+          } else {
+            lineEl.className = "ce-overview-line ce-overview-body";
+            lineEl.textContent = item.text;
+          }
+          frag.appendChild(lineEl);
+        }
+        textEl.replaceChildren(frag);
+        textEl.dataset.ceOverviewSig = content.sig;
+      }
+    } else {
+      textEl.classList.remove("ce-overview-structured");
+      delete textEl.dataset.ceOverviewSig;
+      if (textEl.textContent !== content.text) textEl.textContent = content.text;
+    }
     if (content.summary) this.fitSummary(textEl, node);
     else this.fitText(textEl, node);
   }
@@ -33150,16 +33749,15 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     const data = node.getData();
     const prioritize = Boolean(this.plugin.settings.getSetting("overviewModePrioritizeHighlighted"));
     if (data.type === "text") {
-      const text = overviewExcerpt((_c = (_b = data.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
-      return text ? { text, summary: true } : null;
+      return overviewExcerptStructured((_c = (_b = data.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
     }
     if (data.type !== "file") return null;
     const path = data.file;
     const name = (_f = (_d = node.file) == null ? void 0 : _d.basename) != null ? _f : (_e = path == null ? void 0 : path.split("/").pop()) == null ? void 0 : _e.replace(/\.\w+$/, "");
     if (node.file && (path == null ? void 0 : path.toLowerCase().endsWith(".md")) && this.plugin.settings.getSetting("overviewModeFileNodeTitle") === "first-line") {
       try {
-        const text = overviewExcerpt(await this.plugin.app.vault.cachedRead(node.file), prioritize);
-        if (text) return { text, summary: true };
+        const structured = overviewExcerptStructured(await this.plugin.app.vault.cachedRead(node.file), prioritize);
+        if (structured) return structured;
       } catch (e) {
       }
     }
@@ -33180,7 +33778,7 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     text.style.setProperty("--ce-line-clamp", String(size.lines));
     (_a = text.parentElement) == null ? void 0 : _a.style.setProperty("--ce-overview-padding", padding + "px");
     text.style.removeProperty("width");
-    text.classList.add("ce-overview-clamped");
+    text.classList.toggle("ce-overview-clamped", !text.classList.contains("ce-overview-structured"));
   }
   fitText(textEl, node) {
     var _a;
