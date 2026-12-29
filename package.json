@@ -1,6 +1,6 @@
 {
   "name": "thoughtnote-canvas",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Turn Canvas into a OneNote-style freeform whiteboard & mind map: click-to-edit cards, iThoughts-style collapsible mindmap branches & shortcuts, paragraph annotations, free edges, formatting toolbar, and PNG export.",
   "main": "main.js",
   "scripts": {
