@@ -31,19 +31,26 @@ function overviewExcerpt(source, prioritizeStyled = false) {
 function overviewExcerptStructured(source, prioritizeStyled = false) {
   var _a;
   const lines = source.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+  let baseLineOffset = 0;
   if (((_a = lines[0]) == null ? void 0 : _a.trim()) === "---") {
     const close = lines.findIndex((line, index) => index > 0 && /^(?:---|\.\.\.)$/.test(line.trim()));
-    if (close > 0) lines.splice(0, close + 1);
+    if (close > 0) {
+      baseLineOffset = close + 1;
+      lines.splice(0, close + 1);
+    }
   }
   const prioritized = [];
   const normal = [];
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const lineNo = baseLineOffset + i + 1;
     const trimmed = line.trim();
     if (/^(?:\x60{3,}|~{3,})/.test(trimmed) || /^[-_*]{3,}$/.test(trimmed) || /^#{1,6}$/.test(trimmed) || /^\|[|\s]*\|$/.test(trimmed) || /^(?:\|\s*)?(?::?-+:?\s*\|\s*)+:?-+:?\s*\|?$/.test(trimmed)) continue;
     const headingMatch = /^(#{1,3})\s+(.+?)(?:\s+#+)?$/.exec(trimmed);
     const level = headingMatch ? headingMatch[1].length : 0;
+    const noIndent = Boolean(level >= 1 || /^#{4,6}\s+/.test(trimmed) || /^(?:[-+*]|\d+[.)])\s+/.test(trimmed) || /^>\s*/.test(trimmed) || /^\|/.test(trimmed));
     const cleaned = cleanOverviewLine(trimmed);
-    const item = { level, text: cleaned };
+    const item = { level, text: cleaned, lineNo, noIndent };
     if (prioritizeStyled && (level >= 1 || trimmed && OVERVIEW_PRIORITY_STYLE_RE.test(trimmed))) {
       prioritized.push(item);
     } else {
@@ -63,7 +70,7 @@ function overviewExcerptStructured(source, prioritizeStyled = false) {
   const plain = items.map((item) => item.text).join("\n").trim();
   if (!plain) return null;
   const hasHeadings = items.some((item) => item.level >= 1 && item.level <= 3);
-  const sig = hasHeadings ? items.map((item) => item.level + ":" + item.text).join("\u0000") : plain;
+  const sig = items.map((item) => item.level + ":" + (item.noIndent ? "n" : "i") + ":" + item.text).join("\u0000");
   return { text: plain, items, hasHeadings, sig, summary: true };
 }
 function getOverviewSummarySize(width, height, zoom, maxFontSize, screenFontSize = SUMMARY_SCREEN_FONT_SIZE) {

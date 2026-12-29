@@ -1,3 +1,4 @@
+var OVERVIEW_IMAGE_EXT_RE = /\.(?:png|jpe?g|gif|webp|svg|bmp|avif|ico|tiff?|heic)$/i;
 var OverviewModeCanvasExtension = class extends CanvasExtension {
   constructor() {
     super(...arguments);
@@ -132,6 +133,13 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       this.contentCache.delete(node);
     }
   }
+  isTimelineAxis(node) {
+    var _a, _b;
+    return Boolean(node && typeof node.getData === "function" && ((_b = (_a = node.getData()) == null ? void 0 : _a.ceTimeline) == null ? void 0 : _b.role) === "axis");
+  }
+  isImageFileNode(nodeData) {
+    return Boolean(nodeData && nodeData.type === "file" && typeof nodeData.file === "string" && OVERVIEW_IMAGE_EXT_RE.test(nodeData.file));
+  }
   getZoom(canvas) {
     return Math.pow(2, canvas.tZoom);
   }
@@ -172,6 +180,10 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       return;
     }
     for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxis(node)) {
+        if (this.overlayEls.has(node)) this.removeOverlay(node);
+        continue;
+      }
       const overlay = this.overlayEls.get(node);
       if (!overlay || this.pendingRefit.has(node)) void this.updateNodeOverlay(node);
       else if (overlay.classList.contains("ce-overview-summary") && overlay.isConnected) {
@@ -181,6 +193,7 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     }
   }
   canHoldOverview(node) {
+    if (this.isTimelineAxis(node)) return false;
     const canvas = node.canvas;
     const settings3 = this.plugin.settings;
     const zoomSettings = settings3.getCardSizingSettings();
@@ -214,9 +227,17 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
   }
   updateNodeOverlay(node) {
     var _a, _b, _c;
+    if (this.isTimelineAxis(node)) {
+      this.removeOverlay(node);
+      return;
+    }
     if (node.isEditing || !node.nodeEl.isConnected) return;
     const nodeData = node.getData();
     if (nodeData.type === "group" || nodeData.type === "link") return;
+    if (this.isImageFileNode(nodeData)) {
+      this.removeOverlay(node);
+      return;
+    }
     if (nodeData.type === "text") {
       const cached = this.contentCache.get(node);
       let content;
@@ -256,9 +277,15 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     }
     this.applyNodeColor(overlay, node.color);
     overlay.classList.toggle("ce-overview-summary", content.summary);
-    if (content.summary && content.hasHeadings && Array.isArray(content.items)) {
+    const nodeData = node.getData();
+    const firstLineIndentOn = Boolean(nodeData && nodeData.type === "text" && nodeData.diagramLayout !== true && nodeData.firstLineIndent === true);
+    const noIndentArr = firstLineIndentOn && Array.isArray(nodeData.noIndentLines) ? nodeData.noIndentLines : [];
+    const noIndentSet = new Set(noIndentArr);
+    overlay.classList.toggle("ce-overview-first-line-indent", firstLineIndentOn);
+    if (content.summary && (content.hasHeadings || firstLineIndentOn) && Array.isArray(content.items)) {
       textEl.classList.add("ce-overview-structured");
-      if (textEl.dataset.ceOverviewSig !== content.sig) {
+      const fullSig = (firstLineIndentOn ? "i:" + noIndentArr.join(",") : "p") + "\u0001" + content.sig;
+      if (textEl.dataset.ceOverviewSig !== fullSig) {
         const doc = textEl.ownerDocument;
         const frag = doc.createDocumentFragment();
         for (const item of content.items) {
@@ -269,13 +296,14 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
           } else if (!item.text.length) {
             lineEl.className = "ce-overview-line ce-overview-blank";
           } else {
-            lineEl.className = "ce-overview-line ce-overview-body";
+            const skipIndent = Boolean(item.noIndent || noIndentSet.has(item.lineNo));
+            lineEl.className = skipIndent ? "ce-overview-line ce-overview-body ce-overview-no-indent" : "ce-overview-line ce-overview-body";
             lineEl.textContent = item.text;
           }
           frag.appendChild(lineEl);
         }
         textEl.replaceChildren(frag);
-        textEl.dataset.ceOverviewSig = content.sig;
+        textEl.dataset.ceOverviewSig = fullSig;
       }
     } else {
       textEl.classList.remove("ce-overview-structured");
@@ -324,12 +352,14 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
   }
   async readContent(node) {
     var _a, _b, _c, _d, _e, _f;
+    if (this.isTimelineAxis(node)) return null;
     const data = node.getData();
     const prioritize = Boolean(this.plugin.settings.getSetting("overviewModePrioritizeHighlighted"));
     if (data.type === "text") {
       return overviewExcerptStructured((_c = (_b = data.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
     }
     if (data.type !== "file") return null;
+    if (this.isImageFileNode(data)) return null;
     const path = data.file;
     const name = (_f = (_d = node.file) == null ? void 0 : _d.basename) != null ? _f : (_e = path == null ? void 0 : path.split("/").pop()) == null ? void 0 : _e.replace(/\.\w+$/, "");
     if (node.file && (path == null ? void 0 : path.toLowerCase().endsWith(".md")) && this.plugin.settings.getSetting("overviewModeFileNodeTitle") === "first-line") {

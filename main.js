@@ -438,6 +438,13 @@ var en = {
   "notice.reloadToApply": "Reload Obsidian to apply changes.",
   "settings.general.label": "General",
   "settings.general.description": "General settings for the Canvas Enhance plugin.",
+  "settings.general.cardTypographyPreset.label": "Default card line layout",
+  "settings.general.cardTypographyPreset.description": "Switch line height, paragraph gap, and blank-line spacing for normal text cards (keeps font size unchanged; synced between editor and preview; does not affect diagram layout).",
+  "settings.general.cardTypographyPreset.option.default": "Standard default (line-height 1.50 / gap 0.45lh)",
+  "settings.general.cardTypographyPreset.option.compact": "Balanced compact (line-height 1.35 / gap 0.35lh)",
+  "settings.general.cardTypographyPreset.option.tight": "Diagram-density compact (line-height 1.28 / gap 0.25lh)",
+  "settings.defaultCardFirstLineIndent.label": "First-line indent (2 chars) for new cards",
+  "settings.defaultCardFirstLineIndent.description": "Enable a 2-character first-line indent on body paragraphs for newly created text cards (tables and diagram-layout cards are excluded; synced between editor and preview). Existing cards can be toggled from the right-click menu.",
   "settings.general.defaultCardChineseFont.label": "Default Chinese font for cards",
   "settings.general.defaultCardChineseFont.description": "Enter an installed font family. Defaults to Microsoft YaHei for glyphs missing from the Western font.",
   "settings.general.defaultCardLatinFont.label": "Default Western font for cards",
@@ -592,6 +599,12 @@ var en = {
   "settings.collapsibleGroupsFeatureEnabled.description": "Group nodes can be expanded and collapsed to keep the canvas tidy.",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.label": "Show collapsed group preview on drag",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.description": "When enabled, collapsed groups show their boundaries while you drag nodes.",
+  "settings.groupAutoExpandEnabled.label": "Auto-fit groups to content (expand & shrink)",
+  "settings.groupAutoExpandEnabled.description": "Automatically expand and shrink regular group boundaries to fit inner cards as they grow, shrink, move, or get removed (empty groups keep their size; never chases cards dragged outside).",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label": "Auto-shrink group bounds",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description": "Automatically shrink group boundaries to fit remaining content when inner cards shrink, move inward, move out, or are deleted (empty groups keep their size).",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.label": "Group auto-fit padding (px)",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.description": "Inner margin (8–80 px) kept around cards when auto-fitting a group.",
   "settings.combineCustomStylesInDropdown.label": "Combine custom styles",
   "settings.combineCustomStylesInDropdown.description": "Combine all custom style attributes into a single dropdown.",
   "settings.nodeStylingFeatureEnabled.label": "Node styles",
@@ -677,6 +690,8 @@ var en = {
   "canvas.imageCopyFailed": "Could not copy this image.",
   "settings.cardHoverEditingEnabled.label": "Select on hover and edit on click",
   "settings.cardHoverEditingEnabled.description": "Hover to select a text or Markdown card, then click its body to edit at the pointer. Dragging, modifier selection, links and table handles keep their normal behavior.",
+  "settings.altDragDuplicateCardEnabled.label": "Alt + drag to duplicate selected cards",
+  "settings.altDragDuplicateCardEnabled.description": "Card shortcut: hold Alt and drag a selected card (or its drag grip) to duplicate it and drag the copy directly.",
   "settings.stableCardSpacingEnabled.label": "Match preview and editor spacing",
   "settings.cardCodeMirrorPreviewEnabled.label": "Read-only CodeMirror preview (experimental)",
   "settings.cardCodeMirrorPreviewEnabled.description": "At editable zoom, load read-only CodeMirror directly, show the text once the layout stabilizes, and reuse the editor when editing. Zooming out releases read-only editors and restores the overview.",
@@ -797,6 +812,7 @@ var en = {
   "settings.tabs.basic": "Basic",
   "settings.tabs.canvas": "Canvas",
   "settings.tabs.mindmap": "Mindmap",
+  "settings.tabs.timeline": "Timeline",
   "settings.tabs.nodeEdge": "Cards",
   "settings.tabs.edgeMenu": "Edges",
   "settings.tabs.advanced": "Advanced",
@@ -804,8 +820,8 @@ var en = {
   "settings.canvasBadgeHud.description": "Display zoom percentage, word count, and card size in a corner of the canvas.",
   "settings.canvasToolbarAndZoom.label": "Canvas toolbars & zoom display",
   "settings.canvasToolbarAndZoom.description": "Configure canvas-level toolbars and zoom label scaling.",
-  "settings.general.anchorPastedCardTopLeft.label": "Align pasted card top-left to pointer",
-  "settings.general.anchorPastedCardTopLeft.description": "Enabled by default. Align the top-left corner of newly pasted cards to the mouse pointer instead of centering on it.",
+  "settings.general.anchorPastedCardTopLeft.label": "Align pasted card top-right handle to pointer",
+  "settings.general.anchorPastedCardTopLeft.description": "Enabled by default. Align the top-right drag handle of newly pasted cards to the mouse pointer instead of pasting at the viewport center.",
   "settings.general.highlightUpwardEdgesGreen.label": "Highlight upward guide edges in green",
   "settings.general.highlightUpwardEdgesGreen.description": "Enabled by default. When selecting a node or edge, trace all upward parent edges and highlight them dynamically in green.",
   "settings.cardToolbarSettings.label": "Card creation & formatting",
@@ -947,6 +963,7 @@ var en = {
   "portal.close": "Close portal",
   "portal.open": "Open portal",
   "cmd.toggleGroupCollapse": "Collapse/expand group",
+  "cmd.groupAutoExpandAll": "Group: Auto-fit all groups to content (expand & shrink)",
   "cmd.createChildNode": "Create child node",
   "cmd.createSiblingNode": "Create sibling node",
   "cmd.editSelectedNode": "Edit selected node",
@@ -983,6 +1000,13 @@ var zhCn = {
   "notice.reloadToApply": "\u91CD\u65B0\u52A0\u8F7D Obsidian \u4EE5\u5E94\u7528\u66F4\u6539\u3002",
   "settings.general.label": "\u901A\u7528",
   "settings.general.description": "Canvas Enhance \u63D2\u4EF6\u7684\u901A\u7528\u8BBE\u7F6E\u3002",
+  "settings.general.cardTypographyPreset.label": "\u5361\u7247\u9ED8\u8BA4\u884C\u6392\u7248",
+  "settings.general.cardTypographyPreset.description": "\u4EC5\u5207\u6362\u666E\u901A\u6587\u672C\u5361\u7247\u7684\u884C\u8DDD\u3001\u6BB5\u8DDD\u4E0E\u7A7A\u884C\u95F4\u8DDD\uFF08\u4E0D\u6539\u53D8\u5B57\u53F7\uFF0C\u7F16\u8F91\u4E0E\u9884\u89C8\u540C\u6B65\uFF0C\u4E0D\u5F71\u54CD\u7ED3\u6784\u56FE\u6392\u7248\uFF09\u3002",
+  "settings.general.cardTypographyPreset.option.default": "\u6807\u51C6\u9ED8\u8BA4\uFF08\u884C\u8DDD 1.50 / \u6BB5\u8DDD 0.45lh\uFF09",
+  "settings.general.cardTypographyPreset.option.compact": "\u5747\u8861\u7D27\u51D1\uFF08\u884C\u8DDD 1.35 / \u6BB5\u8DDD 0.35lh\uFF09",
+  "settings.general.cardTypographyPreset.option.tight": "\u9AD8\u5BC6\u7D27\u51D1\uFF08\u884C\u8DDD 1.28 / \u6BB5\u8DDD 0.25lh\uFF0C\u5BF9\u9F50\u7ED3\u6784\u56FE\u884C\u9AD8\uFF09",
+  "settings.defaultCardFirstLineIndent.label": "\u65B0\u5EFA\u5361\u7247\u9ED8\u8BA4\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09",
+  "settings.defaultCardFirstLineIndent.description": "\u65B0\u5EFA\u6587\u672C\u5361\u7247\u9ED8\u8BA4\u542F\u7528\u6B63\u6587\u9996\u884C\u7F29\u8FDB 2 \u5B57\u7B26\uFF08\u8868\u683C\u3001\u6807\u9898\u3001\u5217\u8868\u3001\u5F15\u7528\u3001\u4EE3\u7801\u5757\u53CA\u7ED3\u6784\u56FE\u6392\u7248\u5361\u7247\u4E0D\u9002\u7528\uFF0C\u7F16\u8F91\u4E0E\u9884\u89C8\u540C\u6B65\uFF09\u3002\u5DF2\u6709\u5361\u7247\u53EF\u5728\u53F3\u952E\u83DC\u5355\u4E2D\u5355\u9009\u6216\u591A\u9009\u5207\u6362\u3002",
   "settings.general.defaultCardChineseFont.label": "\u5361\u7247\u9ED8\u8BA4\u4E2D\u6587\u5B57\u4F53",
   "settings.general.defaultCardChineseFont.description": "\u8F93\u5165\u7CFB\u7EDF\u5B57\u4F53\u540D\u79F0\u3002\u9ED8\u8BA4\u5FAE\u8F6F\u96C5\u9ED1\uFF0C\u7528\u4E8E\u897F\u6587\u5B57\u4F53\u672A\u8986\u76D6\u7684\u5B57\u5F62\u3002",
   "settings.general.defaultCardLatinFont.label": "\u5361\u7247\u9ED8\u8BA4\u897F\u6587\u5B57\u4F53",
@@ -1137,6 +1161,12 @@ var zhCn = {
   "settings.collapsibleGroupsFeatureEnabled.description": "\u5206\u7EC4\u8282\u70B9\u53EF\u4EE5\u5C55\u5F00\u548C\u6298\u53E0\uFF0C\u4FDD\u6301\u753B\u5E03\u6574\u6D01\u3002",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.label": "\u62D6\u62FD\u65F6\u663E\u793A\u6298\u53E0\u5206\u7EC4\u9884\u89C8",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.description": "\u542F\u7528\u540E\uFF0C\u62D6\u62FD\u8282\u70B9\u65F6\u6298\u53E0\u5206\u7EC4\u4F1A\u663E\u793A\u5176\u8FB9\u754C\u3002",
+  "settings.groupAutoExpandEnabled.label": "\u5206\u7EC4\u81EA\u52A8\u9002\u914D\u5185\u5BB9\uFF08\u6491\u5927\u4E0E\u6536\u7F29\uFF09",
+  "settings.groupAutoExpandEnabled.description": "\u5F53\u5206\u7EC4\u5185\u5361\u7247\u589E\u957F\u3001\u7F29\u5C0F\u3001\u79FB\u52A8\u6216\u5220\u9664\u65F6\uFF0C\u81EA\u52A8\u6491\u5927\u6216\u6536\u7F29\u666E\u901A\u5206\u7EC4\u8FB9\u754C\u4EE5\u8D34\u5408\u5185\u5BB9\uFF08\u7A7A\u5206\u7EC4\u4FDD\u6301\u539F\u5C3A\u5BF8\uFF0C\u4E0D\u4F1A\u8FFD\u968F\u5DF2\u62D6\u51FA\u5206\u7EC4\u7684\u5361\u7247\uFF09\u3002",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label": "\u5206\u7EC4\u8FB9\u754C\u81EA\u52A8\u7F29\u5C0F",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description": "\u5185\u90E8\u5361\u7247\u7F29\u5C0F\u3001\u79FB\u8FD1\u3001\u79FB\u51FA\u6216\u5220\u9664\u65F6\uFF0C\u81EA\u52A8\u6536\u7F29\u5206\u7EC4\u8FB9\u754C\u4EE5\u8D34\u5408\u5269\u4F59\u5185\u5BB9\uFF08\u7A7A\u5206\u7EC4\u4FDD\u6301\u539F\u5C3A\u5BF8\uFF09\u3002",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.label": "\u5206\u7EC4\u81EA\u52A8\u9002\u914D\u5185\u8FB9\u8DDD (px)",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.description": "\u81EA\u52A8\u8C03\u6574\u5206\u7EC4\u8FB9\u754C\u65F6\u4E3A\u5185\u90E8\u5361\u7247\u4FDD\u7559\u7684\u8FB9\u8DDD\uFF088\u201380 px\uFF09\u3002",
   "settings.combineCustomStylesInDropdown.label": "\u5408\u5E76\u81EA\u5B9A\u4E49\u6837\u5F0F",
   "settings.combineCustomStylesInDropdown.description": "\u5C06\u6240\u6709\u81EA\u5B9A\u4E49\u6837\u5F0F\u5C5E\u6027\u5408\u5E76\u5230\u4E00\u4E2A\u4E0B\u62C9\u83DC\u5355\u4E2D\u3002",
   "settings.nodeStylingFeatureEnabled.label": "\u8282\u70B9\u6837\u5F0F",
@@ -1222,6 +1252,8 @@ var zhCn = {
   "canvas.imageCopyFailed": "\u65E0\u6CD5\u590D\u5236\u8FD9\u5F20\u56FE\u7247\u3002",
   "settings.cardHoverEditingEnabled.label": "\u60AC\u505C\u9009\u4E2D\uFF0C\u5355\u51FB\u7F16\u8F91",
   "settings.cardHoverEditingEnabled.description": "\u9F20\u6807\u60AC\u505C\u9009\u4E2D\u6587\u672C\u6216 Markdown \u5361\u7247\uFF0C\u5355\u51FB\u6B63\u6587\u4ECE\u70B9\u51FB\u4F4D\u7F6E\u5F00\u59CB\u7F16\u8F91\u3002\u62D6\u52A8\u3001\u4FEE\u9970\u952E\u591A\u9009\u3001\u94FE\u63A5\u548C\u8868\u683C\u624B\u67C4\u7EE7\u7EED\u4F7F\u7528\u539F\u64CD\u4F5C\u3002",
+  "settings.altDragDuplicateCardEnabled.label": "\u6309\u4F4F Alt \u62D6\u52A8\u590D\u5236\u9009\u4E2D\u5361\u7247",
+  "settings.altDragDuplicateCardEnabled.description": "\u5361\u7247\u5FEB\u6377\u952E\uFF1A\u5728\u9009\u4E2D\u5361\u7247\u72B6\u6001\u4E0B\uFF0C\u6309\u4F4F Alt \u952E\u62D6\u52A8\u5361\u7247\u6216\u53F3\u4E0A\u89D2\u62D6\u52A8\u624B\u67C4\u53EF\u76F4\u63A5\u590D\u5236\u5E76\u62D6\u52A8\u526F\u672C\u3002",
   "settings.stableCardSpacingEnabled.label": "\u7EDF\u4E00\u9884\u89C8\u4E0E\u7F16\u8F91\u6392\u7248",
   "settings.smoothZoomDeferReflowEnabled.label": "缩放冻结防偏移（实验）",
   "settings.smoothZoomDeferReflowEnabled.description": "参考 OneNote 缩放体验：缩放过程中锁定卡片 GPU 合成纹理（略微模糊但抑制文字上下偏移）并延后概览模式、只读 CodeMirror 与表格等重排，待缩放停稳（约 180ms）后逐步恢复清晰渲染。",
@@ -1342,6 +1374,7 @@ var zhCn = {
   "settings.tabs.basic": "\u57FA\u7840\u8BBE\u7F6E",
   "settings.tabs.canvas": "\u753B\u5E03\u8BBE\u7F6E",
   "settings.tabs.mindmap": "\u601D\u7EF4\u5BFC\u56FE",
+  "settings.tabs.timeline": "\u65F6\u95F4\u8F74",
   "settings.tabs.nodeEdge": "\u5361\u7247",
   "settings.tabs.edgeMenu": "\u8FB9",
   "settings.tabs.advanced": "\u8FDB\u9636\u529F\u80FD",
@@ -1349,8 +1382,8 @@ var zhCn = {
   "settings.canvasBadgeHud.description": "\u5728\u753B\u5E03\u89D2\u843D\u663E\u793A\u7F29\u653E\u767E\u5206\u6BD4\u3001\u5B57\u6570\u7EDF\u8BA1\u4E0E\u5361\u7247\u5BBD\u9AD8\u3002",
   "settings.canvasToolbarAndZoom.label": "\u753B\u5E03\u5DE5\u5177\u680F\u4E0E\u7F29\u653E\u663E\u793A",
   "settings.canvasToolbarAndZoom.description": "\u63A7\u5236\u753B\u5E03\u5E95\u90E8\u5DE5\u5177\u680F\u4EE5\u53CA\u7F29\u653E\u65F6\u7684\u6807\u7B7E\u5B57\u4F53\u884C\u4E3A\u3002",
-  "settings.general.anchorPastedCardTopLeft.label": "\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u5DE6\u4E0A\u89D2\u5BF9\u9F50\u9F20\u6807",
-  "settings.general.anchorPastedCardTopLeft.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u5728\u753B\u5E03\u7A7A\u767D\u5904\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u65F6\uFF0C\u5C06\u5361\u7247\u5DE6\u4E0A\u89D2\u5BF9\u9F50\u5F53\u524D\u9F20\u6807\u4F4D\u7F6E\uFF08\u800C\u975E\u4EE5\u9F20\u6807\u4E3A\u4E2D\u5FC3\uFF09\u3002",
+  "settings.general.anchorPastedCardTopLeft.label": "\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u53F3\u4E0A\u89D2\u5BF9\u9F50\u9F20\u6807",
+  "settings.general.anchorPastedCardTopLeft.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u5728\u753B\u5E03\u7A7A\u767D\u5904\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u65F6\uFF0C\u5C06\u5361\u7247\u53F3\u4E0A\u89D2\u62D6\u62FD\u624B\u67C4\u4F4D\u7F6E\u5BF9\u9F50\u5F53\u524D\u9F20\u6807\u4F4D\u7F6E\uFF08\u800C\u975E\u7C98\u8D34\u5728\u753B\u9762\u6B63\u4E2D\uFF09\u3002",
   "settings.general.highlightUpwardEdgesGreen.label": "\u9009\u4E2D\u65F6\u7EFF\u8272\u52A8\u6001\u9AD8\u4EAE\u5411\u4E0A\u6307\u5F15\u8FB9",
   "settings.general.highlightUpwardEdgesGreen.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u9009\u4E2D\u8282\u70B9\u6216\u8FB9\u65F6\uFF0C\u6CBF\u6240\u6709\u5165\u8FB9\u5411\u4E0A\u8FFD\u6EAF\u5E76\u7528\u7EFF\u8272\u52A8\u6001\u9AD8\u4EAE\u663E\u793A\u6307\u5F15\u8FB9\u3002",
   "settings.cardToolbarSettings.label": "\u5361\u7247\u521B\u5EFA\u4E0E\u683C\u5F0F\u9ED8\u8BA4\u9879",
@@ -1492,6 +1525,7 @@ var zhCn = {
   "portal.close": "\u5173\u95ED\u4F20\u9001\u95E8",
   "portal.open": "\u6253\u5F00\u4F20\u9001\u95E8",
   "cmd.toggleGroupCollapse": "\u6298\u53E0/\u5C55\u5F00\u5206\u7EC4",
+  "cmd.groupAutoExpandAll": "\u5206\u7EC4\uFF1A\u81EA\u9002\u5E94\u8C03\u6574\u6240\u6709\u5206\u7EC4\u8FB9\u754C\uFF08\u6491\u5927\u4E0E\u6536\u7F29\uFF09",
   "cmd.createChildNode": "\u521B\u5EFA\u4E0B\u7EA7\u8282\u70B9",
   "cmd.createSiblingNode": "\u521B\u5EFA\u540C\u7EA7\u8282\u70B9",
   "cmd.editSelectedNode": "\u7F16\u8F91\u9009\u4E2D\u8282\u70B9",
@@ -4385,8 +4419,31 @@ var VaultAdapter = class {
 var import_obsidian8 = require("obsidian");
 
 // vendor/canvas-loom/src/utils/canvasNodeUtils.ts
+// Timeline managed node guards (axis = text node, slot = group node)
+function isTimelineAxisData(nodeData) {
+  var _a;
+  return ((_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role) === "axis";
+}
+function isTimelineSlotData(nodeData) {
+  var _a;
+  return ((_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role) === "slot";
+}
+function isTimelineManagedData(nodeData) {
+  var _a;
+  const role = (_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role;
+  return role === "axis" || role === "slot";
+}
+function isTimelineAxisNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineAxisData(node.getData()));
+}
+function isTimelineSlotNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineSlotData(node.getData()));
+}
+function isTimelineManagedNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineManagedData(node.getData()));
+}
 function isTextNodeData(nodeData) {
-  return (nodeData == null ? void 0 : nodeData.type) === "text";
+  return (nodeData == null ? void 0 : nodeData.type) === "text" && !isTimelineAxisData(nodeData);
 }
 function hasTextNodeContent(nodeData) {
   return isTextNodeData(nodeData) && typeof nodeData.text === "string" && nodeData.text.trim().length > 0;
@@ -13962,6 +14019,7 @@ var CanvasLoomPlugin = class extends import_obsidian26.Component {
   }
   addNodeMenuCommands(menu3, node) {
     var _a, _b, _c, _d, _e;
+    if (isTimelineManagedNode(node)) return;
     if (this.badgeService && this.badgeService.isValidBadgeNode(node)) {
       const badgeCommand = new OpenBadgeModalCommand(
         async (targetNode) => {
@@ -16833,7 +16891,7 @@ function includeMarkdownWrappers(text, from, to) {
   }
 }
 var MDC_TABLE_DELIM_RE = /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)+\|?\s*$|^\s*\|\s*:?-{1,}:?\s*\|\s*$/;
-var MDC_BLOCK_PREFIX_RE = /^[ \t]*(?:>[ \t]*)*(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)?/;
+var MDC_BLOCK_PREFIX_RE = /^[ \t]*(?:(?:>[ \t]*)+(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)?|(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+))/;
 var MDC_FENCE_OR_HR_RE = /^\s*(?:`{3,}|~{3,}|(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\s*$/;
 function isTableDelimiterLine(lineText) {
   return MDC_TABLE_DELIM_RE.test(lineText);
@@ -18082,10 +18140,23 @@ var commonFonts = [
   ["Times New Roman", "Times New Roman"],
   ["Consolas", "Consolas"]
 ];
+var diagramFonts = [
+  ["CE-Diagram-Mono", t3("\u7ED3\u6784\u56FE\u7B49\u5BBD (\u63A8\u8350)", "Diagram Mono")],
+  ["Sarasa Mono SC", t3("\u66F4\u7EB1\u9ED1\u4F53\u7B49\u5BBD", "Sarasa Mono SC")],
+  ["Maple Mono CN", "Maple Mono CN"],
+  ["Consolas", "Consolas"],
+  ["Courier New", "Courier New"],
+  ["NSimSun", t3("\u65B0\u5B8B\u4F53", "NSimSun")]
+];
+var allKnownFonts = [...commonFonts, ...diagramFonts];
+function isDiagramLayoutView(view) {
+  var _a;
+  return Boolean((_a = view == null ? void 0 : view.dom) == null ? void 0 : _a.closest(".canvas-node.ce-card-diagram-layout"));
+}
 function fontName(value) {
   var _a, _b;
   const first = value.split(",")[0].trim().replace(/^(['"])(.*)\1$/, "$2");
-  return (_b = (_a = commonFonts.find(
+  return (_b = (_a = allKnownFonts.find(
     ([family, label]) => [family, label].some((candidate) => candidate.toLowerCase() === first.toLowerCase())
   )) == null ? void 0 : _a[0]) != null ? _b : first;
 }
@@ -18327,6 +18398,7 @@ var SelectionToolbar = class {
     });
   }
   applyTypography(kind, input) {
+    if (kind === "font" && isDiagramLayoutView(this.active)) return false;
     const property = kind === "font" ? "font-family" : "font-size";
     const raw = input.trim();
     const value = kind === "font" ? formatFontFamily(fontName(raw)) : formatPointSize(raw);
@@ -18335,10 +18407,12 @@ var SelectionToolbar = class {
     return true;
   }
   openTypographyList(kind, anchor) {
+    if (kind === "font" && isDiagramLayoutView(this.active)) return;
     const field = this.typographyFields.get(kind);
     if (!field) return;
     const { current, trigger } = field;
-    const options = kind === "font" ? commonFonts.map(([value, label]) => [value, label]) : sizes.map((value) => [String(value), String(value)]);
+    const fontList = isDiagramLayoutView(this.active) ? diagramFonts : commonFonts;
+    const options = kind === "font" ? fontList.map(([value, label]) => [value, label]) : sizes.map((value) => [String(value), String(value)]);
     if (current && !options.some(([value]) => value === current)) options.unshift([current, current]);
     options.unshift(["", t3("\u6062\u590D\u9ED8\u8BA4", "Restore default")]);
     const popup = this.openPopup(anchor, "is-list is-typography");
@@ -18371,12 +18445,13 @@ var SelectionToolbar = class {
     for (const [kind, field] of this.typographyFields) {
       field.current = values[kind];
       if (this.doc.activeElement === field.input) continue;
-      field.input.value = kind === "font" ? (_g = (_f = commonFonts.find(([value]) => value === field.current)) == null ? void 0 : _f[1]) != null ? _g : field.current : field.current;
+      field.input.value = kind === "font" ? (_g = (_f = allKnownFonts.find(([value]) => value === field.current)) == null ? void 0 : _f[1]) != null ? _g : field.current : field.current;
       field.input.setCustomValidity("");
     }
   }
   setVisibility(visibility) {
     var _a;
+    this.baseVisibility = visibility;
     for (const [id, button2] of this.buttons) button2.hidden = visibility[id] === false;
     for (const row of [this.typographyRow, this.formatRow]) {
       let seenButton = false;
@@ -18422,6 +18497,25 @@ var SelectionToolbar = class {
     }
     const nestedCell = !!view.dom.closest(".cm-table-widget") || !!tableSel;
     for (const b of this.blockButtons) b.disabled = nestedCell;
+    const fontBtn = this.buttons.get("font");
+    if (fontBtn) {
+      const inDiagram = isDiagramLayoutView(view);
+      const baseHidden = (this.baseVisibility && this.baseVisibility.font === false);
+      fontBtn.hidden = inDiagram || baseHidden;
+      let seenBtn = false;
+      let sep;
+      for (const child of Array.from(this.typographyRow.children)) {
+        if (child.classList.contains("mdc-fb-sep")) {
+          child.hidden = true;
+          sep = child;
+        } else if (!child.hidden) {
+          if (seenBtn && sep) sep.hidden = false;
+          seenBtn = true;
+          sep = void 0;
+        }
+      }
+      this.typographyRow.hidden = !seenBtn;
+    }
     this.styleLabel.textContent = (_b = toolbarNames[currentHeading(view)]) != null ? _b : toolbarNames.paragraph;
     const styles = selectedStyles(view);
     for (const [kind, button2] of this.quickColourButtons) {
@@ -19702,9 +19796,22 @@ var OVERVIEW_FILE_NODE_TITLE_OPTIONS = {
     return t("settings.overviewModeFeatureEnabled.overviewModeFileNodeTitle.option.first-line");
   }
 };
+var CARD_TYPOGRAPHY_PRESET_OPTIONS = {
+  get default() {
+    return t("settings.general.cardTypographyPreset.option.default");
+  },
+  get compact() {
+    return t("settings.general.cardTypographyPreset.option.compact");
+  },
+  get tight() {
+    return t("settings.general.cardTypographyPreset.option.tight");
+  }
+};
 var TABLE_BORDER_ZOOM_RANGE = { min: 100, max: 200, step: 1 };
 var DEFAULT_SETTINGS_VALUES = {
   language: "auto",
+  cardTypographyPreset: "default",
+  defaultCardFirstLineIndent: true,
   defaultCardChineseFont: DEFAULT_CARD_CHINESE_FONT,
   defaultCardLatinFont: DEFAULT_CARD_LATIN_FONT,
   canvasLoom: {
@@ -19820,6 +19927,7 @@ var DEFAULT_SETTINGS_VALUES = {
   cardCodeMirrorPendingMode: "html",
   previewTableBorderZoomPercent: TABLE_BORDER_ZOOM_RANGE.max,
   cardHoverEditingEnabled: true,
+  altDragDuplicateCardEnabled: true,
   growCardWhileEditingEnabled: true,
   fitCardHeightOnGripClick: true,
   zoomWhileEditingEnabled: true,
@@ -19834,6 +19942,9 @@ var DEFAULT_SETTINGS_VALUES = {
   protectScrollableCardHeight: false,
   collapsibleGroupsFeatureEnabled: true,
   collapsedGroupPreviewOnDrag: true,
+  groupAutoExpandEnabled: true,
+  groupAutoShrinkEnabled: true,
+  groupAutoExpandPadding: 24,
   focusModeFeatureEnabled: false,
   smoothZoomDeferReflowEnabled: true,
   canvasEncapsulationEnabled: false,
@@ -19872,7 +19983,21 @@ var DEFAULT_SETTINGS_VALUES = {
   mindmapUseNavigationHotkeys: true,
   mindmapIThoughtsMovementEnabled: true,
   mindmapPropagateColorToEdges: true,
-  mindmapUseFloatingNodeHotkeys: true
+  mindmapUseFloatingNodeHotkeys: true,
+  timelineFeatureEnabled: true,
+  timelineDefaultOrientation: "vertical",
+  timelineDefaultMinGapPx: 36,
+  timelineDefaultSlotWidth: 360,
+  timelineDefaultSlotHeight: 140,
+  timelineCardPadding: 16,
+  timelineSlotGapFromAxis: 6,
+  timelineDefaultStartDate: "2026-01-01",
+  timelineDefaultStepCount: 1,
+  timelineDefaultStepUnit: "day",
+  timelineFocusOnSelect: true,
+  timelineDeleteRemovesCards: false,
+  timelineAutoReflow: true,
+  timelineAccentColor: "#10b981"
 };
 
 // src/settings/settings-tab.ts
@@ -20015,6 +20140,16 @@ var SETTINGS = {
         get options() {
           return getLanguageOptions();
         }
+      },
+      cardTypographyPreset: {
+        get label() {
+          return t("settings.general.cardTypographyPreset.label");
+        },
+        get description() {
+          return t("settings.general.cardTypographyPreset.description");
+        },
+        type: "dropdown",
+        options: CARD_TYPOGRAPHY_PRESET_OPTIONS
       },
       squareCanvasGrid: {
         get label() {
@@ -20399,6 +20534,39 @@ var SETTINGS = {
       }
     }
   },
+  groupAutoExpandEnabled: {
+    get label() {
+      return t("settings.groupAutoExpandEnabled.label");
+    },
+    get description() {
+      return t("settings.groupAutoExpandEnabled.description");
+    },
+    infoSection: "\u4EA4\u4E92\u4E0E\u5DE5\u4F5C\u6D41",
+    applyToggleImmediately: true,
+    children: {
+      groupAutoShrinkEnabled: {
+        get label() {
+          return t("settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label");
+        },
+        get description() {
+          return t("settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description");
+        },
+        type: "boolean"
+      },
+      groupAutoExpandPadding: {
+        get label() {
+          return t("settings.groupAutoExpandEnabled.groupAutoExpandPadding.label");
+        },
+        get description() {
+          return t("settings.groupAutoExpandEnabled.groupAutoExpandPadding.description");
+        },
+        type: "slider",
+        min: 8,
+        max: 80,
+        step: 4
+      }
+    }
+  },
   combineCustomStylesInDropdown: {
     get label() {
       return t("settings.combineCustomStylesInDropdown.label");
@@ -20657,12 +20825,32 @@ var SETTINGS = {
     applyToggleImmediately: true,
     children: {}
   },
+  altDragDuplicateCardEnabled: {
+    get label() {
+      return t("settings.altDragDuplicateCardEnabled.label");
+    },
+    get description() {
+      return t("settings.altDragDuplicateCardEnabled.description");
+    },
+    applyToggleImmediately: true,
+    children: {}
+  },
   zoomWhileEditingEnabled: {
     get label() {
       return t("settings.zoomWhileEditingEnabled.label");
     },
     get description() {
       return t("settings.zoomWhileEditingEnabled.description");
+    },
+    applyToggleImmediately: true,
+    children: {}
+  },
+  defaultCardFirstLineIndent: {
+    get label() {
+      return t("settings.defaultCardFirstLineIndent.label");
+    },
+    get description() {
+      return t("settings.defaultCardFirstLineIndent.description");
     },
     applyToggleImmediately: true,
     children: {}
@@ -21499,6 +21687,297 @@ var SETTINGS = {
     }
   }
 };
+// src/features/timeline-settings.js
+// Standalone settings & control panel module for Timeline Canvas Extension
+
+var TIMELINE_DEFAULT_SETTINGS = {
+  timelineFeatureEnabled: true,
+  timelineDefaultOrientation: "vertical",
+  timelineDefaultMinGapPx: 36,
+  timelineDefaultSlotWidth: 360,
+  timelineDefaultSlotHeight: 140,
+  timelineCardPadding: 16,
+  timelineSlotGapFromAxis: 6,
+  timelineDefaultStartDate: "2026-01-01",
+  timelineDefaultStepCount: 1,
+  timelineDefaultStepUnit: "day",
+  timelineFocusOnSelect: true,
+  timelineDeleteRemovesCards: false,
+  timelineAutoReflow: true,
+  timelineAccentColor: "#10b981"
+};
+
+function timelineText(zh, en) {
+  try {
+    if (typeof getActiveLanguage === "function" && getActiveLanguage() === "en") return en;
+  } catch (_) {}
+  return zh;
+}
+
+function getTimelineSetting(settingsManager, key) {
+  if (settingsManager && typeof settingsManager.getSetting === "function") {
+    const val = settingsManager.getSetting(key);
+    if (val !== void 0) return val;
+  }
+  return TIMELINE_DEFAULT_SETTINGS[key];
+}
+
+function renderTimelineSettingsTab(contentEl, canvasPlugin, settingsManager) {
+  const SettingCtor = typeof import_obsidian33 !== "undefined" && import_obsidian33.Setting
+    ? import_obsidian33.Setting
+    : (typeof import_obsidian53 !== "undefined" ? import_obsidian53.Setting : null);
+  if (!SettingCtor) return;
+
+  const isEn = typeof getActiveLanguage === "function" && getActiveLanguage() === "en";
+  const tr = (zh, en) => (isEn ? en : zh);
+  const getVal = (key) => getTimelineSetting(settingsManager, key);
+  const setVal = async (patch) => {
+    await settingsManager.setSetting(patch);
+    if (canvasPlugin && canvasPlugin.app && canvasPlugin.app.workspace) {
+      canvasPlugin.app.workspace.trigger("canvas-enhance:timeline-settings-changed");
+    }
+  };
+
+  // --- Header & Master Toggle ---
+  const headerWrap = contentEl.createDiv({ cls: "ce-timeline-settings-section" });
+  new SettingCtor(headerWrap)
+    .setName(tr("时间轴对象（小说/事件梳理）", "Timeline Object"))
+    .setDesc(tr(
+      "在白板中创建横向或竖向箭头时间轴，支持任意点位生成日期、等距批量生成、容器自适应撑开与自动挤开后续节点。",
+      "Create horizontal or vertical arrow timelines on Canvas with arbitrary/batch date generation and auto-reflow containers."
+    ))
+    .setHeading()
+    .addToggle((toggle) => {
+      toggle
+        .setValue(Boolean(getVal("timelineFeatureEnabled")))
+        .onChange(async (value) => {
+          await setVal({ timelineFeatureEnabled: value });
+          childrenWrap.inert = !value;
+          childrenWrap.classList.toggle("ce-timeline-settings-disabled", !value);
+        });
+    });
+
+  const childrenWrap = contentEl.createDiv({ cls: "ce-timeline-settings-body" });
+  const enabledNow = Boolean(getVal("timelineFeatureEnabled"));
+  childrenWrap.inert = !enabledNow;
+  childrenWrap.classList.toggle("ce-timeline-settings-disabled", !enabledNow);
+
+  // --- Section 1: Layout & Geometry ---
+  new SettingCtor(childrenWrap)
+    .setName(tr("布局与容器自适应", "Layout & Adaptive Container"))
+    .setHeading();
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认显示方向", "Default orientation"))
+    .setDesc(tr("新建时间轴时默认使用的排列方向（单个时间轴也可随时右键切换）。", "Default direction for new timelines (can also be toggled per timeline)."))
+    .addDropdown((dd) => {
+      dd.addOption("vertical", tr("竖向（向下延伸）", "Vertical (top to bottom)"));
+      dd.addOption("horizontal", tr("横向（向右延伸）", "Horizontal (left to right)"));
+      dd.setValue(String(getVal("timelineDefaultOrientation") || "vertical"));
+      dd.onChange((value) => void setVal({ timelineDefaultOrientation: value }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("节点最小间隔（px）", "Minimum gap between slots (px)"))
+    .setDesc(tr("相邻日期容器之间的最小间距。上方/左侧内容增多时，会自动按此间距挤开后续空间并拉长时间轴。", "Minimum distance between adjacent date containers. Growing content pushes later slots and extends the axis automatically."))
+    .addText((text) => {
+      text.inputEl.type = "number";
+      text.inputEl.min = "8";
+      text.inputEl.max = "400";
+      text.setValue(String(getVal("timelineDefaultMinGapPx")));
+      text.onChange((raw) => {
+        const n = Number(raw);
+        if (Number.isFinite(n) && n >= 8 && n <= 400) {
+          void setVal({ timelineDefaultMinGapPx: Math.round(n) });
+        }
+      });
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认容器宽度（px）", "Default container width (px)"))
+    .setDesc(tr("新建日期元素块容器的初始最小宽度（内部卡片更宽时会自动撑大）。", "Initial minimum width of each date slot container."))
+    .addText((text) => {
+      text.inputEl.type = "number";
+      text.inputEl.min = "160";
+      text.inputEl.max = "1600";
+      text.setValue(String(getVal("timelineDefaultSlotWidth")));
+      text.onChange((raw) => {
+        const n = Number(raw);
+        if (Number.isFinite(n) && n >= 160 && n <= 1600) {
+          void setVal({ timelineDefaultSlotWidth: Math.round(n) });
+        }
+      });
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认容器高度（px）", "Default container height (px)"))
+    .setDesc(tr("新建日期元素块容器的初始最小高度（内部卡片增多或变高时会自动撑高）。", "Initial minimum height of each date slot container."))
+    .addText((text) => {
+      text.inputEl.type = "number";
+      text.inputEl.min = "80";
+      text.inputEl.max = "1200";
+      text.setValue(String(getVal("timelineDefaultSlotHeight")));
+      text.onChange((raw) => {
+        const n = Number(raw);
+        if (Number.isFinite(n) && n >= 80 && n <= 1200) {
+          void setVal({ timelineDefaultSlotHeight: Math.round(n) });
+        }
+      });
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("容器内边距（px）", "Container inner padding (px)"))
+    .setDesc(tr("容器自适应调整宽高时，四周保留的内边距。", "Padding kept around cards when a container auto-resizes."))
+    .addSlider((slider) => {
+      slider
+        .setLimits(8, 48, 2)
+        .setValue(Number(getVal("timelineCardPadding")) || 16)
+        .setDynamicTooltip()
+        .onChange((value) => void setVal({ timelineCardPadding: value }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("容器与轴线间距（px）", "Gap between axis and container (px)"))
+    .setDesc(tr("箭头轴线与日期内容容器之间的距离。", "Offset distance between the arrow line and its slot containers."))
+    .addSlider((slider) => {
+      const rawGap = getVal("timelineSlotGapFromAxis");
+      const gapVal = rawGap !== "" && rawGap != null && Number.isFinite(Number(rawGap))
+        ? Math.max(0, Math.min(80, Number(rawGap)))
+        : 6;
+      slider
+        .setLimits(0, 80, 2)
+        .setValue(gapVal)
+        .setDynamicTooltip()
+        .onChange((value) => void setVal({ timelineSlotGapFromAxis: value }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("容器变化时自动挤开重排", "Auto-reflow on container changes"))
+    .setDesc(tr("当容器内卡片尺寸变化、增删或拖动时，自动调整容器大小并挤开下方/右方日期节点。", "Automatically resize containers and push subsequent slots when cards change."))
+    .addToggle((toggle) => {
+      toggle
+        .setValue(Boolean(getVal("timelineAutoReflow")))
+        .onChange((value) => void setVal({ timelineAutoReflow: value }));
+    });
+
+  // --- Section 2: Date Generation Defaults ---
+  new SettingCtor(childrenWrap)
+    .setName(tr("日期生成默认规则", "Default Date Generation"))
+    .setHeading();
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认起始日期 / 纪年", "Default start date / label"))
+    .setDesc(tr("支持标准日期（如 2026-01-01、01-15、2026年1月1日）或小说自定义编号（如 第1章、第1天、Day 1）。", "Supports calendar dates (YYYY-MM-DD, MM-DD) or custom novel labels (Day 1, 第1章)."))
+    .addText((text) => {
+      text
+        .setPlaceholder("2026-01-01")
+        .setValue(String(getVal("timelineDefaultStartDate") || "2026-01-01"))
+        .onChange((value) => void setVal({ timelineDefaultStartDate: value.trim() || "2026-01-01" }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认间隔时长数值", "Default interval step"))
+    .setDesc(tr("双击快速追加或批量生成时默认递增的步长数值。", "Numeric step used when quick-adding or batch-generating dates."))
+    .addText((text) => {
+      text.inputEl.type = "number";
+      text.inputEl.min = "1";
+      text.inputEl.max = "3650";
+      text.setValue(String(getVal("timelineDefaultStepCount") || 1));
+      text.onChange((raw) => {
+        const n = Number(raw);
+        if (Number.isFinite(n) && n >= 1) {
+          void setVal({ timelineDefaultStepCount: Math.round(n) });
+        }
+      });
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("默认间隔单位", "Default interval unit"))
+    .setDesc(tr("公历日期按年/月/周/天递增；自定义编号（如 第1章）自动按数字步长递增。", "Calendar unit for date labels; custom numbered labels increment by step count."))
+    .addDropdown((dd) => {
+      dd.addOption("day", tr("天（Day）", "Day"));
+      dd.addOption("week", tr("周（Week）", "Week"));
+      dd.addOption("month", tr("月（Month）", "Month"));
+      dd.addOption("year", tr("年（Year）", "Year"));
+      dd.addOption("custom", tr("纯数字 / 章节步长", "Numeric / Chapter step"));
+      dd.setValue(String(getVal("timelineDefaultStepUnit") || "day"));
+      dd.onChange((value) => void setVal({ timelineDefaultStepUnit: value }));
+    });
+
+  // --- Section 3: Interaction & Appearance ---
+  new SettingCtor(childrenWrap)
+    .setName(tr("交互与外观", "Interaction & Appearance"))
+    .setHeading();
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("选中日期自动聚焦视角", "Focus viewport when selecting a date"))
+    .setDesc(tr("单击轴线上的日期圆点/标签时，平滑移动画布视角聚焦到该日期及容器。", "Smoothly center the canvas view on the clicked date entry and its container."))
+    .addToggle((toggle) => {
+      toggle
+        .setValue(Boolean(getVal("timelineFocusOnSelect")))
+        .onChange((value) => void setVal({ timelineFocusOnSelect: value }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("删除日期时连带删除容器内卡片", "Remove inner cards when deleting a date"))
+    .setDesc(tr("关闭时（推荐）：删除日期节点只移除日期标签与外框容器，保留容器内写好的事件卡片；开启时：一并删除。", "When off (recommended), deleting a date removes only the slot frame and preserves inner cards."))
+    .addToggle((toggle) => {
+      toggle
+        .setValue(Boolean(getVal("timelineDeleteRemovesCards")))
+        .onChange((value) => void setVal({ timelineDeleteRemovesCards: value }));
+    });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("轴线与节点强调色", "Timeline accent color"))
+    .setDesc(tr("时间轴圆点、选中高亮与箭头手柄的强调颜色。", "Accent color for timeline dots, selection highlights, and arrow handles."))
+    .addColorPicker((picker) => {
+      picker
+        .setValue(String(getVal("timelineAccentColor") || "#10b981"))
+        .onChange((value) => void setVal({ timelineAccentColor: value }));
+    });
+
+  // --- Section 4: Quick Actions & Guide ---
+  const guideBox = childrenWrap.createDiv({ cls: "ce-timeline-settings-guide" });
+  guideBox.createEl("h4", { text: tr("快捷操作指南", "Quick Controls Guide") });
+  const ul = guideBox.createEl("ul");
+  const tips = [
+    tr("新建时间轴：命令面板搜索「时间轴：新建竖向/横向时间轴」，或拖动底部工具栏按钮。", "Create: Run 'Timeline: Create vertical/horizontal timeline' from Command Palette."),
+    tr("双击轴线空白处：按上一个元素的距离与日期步长，快速向后等距追加日期节点。", "Double-click axis track: Quickly append an equidistant date entry."),
+    tr("拖动箭头末端手柄：自由拉长或缩短时间轴（节点增多或内容撑大时也会自动拉长）。", "Drag arrow tail handle: Resize timeline length freely (auto-extends when needed)."),
+    tr("单击日期节点：选中并聚焦视角；双击日期文字：原地编辑；按 Delete / Backspace：删除选中日期。", "Click date: select & focus; Double-click label: inline edit; Delete/Backspace: remove."),
+    tr("右键轴线或日期节点：打开完整管理菜单（任意点插入、向后批量生成、起止日期生成、切换横竖排、新建事件卡等）。", "Right-click axis or date: full context menu (insert at point, batch generate, switch orientation, add card).")
+  ];
+  for (const tip of tips) ul.createEl("li", { text: tip });
+
+  new SettingCtor(childrenWrap)
+    .setName(tr("在当前活动白板快速新建", "Quick Create in Active Canvas"))
+    .setDesc(tr("直接向当前打开的白板插入一条时间轴。", "Insert a new timeline directly into the currently active Canvas."))
+    .addButton((btn) => {
+      btn.setButtonText(tr("新建竖向时间轴", "New Vertical Timeline")).setCta().onClick(() => {
+        const ext = canvasPlugin && canvasPlugin.timelineExtension;
+        const canvas = canvasPlugin && typeof canvasPlugin.getCurrentCanvas === "function" ? canvasPlugin.getCurrentCanvas() : null;
+        if (!ext || !canvas) {
+          const NoticeCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Notice : null;
+          if (NoticeCtor) new NoticeCtor(tr("请先打开一个 Canvas 白板", "Please open a Canvas first"));
+          return;
+        }
+        ext.createTimeline(canvas, "vertical");
+      });
+    })
+    .addButton((btn) => {
+      btn.setButtonText(tr("新建横向时间轴", "New Horizontal Timeline")).onClick(() => {
+        const ext = canvasPlugin && canvasPlugin.timelineExtension;
+        const canvas = canvasPlugin && typeof canvasPlugin.getCurrentCanvas === "function" ? canvasPlugin.getCurrentCanvas() : null;
+        if (!ext || !canvas) {
+          const NoticeCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Notice : null;
+          if (NoticeCtor) new NoticeCtor(tr("请先打开一个 Canvas 白板", "Please open a Canvas first"));
+          return;
+        }
+        ext.createTimeline(canvas, "horizontal");
+      });
+    });
+}
+
 var SETTINGS_TABS = {
   basic: {
     get label() {
@@ -21528,6 +22007,7 @@ var SETTINGS_TABS = {
       return t("settings.tabs.nodeEdge");
     },
     groups: [
+      "defaultCardFirstLineIndent",
       "cardCodeMirrorPreviewEnabled",
       "cardToolbarSettings",
       "cardFloatingToolbarSettings",
@@ -21536,6 +22016,7 @@ var SETTINGS_TABS = {
       "cardAutoSizing",
       "textCardDimensions",
       "cardHoverEditingEnabled",
+      "altDragDuplicateCardEnabled",
       "zoomWhileEditingEnabled",
       "stableCardSpacingEnabled",
       "oneNoteCardTypographyEnabled",
@@ -21546,6 +22027,7 @@ var SETTINGS_TABS = {
       "aspectRatioControlFeatureEnabled",
       "zOrderingControlFeatureEnabled",
       "collapsibleGroupsFeatureEnabled",
+      "groupAutoExpandEnabled",
       "autoFileNodeEdgesFeatureEnabled"
     ]
   },
@@ -21571,6 +22053,13 @@ var SETTINGS_TABS = {
       "mindmapFeatureEnabled",
       "dragMergeCardEnabled"
     ]
+  },
+  timeline: {
+    get label() {
+      return t("settings.tabs.timeline");
+    },
+    groups: [],
+    customRender: renderTimelineSettingsTab
   },
   advanced: {
     get label() {
@@ -21614,6 +22103,10 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
       contentEl.empty();
       const tab = SETTINGS_TABS[tabId];
       if (!tab) return;
+      if (typeof tab.customRender === "function") {
+        tab.customRender(contentEl, this.canvasPlugin, this.settingsManager);
+        return;
+      }
       const conditionalRows = [];
       for (const headingId of tab.groups) {
         const heading = SETTINGS[headingId];
@@ -21966,6 +22459,8 @@ var SettingsManager = class {
     ];
     for (const key of retiredSettings) delete this.settings[key];
     this.normalizeCardDimensions();
+    if (this.settings.cardTypographyPreset !== "compact" && this.settings.cardTypographyPreset !== "tight" && this.settings.cardTypographyPreset !== "default")
+      this.settings.cardTypographyPreset = DEFAULT_SETTINGS_VALUES.cardTypographyPreset;
     this.settings.defaultCardChineseFont = (_a = parseCardFontName(this.settings.defaultCardChineseFont)) != null ? _a : DEFAULT_SETTINGS_VALUES.defaultCardChineseFont;
     this.settings.defaultCardLatinFont = (_b = parseCardFontName(this.settings.defaultCardLatinFont)) != null ? _b : DEFAULT_SETTINGS_VALUES.defaultCardLatinFont;
     this.settings.defaultTextNodeColor = normalizeSavedCanvasColor(this.settings.defaultTextNodeColor);
@@ -22264,15 +22759,71 @@ function countTrailingBlankLines(text) {
 
 // src/utils/node-content-measurement.ts
 var MIN_CONTENT_HEIGHT = "min-content";
-function measureEditorScroller(scroller) {
+function measureEditorScroller(scroller, { fullDocument = true } = {}) {
   if (!scroller.isConnected || !scroller.clientWidth) return null;
-  const previousHeight = scroller.style.getPropertyValue("height");
-  const priority = scroller.style.getPropertyPriority("height");
+  const sizer = scroller.querySelector(".cm-sizer");
+  const contentContainer = scroller.querySelector(".cm-contentContainer");
+  const content = (contentContainer || sizer || scroller).querySelector(".cm-content");
+  const savedStyles = [];
+  const setTempStyle = (el, prop, value, prio = "important") => {
+    if (!el) return;
+    savedStyles.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
+    el.style.setProperty(prop, value, prio);
+  };
   try {
-    scroller.style.height = MIN_CONTENT_HEIGHT;
-    return scroller.scrollHeight || null;
+    setTempStyle(scroller, "height", "1px");
+    setTempStyle(scroller, "overflow-y", "hidden");
+    if (sizer) {
+      setTempStyle(sizer, "flex", "0 0 auto");
+      setTempStyle(sizer, "min-height", "0");
+      setTempStyle(sizer, "height", "auto");
+    }
+    // Keep flex untouched on contentContainer and content: .cm-contentContainer is a row
+    // flex container, so overriding flex to 0 0 auto collapses .cm-content horizontally.
+    for (const el of [contentContainer, content]) {
+      setTempStyle(el, "min-height", "0");
+      setTempStyle(el, "height", "auto");
+    }
+    let measured = scroller.scrollHeight || 0;
+    if (fullDocument && content && !content.querySelector(".cm-gap")) {
+      const win = scroller.ownerDocument.defaultView;
+      let lastEl = content.lastElementChild;
+      while (lastEl && win) {
+        const cs = win.getComputedStyle(lastEl);
+        if (cs.display === "none" || cs.position === "absolute" || cs.position === "fixed") {
+          lastEl = lastEl.previousElementSibling;
+          continue;
+        }
+        break;
+      }
+      if (lastEl) {
+        const scrollerRect = scroller.getBoundingClientRect();
+        const contentRect = content.getBoundingClientRect();
+        const lastRect = lastEl.getBoundingClientRect();
+        const scale = scroller.clientWidth > 0 ? scrollerRect.width / scroller.clientWidth : 1;
+        if (scale > 0 && Number.isFinite(scale) && lastRect.bottom >= contentRect.top) {
+          const contentTopInScroller = Math.max(0, (contentRect.top - scrollerRect.top) / scale + (scroller.scrollTop || 0));
+          let bottomPad = 0;
+          if (win) {
+            const scrollerCs = win.getComputedStyle(scroller);
+            const afterCs = win.getComputedStyle(scroller, "::after");
+            bottomPad = (parseFloat(scrollerCs.paddingBottom) || 0)
+              + (afterCs && afterCs.content && afterCs.content !== "none" ? (parseFloat(afterCs.minHeight) || parseFloat(afterCs.height) || 0) : 0);
+          }
+          const intrinsicH = Math.ceil(contentTopInScroller + (lastRect.bottom - contentRect.top) / scale + bottomPad);
+          if (intrinsicH > 0 && (measured === 0 || measured - intrinsicH > 24)) {
+            measured = intrinsicH;
+          }
+        }
+      }
+    }
+    return measured || null;
   } finally {
-    scroller.style.setProperty("height", previousHeight, priority);
+    for (let i = savedStyles.length - 1; i >= 0; i--) {
+      const [el, prop, value, prio] = savedStyles[i];
+      if (value) el.style.setProperty(prop, value, prio);
+      else el.style.removeProperty(prop);
+    }
   }
 }
 function cardEditor(node) {
@@ -22328,7 +22879,8 @@ function fitCardEditorHeight(node, editor, heightLimit = Infinity, save = true, 
     if (measureFullDocument) layout.printing = true;
     (_b = editor.measure) == null ? void 0 : _b.call(editor, false);
     for (let pass = 0; pass < 4; pass++) {
-      const innerHeight = measureEditorScroller(scroller);
+      const fullDocument = measureFullDocument || !(editor.viewport.from > 0 || editor.viewport.to < editor.state.doc.length);
+      const innerHeight = measureEditorScroller(scroller, { fullDocument });
       if (innerHeight === null) break;
       measured = true;
       const outerPadding = Math.max(0, node.height - scroller.clientHeight);
@@ -22386,27 +22938,48 @@ function joinOneNoteLines(html) {
   return joined ? body.innerHTML : html;
 }
 function measureTextCardWidth(canvas, text, node) {
-  var _a, _b, _c, _d;
+  var _a, _b, _c, _d, _e, _f;
   const rules = getCardSizeRules(canvas);
   const container = canvas.wrapperEl;
   const doc = container.ownerDocument;
   const probe = doc.createElement("div");
   probe.className = "ce-pasted-text-measure markdown-preview-view markdown-rendered";
-  probe.style.fontFamily = "var(--ce-default-card-font, var(--font-text))";
-  const styled = node == null ? void 0 : node.nodeEl.classList.contains("ce-card-onenote");
-  if (styled) {
-    probe.style.fontSize = "11pt";
+  const isDiagram = Boolean(((_e = node == null ? void 0 : node.getData()) == null ? void 0 : _e.diagramLayout) === true || ((_f = node == null ? void 0 : node.nodeEl) == null ? void 0 : _f.classList.contains("ce-card-diagram-layout")));
+  if (isDiagram) {
+    const sampleEl = node == null ? void 0 : node.contentEl.querySelector('.cm-line span[style*="font-family"], .markdown-preview-section p span[style*="font-family"], .cm-line, .markdown-preview-section p, pre');
+    const sampleStyle = sampleEl ? (_b = doc.defaultView) == null ? void 0 : _b.getComputedStyle(sampleEl) : void 0;
+    probe.style.fontFamily = (sampleStyle == null ? void 0 : sampleStyle.fontFamily) || "var(--ce-diagram-font, 'Sarasa Mono SC', 'Maple Mono CN', 'CE-Diagram-Mono', monospace)";
+    probe.style.fontSize = (sampleStyle == null ? void 0 : sampleStyle.fontSize) || "14px";
+    probe.style.whiteSpace = "pre";
+    probe.style.tabSize = "4";
+    probe.style.width = "max-content";
+    probe.style.maxWidth = "none";
+  } else {
+    probe.style.fontFamily = "var(--ce-default-card-font, var(--font-text))";
+    const wrapperEl = canvas == null ? void 0 : canvas.wrapperEl;
+    const isOneNote = Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-onenote")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-onenote-active"))));
+    const isTight = Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-tight")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-tight-active"))));
+    const isCompact = !isTight && Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-compact")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-compact-active"))));
+    if (isOneNote) {
+      probe.style.fontSize = "11pt";
+    }
+    if (isTight) {
+      probe.style.lineHeight = "1.28";
+    } else if (isCompact) {
+      probe.style.lineHeight = "1.35";
+    }
   }
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
-  const tables = findCardMarkdownTables(text);
+  const tables = isDiagram ? [] : findCardMarkdownTables(text);
   const tableLines = /* @__PURE__ */ new Set();
   for (const table of tables)
     for (let line = table.start; line <= table.end; line++) tableLines.add(line);
-  const displayText = (value) => value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/<(?:\/?[a-z][^>]*?)>/gi, "").replace(/\*\*|__|~~|`/g, "");
+  const displayText = isDiagram ? (value) => value.replace(/<(?:\/?[a-z][^>]*?)>/gi, "") : (value) => value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/<(?:\/?[a-z][^>]*?)>/gi, "").replace(/\*\*|__|~~|`/g, "");
   probe.textContent = lines.filter((_line, index) => !tableLines.has(index)).map(displayText).join("\n");
   container.appendChild(probe);
   try {
-    const textWidth = Math.min(rules.defaultWidth, probe.offsetWidth + 2);
+    const maxWidth = isDiagram ? Math.max(rules.tableMaxWidth, rules.defaultWidth) : rules.defaultWidth;
+    const textWidth = Math.min(maxWidth, probe.offsetWidth + (isDiagram ? 12 : 2));
     let tableWidth = 0;
     const widths = (_a = node == null ? void 0 : node.getData()) == null ? void 0 : _a.ceTableWidths;
     const style = (_b = doc.defaultView) == null ? void 0 : _b.getComputedStyle(probe);
@@ -22524,24 +23097,30 @@ function measureCardHeightForDrag(node) {
   const editor = cardEditor(node);
   if (editor == null ? void 0 : editor.scrollDOM.clientHeight) {
     const scroller = editor.scrollDOM;
-    const previousHeight = scroller.style.height;
-    try {
-      const outer = Math.max(0, node.height - scroller.clientHeight);
-      scroller.style.height = "min-content";
-      return constrainCardHeight(node.canvas, scroller.scrollHeight + outer);
-    } finally {
-      scroller.style.height = previousHeight;
-    }
+    const outer = Math.max(0, node.height - scroller.clientHeight);
+    const fullDocument = !(editor.viewport.from > 0 || editor.viewport.to < editor.state.doc.length);
+    const measured = measureEditorScroller(scroller, { fullDocument });
+    if (measured !== null) return constrainCardHeight(node.canvas, measured + outer);
   }
   const renderer = (_a = child == null ? void 0 : child.previewMode) == null ? void 0 : _a.renderer;
   const measured = renderer && measurePreviewHeight(node, renderer, (_b = data.text) != null ? _b : "");
   return measured === void 0 ? void 0 : constrainCardHeight(node.canvas, measured);
 }
-async function fitTextCardHeight(node, { save = true, preserveScrolling = false, limit = Infinity } = {}) {
+async function fitTextCardHeight(node, { save = true, preserveScrolling = false, limit = Infinity, allowEditing = false } = {}) {
   var _a, _b, _c;
   const canvas = node.canvas;
   const initial = node.getData();
   if (initial.type !== "text" || canvas.readonly || !((_a = node.nodeEl) == null ? void 0 : _a.isConnected) || pastedTextCardsBeingFitted.has(node)) return;
+  if (allowEditing && node.isEditing) {
+    const liveEditor = cardEditor(node);
+    if (liveEditor && fitCardEditorHeight(node, liveEditor, limit, save)) return;
+  }
+  if ((allowEditing || !node.isEditing) && (!preserveScrolling || !cardHasVerticalOverflow(node))) {
+    const persistentEditor = persistentCardEditors.get(node);
+    if (persistentEditor && persistentEditor.dom.isConnected && persistentEditor.scrollDOM.clientWidth > 0 && !persistentEditor.contentDOM.querySelector(".cm-table-widget.is-loading")) {
+      if (fitCardEditorHeight(node, persistentEditor, limit, save)) return;
+    }
+  }
   const child = node.child;
   const renderer = (_b = child == null ? void 0 : child.previewMode) == null ? void 0 : _b.renderer;
   const win = node.nodeEl.ownerDocument.defaultView;
@@ -22555,13 +23134,13 @@ async function fitTextCardHeight(node, { save = true, preserveScrolling = false,
   }
   const stillCurrent = () => {
     const data = node.getData();
-    return !canvas.readonly && !node.isEditing && node.nodeEl.isConnected && canvas.nodes.get(node.id) === node && node.child === child && data.text === initial.text && node.width === initial.width && node.height === initial.height;
+    return !canvas.readonly && (allowEditing || !node.isEditing) && node.nodeEl.isConnected && canvas.nodes.get(node.id) === node && node.child === child && data.text === initial.text && node.width === initial.width && node.height === initial.height;
   };
   pastedTextCardsBeingFitted.add(node);
   try {
     if ((_c = initial.text) == null ? void 0 : _c.length) {
       if (!await waitForCardLayout(node, renderer, win, stillCurrent, false, true) || !stillCurrent()) return;
-      const editor = persistentCardEditors.get(node);
+      const editor = persistentCardEditors.get(node) || (allowEditing ? cardEditor(node) : void 0);
       if (editor && fitCardEditorHeight(node, editor, limit, save)) return;
       const floor = annotationCardHeightFloor(node);
       for (let pass = 0; pass < 4; pass++) {
@@ -22636,6 +23215,99 @@ function normalizeLegacyInlineFormat(text) {
 // src/patchers/canvas-patcher.ts
 var lastPlainPasteTimestamp = 0;
 var lastCanvasPointerPos = /* @__PURE__ */ new WeakMap();
+var lastClientPointerPos = null;
+var pendingPasteAnchors = /* @__PURE__ */ new WeakMap();
+var PASTE_HANDLE_RIGHT_INSET = 22;
+var PASTE_HANDLE_TOP_OFFSET = 7.5;
+function getCanvasPointerPos(canvas) {
+  if (!canvas) return void 0;
+  let ptr = lastCanvasPointerPos.get(canvas);
+  if ((!ptr || !Number.isFinite(ptr.x) || !Number.isFinite(ptr.y)) && lastClientPointerPos && typeof canvas.posFromEvt === "function") {
+    try {
+      const computed = canvas.posFromEvt(lastClientPointerPos);
+      if (computed && Number.isFinite(computed.x) && Number.isFinite(computed.y)) {
+        ptr = computed;
+        lastCanvasPointerPos.set(canvas, ptr);
+      }
+    } catch (err) {
+    }
+  }
+  return ptr && Number.isFinite(ptr.x) && Number.isFinite(ptr.y) ? ptr : void 0;
+}
+function computeTopRightAnchor(ptr, width, snapToGrid) {
+  const safeW = Number.isFinite(width) && width > 0 ? width : 400;
+  const rawX = ptr.x - (safeW - PASTE_HANDLE_RIGHT_INSET);
+  const rawY = ptr.y + PASTE_HANDLE_TOP_OFFSET;
+  return {
+    x: snapToGrid ? CanvasHelper.alignToGrid(rawX) : rawX,
+    y: snapToGrid ? CanvasHelper.alignToGrid(rawY) : rawY
+  };
+}
+function finalizePasteAnchor(canvas, pending, plugin) {
+  if (!canvas || !pending || pending.aligned) return false;
+  if (!plugin.settings.getSetting("anchorPastedCardTopLeft")) {
+    pending.aligned = true;
+    return true;
+  }
+  const newNodes = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const node of pending.createdNodes) {
+    if (node && canvas.nodes.get(node.id) === node && !seen.has(node.id)) {
+      seen.add(node.id);
+      newNodes.push(node);
+    }
+  }
+  for (const node of canvas.nodes.values()) {
+    if (node && !pending.beforeIds.has(node.id) && !seen.has(node.id)) {
+      seen.add(node.id);
+      newNodes.push(node);
+    }
+  }
+  const eligible = newNodes.filter((n) => {
+    const d = typeof n.getData === "function" ? n.getData() : null;
+    return d && !isTimelineManagedData(d);
+  });
+  if (!eligible.length) return false;
+  const ptr = pending.ptr;
+  if (!ptr || !Number.isFinite(ptr.x) || !Number.isFinite(ptr.y)) {
+    pending.aligned = true;
+    return true;
+  }
+  const snapToGrid = plugin.settings.getSetting("alignNewNodesToGrid");
+  if (eligible.length === 1) {
+    const node = eligible[0];
+    const d = node.getData();
+    const target = computeTopRightAnchor(ptr, d.width, snapToGrid);
+    if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+      node.setData({ ...d, x: target.x, y: target.y });
+      if (typeof node.render === "function") node.render();
+    }
+  } else {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    for (const node of eligible) {
+      const d = node.getData();
+      minX = Math.min(minX, d.x);
+      minY = Math.min(minY, d.y);
+      maxX = Math.max(maxX, d.x + (Number.isFinite(d.width) ? d.width : 0));
+    }
+    const target = computeTopRightAnchor(ptr, maxX - minX, snapToGrid);
+    const dx = target.x - minX;
+    const dy = target.y - minY;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+      for (const node of eligible) {
+        const d = node.getData();
+        node.setData({ ...d, x: d.x + dx, y: d.y + dy });
+        if (typeof node.render === "function") node.render();
+      }
+    }
+  }
+  if (typeof canvas.requestSave === "function") canvas.requestSave();
+  pending.aligned = true;
+  if (pendingPasteAnchors.get(canvas) === pending) pendingPasteAnchors.delete(canvas);
+  return true;
+}
 if (typeof document !== "undefined") {
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "v") {
@@ -22918,6 +23590,64 @@ var CanvasPatcher = class extends Patcher {
       for (const uninstall of this.pendingInitUninstallers.values()) uninstall();
       this.pendingInitUninstallers.clear();
     });
+    const recordGlobalPointer = (e) => {
+      if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
+        lastClientPointerPos = { clientX: e.clientX, clientY: e.clientY };
+      }
+      for (const canvas of this.plugin.getCanvases()) {
+        if (canvas && canvas.wrapperEl && canvas.wrapperEl.contains(e.target) && typeof canvas.posFromEvt === "function") {
+          try {
+            const pos = canvas.posFromEvt(e);
+            if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) {
+              lastCanvasPointerPos.set(canvas, pos);
+            }
+          } catch (err) {
+          }
+        }
+      }
+    };
+    this.plugin.registerDomEvent(document, "pointermove", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "mousemove", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "pointerdown", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "contextmenu", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "paste", (e) => {
+      if (!this.plugin.settings.getSetting("anchorPastedCardTopLeft")) return;
+      const doc = e.target && e.target.ownerDocument ? e.target.ownerDocument : document;
+      const active = doc.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable || (typeof active.closest === "function" && active.closest(".cm-editor, .markdown-source-view")))) return;
+      if (e.target && typeof e.target.closest === "function" && e.target.closest(".cm-editor, .markdown-source-view, input, textarea")) return;
+      let targetCanvas = null;
+      for (const canvas of this.plugin.getCanvases()) {
+        if (!canvas || !canvas.wrapperEl) continue;
+        if (canvas.wrapperEl === active || canvas.wrapperEl.contains(active) || canvas.wrapperEl.contains(e.target)) {
+          targetCanvas = canvas;
+          break;
+        }
+      }
+      if (!targetCanvas || targetCanvas.readonly) return;
+      if (targetCanvas.selection && [...targetCanvas.selection].some((n) => n && n.isEditing)) return;
+      const ptr = getCanvasPointerPos(targetCanvas);
+      if (!ptr) return;
+      const pending = {
+        canvas: targetCanvas,
+        ptr: { x: ptr.x, y: ptr.y },
+        beforeIds: new Set(targetCanvas.nodes.keys()),
+        createdNodes: [],
+        time: Date.now(),
+        aligned: false
+      };
+      pendingPasteAnchors.set(targetCanvas, pending);
+      const tryFinalize = (attemptsLeft) => {
+        if (pending.aligned || pendingPasteAnchors.get(targetCanvas) !== pending) return;
+        if (finalizePasteAnchor(targetCanvas, pending, this.plugin)) return;
+        if (attemptsLeft > 0 && Date.now() - pending.time < 1500) {
+          window.setTimeout(() => tryFinalize(attemptsLeft - 1), 30);
+        } else if (pendingPasteAnchors.get(targetCanvas) === pending) {
+          pendingPasteAnchors.delete(targetCanvas);
+        }
+      };
+      window.setTimeout(() => tryFinalize(25), 0);
+    }, { capture: true });
     const loadedCanvasViewLeafs = this.plugin.app.workspace.getLeavesOfType("canvas").filter((leaf) => !leaf.isDeferred);
     if (loadedCanvasViewLeafs.length > 0) {
       console.debug(`Patching and reloading loaded canvas views (Count: ${loadedCanvasViewLeafs.length})`);
@@ -22930,15 +23660,19 @@ var CanvasPatcher = class extends Patcher {
   }
   patchCanvas(view) {
     const textPaste = /* @__PURE__ */ new WeakMap();
+    const pasteAnchorNodes = /* @__PURE__ */ new WeakMap();
     const that = this;
     if (view.canvas && view.canvas.wrapperEl) {
-      view.canvas.wrapperEl.addEventListener("pointermove", (e) => {
+      const recordPointerPos = (e) => {
         try {
           lastCanvasPointerPos.set(view.canvas, view.canvas.posFromEvt(e));
         } catch (err) {
         }
-      }, { passive: true });
+      };
+      view.canvas.wrapperEl.addEventListener("pointermove", recordPointerPos, { passive: true });
+      view.canvas.wrapperEl.addEventListener("contextmenu", recordPointerPos, { capture: true, passive: true });
       view.canvas.wrapperEl.addEventListener("pointerdown", (e) => {
+        recordPointerPos(e);
         if (e.button === 0) {
           view.canvas._ceLastClickClientPos = { x: e.clientX, y: e.clientY, time: Date.now() };
         }
@@ -23088,10 +23822,32 @@ var CanvasPatcher = class extends Patcher {
           headingPrefix = "#".repeat(Number(that.plugin.settings.getSetting("textCardHeadingLevel"))) + " ";
           args[0] = { ...options, text: headingPrefix };
         }
+        const activePending = pendingPasteAnchors.get(this);
+        const isAnchorPaste = Boolean(that.plugin.settings.getSetting("anchorPastedCardTopLeft") && (this.isPasting || (activePending && !activePending.aligned && Date.now() - activePending.time < 1500)));
+        const anchorPtr = isAnchorPaste ? ((activePending && activePending.ptr) || getCanvasPointerPos(this)) : void 0;
+        if (anchorPtr && args[0] && typeof args[0] === "object") {
+          var _w, _cfg;
+          const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+          const estW = (_w = args[0].size && args[0].size.width) != null ? _w : (_cfg = this.config && this.config.defaultTextNodeDimensions) == null ? void 0 : _cfg.width;
+          const target = computeTopRightAnchor(anchorPtr, estW, snapToGrid);
+          args[0] = { ...args[0], pos: target, position: "top-left" };
+        }
         const node = next.call(this, ...args);
-        if (this.isPasting && that.plugin.settings.getSetting("anchorPastedCardTopLeft")) {
-          const ptr = lastCanvasPointerPos.get(this);
-          if (ptr) node.setData({ ...node.getData(), x: ptr.x, y: ptr.y });
+        if (anchorPtr && node && typeof node.getData === "function") {
+          const d = node.getData();
+          const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+          const target = computeTopRightAnchor(anchorPtr, d.width, snapToGrid);
+          if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+            node.setData({ ...d, x: target.x, y: target.y });
+            if (typeof node.render === "function") node.render();
+          }
+          if (activePending) activePending.createdNodes.push(node);
+          const tracked = pasteAnchorNodes.get(this);
+          if (tracked) tracked.push({ node, ptr: anchorPtr });
+        }
+        const createdData = node && typeof node.getData === "function" ? node.getData() : null;
+        if (createdData && createdData.type === "text" && createdData.diagramLayout !== true && typeof createdData.firstLineIndent !== "boolean" && (options == null ? void 0 : options.firstLineIndent) === void 0) {
+          node.setData({ ...createdData, firstLineIndent: Boolean(that.plugin.settings.getSetting("defaultCardFirstLineIndent")) });
         }
         if (headingPrefix) that.placeCaretAt(node, headingPrefix.length);
         if (paste) void fitPastedTextCard(this, node, paste).catch((error) => console.warn("Canvas Enhance: Could not fit pasted text card", error));
@@ -23188,15 +23944,43 @@ var CanvasPatcher = class extends Patcher {
         }
         if (!plainPaste && !this.readonly && !event.defaultPrevented && clipboard && this.wrapperEl.ownerDocument.activeElement === this.wrapperEl && !clipboard.getData("obsidian/canvas") && (that.plugin.settings.getSetting("pastedTextFeatureEnabled") || that.plugin.settings.getSetting("pastedTextConvertRichText"))) textPaste.set(this, clipboard);
         else textPaste.delete(this);
+        const trackedAnchors = [];
+        const previousTracked = pasteAnchorNodes.get(this);
+        pasteAnchorNodes.set(this, trackedAnchors);
         this.isPasting = true;
+        const restore = () => {
+          const pending = pendingPasteAnchors.get(this);
+          if (pending && !pending.aligned) {
+            finalizePasteAnchor(this, pending, that.plugin);
+          } else if (trackedAnchors.length && that.plugin.settings.getSetting("anchorPastedCardTopLeft")) {
+            const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+            for (const { node, ptr } of trackedAnchors) {
+              if (!node || typeof node.getData !== "function") continue;
+              const d = node.getData();
+              const target = computeTopRightAnchor(ptr, d.width, snapToGrid);
+              if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+                node.setData({ ...d, x: target.x, y: target.y });
+                if (typeof node.render === "function") node.render();
+              }
+            }
+          }
+          this.isPasting = wasPasting != null ? wasPasting : false;
+          if (previousTracked) pasteAnchorNodes.set(this, previousTracked);
+          else pasteAnchorNodes.delete(this);
+          if (previousPaste) textPaste.set(this, previousPaste);
+          else textPaste.delete(this);
+        };
+        let isAsync = false;
         try {
           const pasteResult = next.call(this, event);
+          if (pasteResult && typeof pasteResult.then === "function") {
+            isAsync = true;
+            return pasteResult.finally(restore);
+          }
           if (plainPaste) return pasteResult;
           return pasteResult;
         } finally {
-          this.isPasting = wasPasting != null ? wasPasting : false;
-          if (previousPaste) textPaste.set(this, previousPaste);
-          else textPaste.delete(this);
+          if (!isAsync) restore();
         }
       }),
       getSelectionData: Patcher.OverrideExisting((next) => function(...args) {
@@ -23230,16 +24014,28 @@ var CanvasPatcher = class extends Patcher {
         return result;
       }),
       undo: Patcher.OverrideExisting((next) => function(...args) {
-        const result = next.call(this, ...args);
-        this.importData(this.getData(), true);
-        that.plugin.app.workspace.trigger("canvas-enhance:undo", this);
-        return result;
+        const prevApplying = Boolean(this._ceApplyingHistory);
+        this._ceApplyingHistory = true;
+        try {
+          const result = next.call(this, ...args);
+          this.importData(this.getData(), true);
+          that.plugin.app.workspace.trigger("canvas-enhance:undo", this);
+          return result;
+        } finally {
+          this._ceApplyingHistory = prevApplying;
+        }
       }),
       redo: Patcher.OverrideExisting((next) => function(...args) {
-        const result = next.call(this, ...args);
-        this.importData(this.getData(), true);
-        that.plugin.app.workspace.trigger("canvas-enhance:redo", this);
-        return result;
+        const prevApplying = Boolean(this._ceApplyingHistory);
+        this._ceApplyingHistory = true;
+        try {
+          const result = next.call(this, ...args);
+          this.importData(this.getData(), true);
+          that.plugin.app.workspace.trigger("canvas-enhance:redo", this);
+          return result;
+        } finally {
+          this._ceApplyingHistory = prevApplying;
+        }
       }),
       clear: Patcher.OverrideExisting((next) => function(...args) {
         this.isClearing = true;
@@ -23567,6 +24363,11 @@ var CanvasPatcher = class extends Patcher {
       ...typeof node.onResizePointerdown === "function" ? {
         onResizePointerdown: Patcher.OverrideExisting((next) => function(event, side) {
           var _a;
+          if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+            event && typeof event.preventDefault === "function" && event.preventDefault();
+            event && typeof event.stopPropagation === "function" && event.stopPropagation();
+            return;
+          }
           if (this.getData().type === "text" && !this.canvas.readonly && event.button === 0) {
             const scrolling = that.plugin.settings.getSetting("protectScrollableCardHeight") && cardHasVerticalOverflow(this);
             const minHeight = getCardSizeRules(this.canvas).minHeight;
@@ -23607,6 +24408,11 @@ var CanvasPatcher = class extends Patcher {
       } : {},
       ...typeof node.onResizeDblclick === "function" ? {
         onResizeDblclick: Patcher.OverrideExisting((next) => function(event, side) {
+          if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+            event && typeof event.preventDefault === "function" && event.preventDefault();
+            event && typeof event.stopPropagation === "function" && event.stopPropagation();
+            return;
+          }
           const data = this.getData();
           if (data.type !== "text") return next.call(this, event, side);
           event.preventDefault();
@@ -23621,7 +24427,7 @@ var CanvasPatcher = class extends Patcher {
             }
           } else if (side !== "bottom" && side !== "top") return;
           if (scrolling) enforceCardMinimumHeight(this);
-          else void fitTextCardHeight(this, { preserveScrolling: false }).catch((error) => console.warn("Could not fit card size", error));
+          else void fitTextCardHeight(this, { preserveScrolling: false, allowEditing: true }).catch((error) => console.warn("Could not fit card size", error));
         })
       } : {},
       setData: Patcher.OverrideExisting((next) => function(data, addHistory) {
@@ -23688,6 +24494,11 @@ var CanvasPatcher = class extends Patcher {
         return result;
       }),
       onConnectionPointerdown: Patcher.OverrideExisting((next) => function(e, side) {
+        if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+          e && typeof e.preventDefault === "function" && e.preventDefault();
+          e && typeof e.stopPropagation === "function" && e.stopPropagation();
+          return;
+        }
         let edgeAdded = false;
         const addEdgeEventRef = that.plugin.app.workspace.on("canvas-enhance:edge-added", (_canvas, edge) => {
           edgeAdded = true;
@@ -24623,7 +25434,7 @@ var NodeRatioCanvasExtension = class extends CanvasExtension {
     ));
   }
   onNodeMenu(menu3, node) {
-    if (!this.plugin.settings.getSetting("aspectRatioControlFeatureEnabled")) return;
+    if (!this.plugin.settings.getSetting("aspectRatioControlFeatureEnabled") || isTimelineManagedNode(node)) return;
     menu3.addItem((item) => {
       item.setTitle(t("menu.setAspectRatio")).setIcon("aspect-ratio").onClick(async () => {
         const NO_RATIO = t("aspectRatio.none");
@@ -24652,7 +25463,7 @@ var NodeRatioCanvasExtension = class extends CanvasExtension {
   }
   onNodeResized(_canvas, node) {
     const nodeData = node.getData();
-    if (!nodeData.ratio) return;
+    if (!nodeData.ratio || isTimelineManagedData(nodeData)) return;
     const nodeSize = {
       width: node.width,
       height: node.height
@@ -25089,7 +25900,8 @@ var CommandsCanvasExtension = class extends CanvasExtension {
           this.plugin,
           (canvas) => {
             var _a;
-            return !canvas.readonly && canvas.selection.size === 1 && ((_a = CanvasHelper.getSelectedNode(canvas)) == null ? void 0 : _a.getData().type) === "text";
+            const selected = CanvasHelper.getSelectedNode(canvas);
+            return !canvas.readonly && canvas.selection.size === 1 && ((_a = selected) == null ? void 0 : _a.getData().type) === "text" && !isTimelineManagedNode(selected);
           },
           (canvas) => this.cloneNode(canvas, direction2)
         )
@@ -25099,7 +25911,10 @@ var CommandsCanvasExtension = class extends CanvasExtension {
         name: () => t("cmd.expandNode", { direction: NAV_DIRECTION_LABELS[direction2] }),
         checkCallback: CanvasHelper.canvasCommand(
           this.plugin,
-          (canvas) => !canvas.readonly && canvas.selection.size === 1 && CanvasHelper.getSelectedNode(canvas) !== void 0,
+          (canvas) => {
+            const selected = CanvasHelper.getSelectedNode(canvas);
+            return !canvas.readonly && canvas.selection.size === 1 && selected !== void 0 && !isTimelineManagedNode(selected);
+          },
           (canvas) => this.expandNode(canvas, direction2)
         )
       });
@@ -25265,6 +26080,7 @@ var CommandsCanvasExtension = class extends CanvasExtension {
     const popupMenuEl = (_a = canvas == null ? void 0 : canvas.menu) == null ? void 0 : _a.menuEl;
     if (!popupMenuEl) return;
     const selectionNodeData = canvas.getSelectionData().nodes;
+    if (selectionNodeData.length === 1 && isTimelineAxisData(selectionNodeData[0])) return;
     if (this.plugin.settings.getSetting("edgeSelectionEnabled") && !canvas.readonly && selectionNodeData.length > 0) {
       const selectEdgeByDirection = this.plugin.settings.getSetting("selectEdgeByDirection");
       const menuDirectionSet = /* @__PURE__ */ new Set(["connected"]);
@@ -25882,6 +26698,7 @@ var BetterDefaultSettingsCanvasExtension = class extends CanvasExtension {
   enforceNodeGridAlignment(_canvas, node) {
     if (!this.plugin.settings.getSetting("alignNewNodesToGrid")) return;
     const nodeData = node.getData();
+    if (isTimelineManagedData(nodeData)) return;
     node.setData({
       ...nodeData,
       x: CanvasHelper.alignToGrid(nodeData.x),
@@ -25890,7 +26707,7 @@ var BetterDefaultSettingsCanvasExtension = class extends CanvasExtension {
   }
   applyDefaultNodeStyles(_canvas, node) {
     const nodeData = node.getData();
-    if (nodeData.type !== "text") return;
+    if (nodeData.type !== "text" || isTimelineAxisData(nodeData)) return;
     node.setData({
       ...nodeData,
       color: this.plugin.settings.getSetting("defaultTextNodeColor"),
@@ -26151,17 +26968,18 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
       checkCallback: CanvasHelper.canvasCommand(
         this.plugin,
         (canvas) => {
-          var _a;
-          return canvas.selection.size === 1 && ((_a = CanvasHelper.getSelectedNode(canvas)) == null ? void 0 : _a.getData().type) === "group";
+          const selected = CanvasHelper.getSelectedNode(canvas);
+          return canvas.selection.size === 1 && (selected == null ? void 0 : selected.getData().type) === "group" && !isTimelineSlotNode(selected);
         },
         (canvas) => {
           const node = CanvasHelper.getSelectedNode(canvas);
-          if (node) this.toggleCollapseGroup(canvas, node);
+          if (node && !isTimelineSlotNode(node)) this.toggleCollapseGroup(canvas, node);
         }
       )
     });
   }
   toggleCollapseGroup(canvas, node) {
+    if (isTimelineSlotNode(node)) return;
     const data = node.getData();
     this.setCollapsed(node.canvas, node, data.collapsed ? void 0 : true);
     canvas.markMoved(node);
@@ -26171,6 +26989,10 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     const groupNodeData = groupNode.getData();
     if (groupNodeData.type !== "group") return;
     (_a = groupNode.collapseEl) == null ? void 0 : _a.remove();
+    if (isTimelineSlotData(groupNodeData)) {
+      groupNode.collapseEl = void 0;
+      return;
+    }
     const collapseEl = activeDocument.createElement("div");
     collapseEl.className = "collapse-button";
     (0, import_obsidian47.setIcon)(collapseEl, groupNodeData.collapsed ? "plus-circle" : "minus-circle");
@@ -26191,6 +27013,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     }
   }
   setCollapsed(canvas, groupNode, collapsed) {
+    if (isTimelineSlotNode(groupNode)) return;
     groupNode.setData({ ...groupNode.getData(), collapsed });
     canvas.setData(canvas.getData());
     canvas.history.current--;
@@ -26200,7 +27023,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
   onNodeBBoxRequested(canvas, node, bbox) {
     var _a, _b;
     const nodeData = node.getData();
-    if (nodeData.type !== "group" || !nodeData.collapsed) return;
+    if (nodeData.type !== "group" || !nodeData.collapsed || isTimelineSlotData(nodeData)) return;
     const collapseElBBox = (_a = node.collapseEl) == null ? void 0 : _a.getBoundingClientRect();
     if (!collapseElBBox) return;
     const labelElBBox = (_b = node.labelEl) == null ? void 0 : _b.getBoundingClientRect();
@@ -26233,7 +27056,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     if (!((_a = data == null ? void 0 : data.nodes) == null ? void 0 : _a.some((nodeData) => nodeData.collapsed))) return;
     (_b = data == null ? void 0 : data.nodes) == null ? void 0 : _b.forEach((groupNodeData) => {
       var _a2, _b2, _c, _d;
-      if (!groupNodeData.collapsed) return;
+      if (!groupNodeData.collapsed || isTimelineSlotData(groupNodeData)) return;
       const groupNodeBBox = CanvasHelper.getBBox([groupNodeData]);
       const containedNodesData = data.nodes.filter(
         (nodeData) => nodeData.id !== groupNodeData.id && BBoxHelper.insideBBox(CanvasHelper.getBBox([nodeData]), groupNodeBBox, false)
@@ -27180,10 +28003,13 @@ function splitListLazyContinuations(html, doc) {
     container.innerHTML = parts[0];
     ensureList().appendChild(child);
     curList = null;
+    const baseAttr = child.getAttribute("data-line");
+    const baseRel = baseAttr !== null ? parseInt(baseAttr, 10) : NaN;
     for (let k = 1; k < parts.length; k++) {
       const p = doc.createElement("p");
       p.className = "ce-card-continuation";
       p.setAttribute("dir", "auto");
+      if (Number.isInteger(baseRel)) p.setAttribute("data-ce-rel-line", String(baseRel + k));
       p.innerHTML = parts[k] || "<br>";
       outNodes.push(p);
     }
@@ -27193,6 +28019,85 @@ function splitListLazyContinuations(html, doc) {
   for (const n of outNodes) wrap.appendChild(n);
   return wrap.innerHTML;
 }
+function computeCmListIndentPx(rawLine) {
+  if (typeof rawLine !== "string") return null;
+  const m = rawLine.match(/^([ \t]*)([-+*]|\d+[.)])[ \t]+/);
+  if (!m) return null;
+  const ws = m[1];
+  const marker = m[2];
+  let spaces = 0;
+  let tabs = 0;
+  for (let i = 0; i < ws.length; i++) {
+    if (ws[i] === "\t") tabs += 1;
+    else spaces += 1;
+  }
+  tabs += Math.floor(spaces / 4);
+  const remSpaces = spaces % 4;
+  const baseMarker = /^[-+*]$/.test(marker) ? 13 : 13 + Math.max(0, marker.length - 1) * 5;
+  return baseMarker + tabs * 26 + remSpaces * 2.5;
+}
+function syncListPreviewLayout(html, doc, sourceLines, baseLine) {
+  if (!doc) return html;
+  const tpl = doc.createElement("template");
+  tpl.innerHTML = html;
+  let modified = false;
+  const walkList = (listEl, parentIndent) => {
+    for (const child of Array.from(listEl.children)) {
+      if (child.tagName !== "LI") continue;
+      let nextParentIndent = parentIndent;
+      if (sourceLines && !child.classList.contains("task-list-item")) {
+        const lineAttr = child.getAttribute("data-line");
+        if (lineAttr !== null) {
+          const relLine = parseInt(lineAttr, 10);
+          if (Number.isInteger(relLine)) {
+            const target = computeCmListIndentPx(sourceLines[baseLine + relLine]);
+            if (target !== null) {
+              const delta = Math.max(0, target - parentIndent);
+              child.style.setProperty("--ce-li-indent", `${delta}px`);
+              child.setAttribute("data-ce-li-indent", "true");
+              nextParentIndent = parentIndent + delta;
+              modified = true;
+            }
+          }
+        }
+      }
+      for (const node of Array.from(child.childNodes)) {
+        if (node.nodeType !== 1) continue;
+        const tag = node.tagName;
+        if (tag === "UL" || tag === "OL") {
+          walkList(node, nextParentIndent);
+        } else if (tag === "BR") {
+          const hasAfter = Array.from(child.childNodes).slice(Array.from(child.childNodes).indexOf(node) + 1).some((n) => n.nodeType === 1 || (n.nodeType === 3 && n.data.trim().length > 0));
+          if (hasAfter) {
+            const spacer = doc.createElement("span");
+            spacer.className = "ce-card-list-br";
+            node.replaceWith(spacer);
+            modified = true;
+          }
+        } else if (tag === "P") {
+          const brs = Array.from(node.querySelectorAll("br"));
+          for (const br of brs) {
+            if (br.closest("pre, code")) continue;
+            const nextSib = br.nextSibling;
+            const hasAfter = nextSib && (nextSib.nodeType === 1 || (nextSib.nodeType === 3 && nextSib.data.trim().length > 0));
+            if (hasAfter) {
+              const spacer = doc.createElement("span");
+              spacer.className = "ce-card-list-br";
+              br.replaceWith(spacer);
+              modified = true;
+            }
+          }
+        }
+      }
+    }
+  };
+  for (const el of Array.from(tpl.content.children)) {
+    if (el.tagName === "UL" || el.tagName === "OL") {
+      walkList(el, 0);
+    }
+  }
+  return modified ? tpl.innerHTML : html;
+}
 function matchPreviewTableGaps(result, source, doc) {
   let changed = false;
   const sourceLines = typeof source === "string" ? source.split(/\r\n?|\n/) : null;
@@ -27200,13 +28105,14 @@ function matchPreviewTableGaps(result, source, doc) {
     let nextHtml = splitParagraphBrLines(section.html);
     if (doc && /^<(?:ul|ol)(?:\s|>)/i.test(nextHtml)) {
       nextHtml = splitListLazyContinuations(nextHtml, doc);
+      nextHtml = syncListPreviewLayout(nextHtml, doc, sourceLines, section.pos.start.line);
     }
     const previous = result.sections[index - 1];
     if (previous) {
       const blankLines = section.pos.start.line - previous.pos.end.line - 1;
       if (Number.isInteger(blankLines) && blankLines >= 1) {
         if (/^<table(?:\s|>)/.test(nextHtml) && /^<(?:p|table|h[1-6])(?:\s|>)/.test(previous.html)) {
-          const effectiveBlankLines = /^<p(?:\s|>)/.test(previous.html) ? blankLines - 1 : blankLines;
+          const effectiveBlankLines = /^<p(?:\s|>)/.test(previous.html) || blankLines >= 2 ? blankLines - 1 : blankLines;
           if (effectiveBlankLines >= 1) {
             nextHtml = nextHtml.replace("<table", `<table data-ce-table-gap-lines="${effectiveBlankLines}" style="--ce-table-gap-lines:${effectiveBlankLines};"`);
           }
@@ -27485,12 +28391,48 @@ function transformPreviewHtmlResult(result, doc, options) {
   });
   return changed ? { ...result, sections } : result;
 }
-function patchCardPreview(renderer, doc, stableSpacing) {
+function applyPreviewNoIndentLines(result, noIndentSet) {
+  if (!noIndentSet || !noIndentSet.size || !Array.isArray(result == null ? void 0 : result.sections)) return result;
+  let changed = false;
+  const sections = result.sections.map((section) => {
+    var _a;
+    if (!section || typeof section.html !== "string") return section;
+    const startLine = Number.isInteger((_a = section.pos) == null ? void 0 : _a.start && section.pos.start.line) ? section.pos.start.line : -1;
+    if (startLine < 0) return section;
+    let nextHtml = section.html;
+    let sectionChanged = false;
+    if (/^<p(\b|>)/i.test(nextHtml)) {
+      let idx = 0;
+      nextHtml = nextHtml.replace(/<p(\b[^>]*)>/gi, (match, attrs) => {
+        const lineNo = startLine + 1 + idx;
+        idx++;
+        if (!noIndentSet.has(lineNo) || /data-ce-no-indent=/i.test(attrs)) return match;
+        sectionChanged = true;
+        return "<p" + attrs + ' data-ce-no-indent="true">';
+      });
+    } else if (nextHtml.includes("ce-card-continuation")) {
+      nextHtml = nextHtml.replace(/<p(\b[^>]*\bce-card-continuation\b[^>]*)>/gi, (match, attrs) => {
+        const relMatch = attrs.match(/\bdata-ce-rel-line="(\d+)"/i);
+        if (!relMatch || /data-ce-no-indent=/i.test(attrs)) return match;
+        const lineNo = startLine + 1 + parseInt(relMatch[1], 10);
+        if (!noIndentSet.has(lineNo)) return match;
+        sectionChanged = true;
+        return "<p" + attrs + ' data-ce-no-indent="true">';
+      });
+    }
+    if (!sectionChanged) return section;
+    changed = true;
+    return { ...section, html: nextHtml };
+  });
+  return changed ? { ...result, sections } : result;
+}
+function patchCardPreview(renderer, doc, stableSpacing, noIndentSet) {
   var _a;
   let changed = false;
   const unpatch = around(renderer, {
     parseFinish: (next) => function(source, result) {
-      const layout = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
+      const base = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
+      const layout = applyPreviewNoIndentLines(base, noIndentSet);
       const preview = transformPreviewHtmlResult(layout, doc, {
         normalizeLinks: stableSpacing,
         punctuationBreaks: stableSpacing,
@@ -27500,7 +28442,7 @@ function patchCardPreview(renderer, doc, stableSpacing) {
       next.call(this, source, preview);
     }
   });
-  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|") || /[*_\x60~\]]/.test(renderer.text)))
+  if ((noIndentSet == null ? void 0 : noIndentSet.size) || ((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|") || /[*_\x60~\]]/.test(renderer.text)))
     renderer.rerender(false);
   return (rerender) => {
     unpatch();
@@ -27762,6 +28704,126 @@ var defaultCardEditor = [cardSelectionCopy];
 var stableCardEditor = [cardSelectionCopy, preserveCardStartSpacing];
 var inactiveCardEditor = [];
 var editorSpacing = new import_state4.Compartment();
+var editorFirstLineIndent = new import_state4.Compartment();
+var indentNodeByView = /* @__PURE__ */ new WeakMap();
+var setFirstLineIndentConfig = import_state4.StateEffect.define();
+function normalizeNoIndentLines(value, maxLines) {
+  if (!Array.isArray(value) || !value.length) return [];
+  const set = /* @__PURE__ */ new Set();
+  for (const item of value) {
+    if (Number.isInteger(item) && item >= 1 && (maxLines === void 0 || item <= maxLines)) set.add(item);
+  }
+  return [...set].sort((a, b) => a - b);
+}
+function sameNumberList(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+function sameLineSet(set, list) {
+  if (set.size !== list.length) return false;
+  for (const n of list) if (!set.has(n)) return false;
+  return true;
+}
+function persistNodeNoIndentLines(node, lines) {
+  if (!node || !node.canvas || node.canvas.readonly) return;
+  const data = node.getData();
+  if (!data || data.type !== "text") return;
+  const normalized = normalizeNoIndentLines(lines);
+  const current = normalizeNoIndentLines(data.noIndentLines);
+  if (sameNumberList(normalized, current)) return;
+  const nextData = { ...data };
+  if (normalized.length) nextData.noIndentLines = normalized;
+  else delete nextData.noIndentLines;
+  node.setData(nextData);
+  node.canvas.requestSave();
+}
+function remapNoIndentLines(oldSet, tr) {
+  if (!oldSet.size) return oldSet;
+  const ranges = [];
+  tr.changes.iterChangedRanges((fromA, toA) => {
+    ranges.push([fromA, toA]);
+  });
+  if (!ranges.length) return oldSet;
+  const next = /* @__PURE__ */ new Set();
+  const oldDoc = tr.startState.doc;
+  const newDoc = tr.newDoc;
+  for (const ln of oldSet) {
+    if (ln < 1 || ln > oldDoc.lines) continue;
+    const line = oldDoc.line(ln);
+    let dropped = false;
+    for (const [fromA, toA] of ranges) {
+      if ((fromA < line.from && toA >= line.from) || toA > line.to && fromA <= line.to) {
+        dropped = true;
+        break;
+      }
+    }
+    if (dropped) continue;
+    const assoc = line.from === line.to ? -1 : 1;
+    const mapped = tr.changes.mapPos(line.from, assoc);
+    const newLineNo = newDoc.lineAt(Math.min(mapped, newDoc.length)).number;
+    if (newLineNo >= 1 && newLineNo <= newDoc.lines) next.add(newLineNo);
+  }
+  return next;
+}
+function noIndentDecorations(doc, state) {
+  if (!state.enabled || !state.noIndentLines.size) return import_view5.Decoration.none;
+  const valid = [...state.noIndentLines].filter((n) => n >= 1 && n <= doc.lines).sort((a, b) => a - b);
+  if (!valid.length) return import_view5.Decoration.none;
+  return import_view5.Decoration.set(valid.map((n) => import_view5.Decoration.line({ class: "ce-line-no-indent" }).range(doc.line(n).from)));
+}
+var firstLineIndentField = import_state4.StateField.define({
+  create: () => ({ enabled: false, noIndentLines: /* @__PURE__ */ new Set() }),
+  update(value, tr) {
+    let next = value;
+    for (const effect of tr.effects) {
+      if (effect.is(setFirstLineIndentConfig)) {
+        next = { enabled: Boolean(effect.value.enabled), noIndentLines: new Set(effect.value.noIndentLines) };
+      }
+    }
+    if (tr.docChanged && next.noIndentLines.size > 0) {
+      const remapped = remapNoIndentLines(next.noIndentLines, tr);
+      if (remapped !== next.noIndentLines) next = { enabled: next.enabled, noIndentLines: remapped };
+    }
+    return next;
+  }
+});
+var firstLineIndentDecorations = import_view5.EditorView.decorations.compute([firstLineIndentField, "doc"], (state) => {
+  return noIndentDecorations(state.doc, state.field(firstLineIndentField));
+});
+function isLineExcludedFromIndent(view, line) {
+  var _a;
+  const dom = view.domAtPos(line.from);
+  const el = dom.node.nodeType === 1 ? dom.node : dom.node.parentElement;
+  const lineEl = (_a = el == null ? void 0 : el.closest) == null ? void 0 : _a.call(el, ".cm-line");
+  if (!lineEl) return false;
+  if (lineEl.closest(".cm-table-widget")) return true;
+  return lineEl.matches(".HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock, .HyperMD-hr, .HyperMD-table-row");
+}
+function handleFirstLineIndentBackspace(view) {
+  if (view.state.readOnly) return false;
+  const field = view.state.field(firstLineIndentField, false);
+  if (!field || !field.enabled) return false;
+  const sel = view.state.selection;
+  if (sel.ranges.length !== 1 || !sel.main.empty) return false;
+  const pos = sel.main.head;
+  const line = view.state.doc.lineAt(pos);
+  if (pos !== line.from) return false;
+  if (field.noIndentLines.has(line.number)) return false;
+  if (isLineExcludedFromIndent(view, line)) return false;
+  const next = new Set(field.noIndentLines);
+  next.add(line.number);
+  view.dispatch({ effects: setFirstLineIndentConfig.of({ enabled: true, noIndentLines: next }) });
+  const node = indentNodeByView.get(view);
+  if (node) persistNodeNoIndentLines(node, [...next]);
+  return true;
+}
+var firstLineIndentExtension = [
+  firstLineIndentField,
+  firstLineIndentDecorations,
+  import_state4.Prec.highest(import_view5.keymap.of([{ key: "Backspace", run: handleFirstLineIndentBackspace }]))
+];
+var inactiveFirstLineIndent = [];
 var editorSelector = "iframe.embed-iframe.is-controlled";
 var bodyTypographyProperties = ["--ce-card-font", "--ce-card-font-size", "--ce-card-line-height"];
 var maximumCanvasZoom = Math.log2(TABLE_BORDER_ZOOM_RANGE.max / 100);
@@ -27833,6 +28895,7 @@ var frameTypography = `
     }
 
     .cm-content > .cm-line.HyperMD-table-row:has(+ .cm-table-widget:not(.is-loading)),
+    .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
     .cm-content > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)),
     .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-hr, .HyperMD-codeblock, .HyperMD-list-line) + .cm-line:not(.cm-active, .HyperMD-table-row):has(> br:only-child):has(+ .cm-table-widget:not(.is-loading)) {
       height: 0 !important;
@@ -27845,7 +28908,7 @@ var frameTypography = `
 
     .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading),
     .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading),
-    .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) {
+    .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget:not(.is-loading) {
       padding-block-start: 0;
 
       .table-col-drag-handle {
@@ -27912,6 +28975,44 @@ var tableCellTypography = `
       letter-spacing: inherit;
       white-space: inherit !important;
     }
+  }
+`;
+var compactFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe {
+    --line-height-normal: 1.35;
+    --ce-card-gap: 0.35lh;
+    --ce-card-blank-mult: 1.35;
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content {
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+    padding-bottom: 0.35lh;
+  }
+`;
+var tightFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe {
+    --line-height-normal: 1.28;
+    --ce-card-gap: 0.25lh;
+    --ce-card-blank-mult: 1.25;
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content {
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+    padding-bottom: 0.25lh;
+  }
+`;
+var firstLineIndentFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock, .HyperMD-hr, .HyperMD-table-row) {
+    text-indent: 2em;
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-line-no-indent,
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)) {
+    text-indent: 0 !important;
   }
 `;
 var oneNoteFrameTypography = `
@@ -28042,7 +29143,15 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       this.syncNode(node, sessions);
       syncTableBorders(node);
       const data = node.getData();
-      if (node.nodeEl) node.nodeEl.classList.toggle("ce-card-diagram-layout", data.type === "text" && data.diagramLayout === true);
+      const isDiagram = data.type === "text" && data.diagramLayout === true;
+      if (isDiagram && !node.canvas.readonly && typeof data.text === "string" && /^[ \t]+<span\b[^>]*data-min-director="1"[^>]*>/m.test(data.text)) {
+        const fixedText = data.text.replace(/^([ \t]+)(<span\b[^>]*data-min-director="1"[^>]*>)/gm, "$2$1");
+        if (fixedText !== data.text) node.setData({ ...data, text: fixedText });
+      }
+      if (node.nodeEl) {
+        node.nodeEl.classList.toggle("ce-card-diagram-layout", isDiagram);
+        node.nodeEl.classList.toggle("ce-card-first-line-indent", data.type === "text" && !isDiagram && data.firstLineIndent === true);
+      }
       const renderer = data.type === "text" ? getCardPreviewRenderer(node) : void 0;
       if (renderer && "text" in data && typeof data.text === "string") {
         const leading = (_a = /^(?:[^\S\r\n]*\r?\n)+/.exec(data.text)) == null ? void 0 : _a[0];
@@ -28051,12 +29160,14 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         node.contentEl.classList.toggle("ce-card-has-leading-blanks", count > 1);
       }
       const stable = this.plugin.settings.getSetting("stableCardSpacingEnabled");
+      const noIndentList = data.type === "text" && !isDiagram && data.firstLineIndent === true ? normalizeNoIndentLines(data.noIndentLines) : [];
+      const noIndentKey = noIndentList.join(",");
       const previous = previews.get(node);
-      if ((previous == null ? void 0 : previous.renderer) === renderer && (previous == null ? void 0 : previous.stable) === stable) return;
+      if ((previous == null ? void 0 : previous.renderer) === renderer && (previous == null ? void 0 : previous.stable) === stable && (previous == null ? void 0 : previous.noIndentKey) === noIndentKey) return;
       releasePreview(node, !renderer || (previous == null ? void 0 : previous.renderer) === renderer);
       if (renderer) {
-        const dispose = patchCardPreview(renderer, node.contentEl.ownerDocument, stable);
-        previews.set(node, { renderer, stable, dispose });
+        const dispose = patchCardPreview(renderer, node.contentEl.ownerDocument, stable, new Set(noIndentList));
+        previews.set(node, { renderer, stable, noIndentKey, dispose });
       }
     };
     const refresh = () => {
@@ -28085,10 +29196,47 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       for (const n of textNodes) {
         const d = n.getData();
         const nextData = { ...d };
-        if (enable) nextData.diagramLayout = true;
-        else delete nextData.diagramLayout;
+        if (enable) {
+          nextData.diagramLayout = true;
+          if (typeof nextData.text === "string") {
+            let cleaned = nextData.text.replace(/^([ \t]+)(<span\b[^>]*data-min-director="1"[^>]*>)/gm, "$2$1");
+            cleaned = cleaned.replace(/<span\b([^>]*data-min-director="1"[^>]*)style="([^"]*)"([^>]*)>/gi, (full, pre, styleStr, post) => {
+              const kept = styleStr.split(";").map((s) => s.trim()).filter((s) => s && !/^font-family\s*:/i.test(s));
+              if (!kept.length) return "<span" + pre + 'data-ce-strip-empty="1"' + post + ">";
+              return "<span" + pre + 'style="' + kept.join(";") + '"' + post + ">";
+            }).replace(/<span\b[^>]*data-ce-strip-empty="1"[^>]*>([\s\S]*?)<\/span>/gi, "$1");
+            nextData.text = cleaned;
+          }
+        } else delete nextData.diagramLayout;
         n.setData(nextData);
         if (n.nodeEl) n.nodeEl.classList.toggle("ce-card-diagram-layout", enable);
+        sync(n);
+        const editor = cardEditor(n);
+        if (editor) {
+          calibratedEditorDocs.delete(editor);
+          fitCardEditorHeight(n, editor, Infinity, false);
+        } else {
+          void fitTextCardHeight(n, { save: false, preserveScrolling: false });
+        }
+      }
+      canvas.requestSave();
+    };
+    const toggleFirstLineIndent = (nodes) => {
+      const textNodes = nodes.filter((n) => {
+        if (!n) return false;
+        const d = n.getData();
+        return d.type === "text" && d.diagramLayout !== true;
+      });
+      if (!textNodes.length) return;
+      const canvas = textNodes[0].canvas;
+      if (!canvas || canvas.readonly) return;
+      const enable = !textNodes.every((n) => n.getData().firstLineIndent === true);
+      for (const n of textNodes) {
+        const d = n.getData();
+        const nextData = { ...d, firstLineIndent: enable };
+        delete nextData.noIndentLines;
+        n.setData(nextData);
+        if (n.nodeEl) n.nodeEl.classList.toggle("ce-card-first-line-indent", enable);
         sync(n);
         const editor = cardEditor(n);
         if (editor) {
@@ -28104,6 +29252,10 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       if (!node || node.canvas.readonly || node.getData().type !== "text") return;
       const enabled = node.getData().diagramLayout === true;
       menu3.addItem((item) => item.setTitle(enabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout([node])));
+      if (!enabled) {
+        const indentEnabled = node.getData().firstLineIndent === true;
+        menu3.addItem((item) => item.setTitle(indentEnabled ? "\u53D6\u6D88\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09" : "\u542F\u7528\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09").setIcon("indent").onClick(() => toggleFirstLineIndent([node])));
+      }
     }));
     this.plugin.registerEvent(workspace.on("canvas:selection-menu", (menu3, canvas) => {
       if (!canvas || canvas.readonly) return;
@@ -28111,6 +29263,11 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       if (textNodes.length < 2) return;
       const allEnabled = textNodes.every((n) => n.getData().diagramLayout === true);
       menu3.addItem((item) => item.setTitle(allEnabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout(textNodes)));
+      const normalNodes = textNodes.filter((n) => n.getData().diagramLayout !== true);
+      if (normalNodes.length > 0) {
+        const allIndented = normalNodes.every((n) => n.getData().firstLineIndent === true);
+        menu3.addItem((item) => item.setTitle(allIndented ? "\u53D6\u6D88\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09" : "\u542F\u7528\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09").setIcon("indent").onClick(() => toggleFirstLineIndent(normalNodes)));
+      }
     }));
     this.plugin.registerEvent(workspace.on("editor-menu", (menu3, _editor, info) => {
       var _a;
@@ -28130,6 +29287,10 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         var _a;
         const editor = update.view;
         if (node.getData().type !== "text" || !isLiveTextEditor(node, editor)) return;
+        const indentState = update.state.field(firstLineIndentField, false);
+        if (indentState && indentState.enabled) {
+          persistNodeNoIndentLines(node, [...indentState.noIndentLines]);
+        }
         let session = sizingSessions.get(node);
         if (!session) {
           session = { scrolling: cardHasVerticalOverflow(node), original: update.startState.doc };
@@ -28178,7 +29339,9 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       syncTableBorders(node);
       if (node && node.nodeEl) {
         const d = node.getData();
-        node.nodeEl.classList.toggle("ce-card-diagram-layout", ((_a = d == null ? void 0 : d.type) === "text") && d.diagramLayout === true);
+        const isDiagram = ((_a = d == null ? void 0 : d.type) === "text") && d.diagramLayout === true;
+        node.nodeEl.classList.toggle("ce-card-diagram-layout", isDiagram);
+        node.nodeEl.classList.toggle("ce-card-first-line-indent", ((_a = d == null ? void 0 : d.type) === "text") && !isDiagram && d.firstLineIndent === true);
       }
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", (_canvas, node, editing) => {
@@ -28252,8 +29415,11 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       for (const node of tableBorders.keys()) releaseTableBorders(node);
       for (const node of previews.keys()) releasePreview(node, true);
       for (const node of sessions.keys()) this.stopEditing(node, sessions);
-      for (const canvas of this.plugin.getCanvases())
-        for (const node of canvas.nodes.values()) (_a = node.nodeEl) == null ? void 0 : _a.classList.remove("ce-card-stable-spacing", "ce-card-text", "ce-card-onenote");
+      for (const canvas of this.plugin.getCanvases()) {
+        var _b;
+        (_b = canvas.wrapperEl) == null ? void 0 : _b.classList.remove("ce-compact-active", "ce-tight-active", "ce-onenote-active");
+        for (const node of canvas.nodes.values()) (_a = node.nodeEl) == null ? void 0 : _a.classList.remove("ce-card-stable-spacing", "ce-card-text", "ce-card-onenote", "ce-card-compact", "ce-card-tight", "ce-card-first-line-indent");
+      }
     });
     this.plugin.app.workspace.onLayoutReady(refresh);
   }
@@ -28265,11 +29431,18 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     if (!textCard && !markdownCard) return;
     if (textCard) {
       const oneNoteOn = this.plugin.settings.getSetting("oneNoteCardTypographyEnabled");
+      const preset = this.plugin.settings.getSetting("cardTypographyPreset");
+      const compactOn = preset === "compact";
+      const tightOn = preset === "tight";
       node.nodeEl.classList.add("ce-card-text");
       node.nodeEl.classList.toggle("ce-card-stable-spacing", this.plugin.settings.getSetting("stableCardSpacingEnabled"));
       node.nodeEl.classList.toggle("ce-card-onenote", oneNoteOn);
+      node.nodeEl.classList.toggle("ce-card-compact", compactOn);
+      node.nodeEl.classList.toggle("ce-card-tight", tightOn);
       if (node.canvas && node.canvas.wrapperEl) {
         node.canvas.wrapperEl.classList.toggle("ce-onenote-active", oneNoteOn);
+        node.canvas.wrapperEl.classList.toggle("ce-compact-active", compactOn);
+        node.canvas.wrapperEl.classList.toggle("ce-tight-active", tightOn);
       }
     }
     if (!node.isEditing && !persistentCardEditors.has(node)) {
@@ -28290,7 +29463,31 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     if (!session) return;
     sessions.delete(node);
     session.dispose();
-    if (node.getData().type === "text") this.syncEditorSpacing(node);
+    if (node.getData().type === "text") {
+      this.syncEditorSpacing(node);
+      this.syncEditorFirstLineIndent(node);
+    }
+  }
+  syncEditorFirstLineIndent(node, enabled, noIndentLines) {
+    var _a, _b, _c;
+    const view = (_c = persistentCardEditors.get(node)) != null ? _c : (_b = (_a = node.child) == null ? void 0 : _a.editMode) == null ? void 0 : _b.cm;
+    if (!(view == null ? void 0 : view.state)) return;
+    const current = editorFirstLineIndent.get(view.state);
+    if (enabled === void 0) {
+      indentNodeByView.delete(view);
+      if (current === void 0 || current === inactiveFirstLineIndent) return;
+      view.dispatch({ effects: editorFirstLineIndent.reconfigure(inactiveFirstLineIndent) });
+      return;
+    }
+    indentNodeByView.set(view, node);
+    const list = enabled ? normalizeNoIndentLines(noIndentLines, view.state.doc.lines) : [];
+    const ext = enabled ? firstLineIndentExtension : inactiveFirstLineIndent;
+    if (current === void 0) view.dispatch({ effects: import_state4.StateEffect.appendConfig.of(editorFirstLineIndent.of(ext)) });
+    else if (current !== ext) view.dispatch({ effects: editorFirstLineIndent.reconfigure(ext) });
+    const field = view.state.field(firstLineIndentField, false);
+    if (enabled && (!field || field.enabled !== enabled || !sameLineSet(field.noIndentLines, list))) {
+      view.dispatch({ effects: setFirstLineIndentConfig.of({ enabled, noIndentLines: new Set(list) }) });
+    }
   }
   syncEditorSpacing(node, stable) {
     var _a, _b, _c;
@@ -28363,12 +29560,19 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       const stable = this.plugin.settings.getSetting("stableCardSpacingEnabled");
       const smooth = this.plugin.settings.getSetting("smoothCardEditingEnabled");
       const oneNote = this.plugin.settings.getSetting("oneNoteCardTypographyEnabled");
+      const preset = this.plugin.settings.getSetting("cardTypographyPreset");
+      const nodeData = node.getData();
+      const firstLineIndent = textCard && nodeData.diagramLayout !== true && nodeData.firstLineIndent === true;
       const font = cardFontStack(this.plugin.settings.getSetting("defaultCardLatinFont"), this.plugin.settings.getSetting("defaultCardChineseFont"));
-      const typography = String(stable) + ":" + String(oneNote) + ":" + font;
+      const typography = String(stable) + ":" + String(oneNote) + ":" + String(preset) + ":" + String(firstLineIndent) + ":" + font;
       const typographyChanged = textCard && typography !== appliedTypography;
       if (typographyChanged) {
         body = stable ? previewBodyTypography(node, win) : [];
-        if (stable) body[0] = font;
+        if (stable) {
+          body[0] = font;
+          if (preset === "tight") body[2] = "1.28";
+          else if (preset === "compact") body[2] = "1.35";
+        }
         bodyTypographyProperties.forEach((property, i) => {
           var _a, _b;
           if (body[i]) (_a = node.contentEl.style) == null ? void 0 : _a.setProperty(property, body[i]);
@@ -28378,6 +29582,7 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       }
       if (textCard) {
         this.syncEditorSpacing(node, stable);
+        this.syncEditorFirstLineIndent(node, firstLineIndent, nodeData.noIndentLines);
         node.nodeEl.classList.toggle("ce-card-smooth-editing", smooth);
       }
       const current = node.contentEl.querySelector(editorSelector);
@@ -28405,7 +29610,8 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         const spacing = stable ? ":root {" + values + "}" + frameTypography : "";
         const defaultFont = `.markdown-source-view.mod-inside-iframe { --font-text: ${font}; --font-editor: var(--font-text); }
           .markdown-source-view.mod-inside-iframe .cm-content { font-family: var(--font-text); }`;
-        stylesheet.textContent = defaultFont + spacing + (oneNote ? oneNoteFrameTypography : "") + tableCellTypography + tableAddColumnControl;
+        const framePresetCss = preset === "tight" ? tightFrameTypography : preset === "compact" ? compactFrameTypography : "";
+        stylesheet.textContent = defaultFont + spacing + framePresetCss + (firstLineIndent ? firstLineIndentFrameTypography : "") + (oneNote ? oneNoteFrameTypography : "") + tableCellTypography + tableAddColumnControl;
       }
       if (!smooth || handoffComplete) return;
       if (!deadline) deadline = win.performance.now() + 750;
@@ -28802,7 +30008,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         return editableZoom() && (!overviewOn || 2 ** canvas.zoom >= cmThreshold);
       };
       const visibleCanvas = () => canvas.canvasEl.isConnected && canvas.wrapperEl.getClientRects().length > 0;
-      const hasTextCard = (node) => canvas.nodes.get(node.id) === node && node.getData().type === "text";
+      const hasTextCard = (node) => canvas.nodes.get(node.id) === node && node.getData().type === "text" && !isTimelineManagedNode(node);
       const isMountable = (node) => {
         const card = node;
         return typeof card.alwaysKeepLoaded === "boolean" && typeof card.mountContent === "function" && typeof card.detach === "function";
@@ -28810,6 +30016,11 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       const syncPlaceholder = (node) => {
         var _a2;
         if (!node || !node.nodeEl) return;
+        if (isTimelineManagedNode(node)) {
+          node.nodeEl.classList.remove("ce-has-text-placeholder", directCardClass);
+          node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          return;
+        }
         const text = (_a2 = node.getData().text) != null ? _a2 : "";
         if (!text.trim()) {
           node.nodeEl.classList.remove("ce-has-text-placeholder");
@@ -28817,12 +30028,17 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
           return;
         }
         const availW = Math.max(80, (Number.isFinite(node.width) ? node.width : 300) - 32);
+        const isTight = node.nodeEl.classList.contains("ce-card-tight");
+        const isCompact = !isTight && node.nodeEl.classList.contains("ce-card-compact");
+        const blankMult = isTight ? 1.25 : isCompact ? 1.35 : 1.45;
+        const paraGap = isTight ? 0.25 : isCompact ? 0.35 : 0.45;
+        const unitPx = isTight ? 18.8 : isCompact ? 19.8 : 22;
         const lines = text.split(/\r\n?|\n/);
         let totalUnits = 0;
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i];
           if (!line.trim()) {
-            totalUnits += 1.45;
+            totalUnits += blankMult;
             continue;
           }
           let linePx = 0;
@@ -28830,14 +30046,21 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
             linePx += line.charCodeAt(c) > 255 ? 14.7 : 7.8;
           }
           const wrapped = Math.max(1, Math.ceil(linePx / availW));
-          totalUnits += wrapped + (i < lines.length - 1 ? 0.45 : 0);
+          totalUnits += wrapped + (i < lines.length - 1 ? paraGap : 0);
         }
         const maxH = Math.max(22, (Number.isFinite(node.height) ? node.height : 300) - 32);
-        const estH = Math.min(maxH, Math.max(22, Math.round(totalUnits * 22)));
+        const estH = Math.min(maxH, Math.max(22, Math.round(totalUnits * unitPx)));
         node.nodeEl.classList.add("ce-has-text-placeholder");
         node.nodeEl.style.setProperty("--ce-placeholder-h", `${estH}px`);
       };
       const markDirectCard = (node) => {
+        if (isTimelineManagedNode(node)) {
+          if (node.nodeEl) {
+            node.nodeEl.classList.remove(directCardClass, "ce-has-text-placeholder");
+            node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          }
+          return;
+        }
         if (isMountable(node) && hasTextCard(node) && (!node.child || unsupportedHosts.get(node) !== node.child)) {
           node.nodeEl.classList.add(directCardClass);
           if (placeholderEnabled()) syncPlaceholder(node);
@@ -28884,6 +30107,13 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         previewObserver.unobserve(node.nodeEl);
         session == null ? void 0 : session.dispose();
         unpin(node);
+        if (isTimelineManagedNode(node)) {
+          if (node.nodeEl) {
+            node.nodeEl.classList.remove(directCardClass, "ce-has-text-placeholder");
+            node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          }
+          return;
+        }
         if (placeholderEnabled() && hasTextCard(node)) syncPlaceholder(node);
       };
       const mount = (node, keepLoaded) => {
@@ -29144,6 +30374,10 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       var _a;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.rendered(node);
     }));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", (canvas, node) => {
+      var _a;
+      if (isTimelineManagedNode(node)) (_a = canvases.get(canvas)) == null ? void 0 : _a.remove(node);
+    }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => {
       var _a;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.noteViewportActivity();
@@ -29205,6 +30439,7 @@ function isUnmodified(event) {
   return !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
 }
 function isTextCard(node) {
+  if (isTimelineManagedNode(node)) return false;
   const data = node.getData();
   return data.type === "text" || data.type === "file" && /\.md$/i.test(data.file);
 }
@@ -29225,7 +30460,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     const rememberNode = (node, refreshCorner = false) => {
       if (!node.nodeEl) return;
       nodesByElement.set(node.nodeEl, node);
-      if (node.getData().type === "group" || !node.onPointerdown) return;
+      if (node.getData().type === "group" || isTimelineManagedNode(node) || !node.onPointerdown) {
+        node.nodeEl.classList.remove("ce-has-move-handle");
+        const existingGrip = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
+        if (existingGrip) existingGrip.remove();
+        return;
+      }
       let grip = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
       if (!grip) {
         grip = node.nodeEl.createSpan({ cls: "ce-card-move-handle", attr: { title: t("canvas.cardMoveHandle") } });
@@ -29271,6 +30511,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       "canvas-enhance:node-rendered",
       (_canvas, node) => rememberNode(node)
     ));
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-changed",
+      (_canvas, node) => {
+        if (isTimelineManagedNode(node)) rememberNode(node);
+      }
+    ));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:settings-changed", sync));
     this.plugin.registerEvent(workspace.on("layout-change", sync));
@@ -29291,7 +30537,21 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     let press;
     let gripPress;
     let lastGripClick;
+    let lastGripClickTime = 0;
     let doubleGripClick;
+    let lastGripFitNode;
+    let lastGripFitTime = 0;
+    const fitCardOnGrip = (node) => {
+      if (!this.plugin.settings.getSetting("fitCardHeightOnGripClick")) return;
+      const now = Date.now();
+      if (lastGripFitNode === node && now - lastGripFitTime < 400) return;
+      lastGripFitNode = node;
+      lastGripFitTime = now;
+      void fitTextCardHeight(node, {
+        preserveScrolling: this.plugin.settings.getSetting("protectScrollableCardHeight"),
+        allowEditing: true
+      }).catch((error) => console.warn("Could not fit card height", error));
+    };
     let blockedDrag;
     let marquee;
     let locked = false;
@@ -29318,12 +30578,18 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       if (node && node.canvas === canvas && canvas.nodes.get(node.id) === node) return node;
     };
     const gripAt = (event, target) => {
-      var _a;
       const grip = target == null ? void 0 : target.closest(".ce-card-move-handle");
       if (grip) return grip;
-      if (!(target == null ? void 0 : target.closest(".canvas-node-resizer"))) return;
-      const surface = wrapper.ownerDocument.elementsFromPoint(event.clientX, event.clientY).find((element) => element.closest(".canvas-node"));
-      return (_a = surface == null ? void 0 : surface.closest(".ce-card-move-handle")) != null ? _a : void 0;
+      const docAt = wrapper.ownerDocument;
+      if (typeof docAt.elementsFromPoint === "function" && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
+        const stack = docAt.elementsFromPoint(event.clientX, event.clientY);
+        for (const el of stack) {
+          const hitGrip = el == null ? void 0 : el.closest(".ce-card-move-handle");
+          if (hitGrip) return hitGrip;
+          if (el && el.closest(".canvas-node") && !el.closest(".canvas-node-resizer")) break;
+        }
+      }
+      return void 0;
     };
     let hoveredResizer;
     let coveredGrip;
@@ -29389,9 +30655,18 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       const boxes = nodes.map((node) => node.getBBox());
       return x >= Math.min(...boxes.map((box) => box.minX)) && x <= Math.max(...boxes.map((box) => box.maxX)) && y >= Math.min(...boxes.map((box) => box.minY)) && y <= Math.max(...boxes.map((box) => box.maxY));
     };
-    const onSelectionBackground = (target) => target === wrapper || (target == null ? void 0 : target.closest(".canvas-selection")) != null;
+    const onSelectionBackground = (target) => target === wrapper || (target == null ? void 0 : target.closest(".canvas-selection, .canvas-background")) != null;
     const doc = wrapper.ownerDocument;
     let ctrlSelectPending = false;
+    let altDrag;
+    let altDragBlockClick = false;
+    const createAltDuplicateId = () => {
+      let id = "";
+      do {
+        id = Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+      } while (canvas.nodes.has(id));
+      return id;
+    };
     doc.addEventListener("pointerdown", (event) => {
       if (locked && !wrapper.contains(event.target)) moveMode(false);
     }, { signal, capture: true });
@@ -29403,14 +30678,71 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
         event.stopPropagation();
       }
     }, { signal, capture: true });
+    doc.addEventListener("pointermove", (event) => {
+      if (!altDrag || altDrag.pointer !== event.pointerId) return;
+      if (!altDrag.cloned) {
+        if (!moved(event, altDrag)) return;
+        const clonedData = [];
+        const origins = [];
+        for (const srcNode of altDrag.sourceNodes) {
+          if (srcNode.isEditing) srcNode.setIsEditing(false);
+          const copy = JSON.parse(JSON.stringify(srcNode.getData()));
+          copy.id = createAltDuplicateId();
+          clonedData.push(copy);
+          origins.push({ id: copy.id, x: copy.x, y: copy.y });
+        }
+        if (!clonedData.length) {
+          altDrag = void 0;
+          return;
+        }
+        canvas.importData({ nodes: clonedData, edges: [] }, false, false);
+        const createdNodes = origins.map((o) => ({ node: canvas.nodes.get(o.id), x: o.x, y: o.y })).filter((item) => item.node);
+        if (!createdNodes.length) {
+          altDrag = void 0;
+          return;
+        }
+        canvas.updateSelection(() => {
+          canvas.selection.clear();
+          for (const item of createdNodes) canvas.selection.add(item.node);
+        });
+        altDrag.cloned = createdNodes;
+      }
+      const curPos = canvas.posFromEvt(event);
+      const dx = curPos.x - altDrag.startCanvasPos.x;
+      const dy = curPos.y - altDrag.startCanvasPos.y;
+      for (const item of altDrag.cloned) {
+        item.node.setData({ ...item.node.getData(), x: Math.round((item.x + dx) * 100) / 100, y: Math.round((item.y + dy) * 100) / 100 });
+      }
+    }, { signal, capture: true });
     doc.addEventListener("pointerup", (event) => {
+      if (altDrag && altDrag.pointer === event.pointerId) {
+        if (altDrag.cloned) {
+          canvas.requestSave();
+          moveMode(altDrag.cloned.length > 1);
+          altDragBlockClick = true;
+        }
+        altDrag = void 0;
+      }
       if ((marquee == null ? void 0 : marquee.pointer) === event.pointerId && !marquee.dragging) marquee = void 0;
       const down = gripPress;
-      const clicked = (down == null ? void 0 : down.pointer) === event.pointerId && !down.dragged && !moved(event, down) && isUnmodified(event) && nodeAt(gripAt(event, elementAt(event))) === down.node ? down.node : void 0;
+      const hitEl = elementAt(event);
+      const upGrip = gripAt(event, hitEl) || (typeof doc.elementFromPoint === "function" ? gripAt(event, doc.elementFromPoint(event.clientX, event.clientY) || void 0) : void 0);
+      const nodeStationary = Boolean(down && (!down.dragged || (Math.abs(down.node.x - down.nodeX) <= 1 && Math.abs(down.node.y - down.nodeY) <= 1)));
+      const clicked = (down == null ? void 0 : down.pointer) === event.pointerId && nodeStationary && !moved(event, down) && isUnmodified(event) && nodeAt(upGrip) === down.node ? down.node : void 0;
       gripPress = void 0;
-      doubleGripClick = clicked === lastGripClick ? clicked : void 0;
+      const now = event.timeStamp || Date.now();
+      doubleGripClick = clicked && clicked === lastGripClick && now - lastGripClickTime <= 600 ? clicked : void 0;
       lastGripClick = clicked;
-      if (clicked) selectGripCard(clicked);
+      lastGripClickTime = clicked ? now : 0;
+      if (doubleGripClick) {
+        const fitTarget = doubleGripClick;
+        lastGripClick = void 0;
+        lastGripClickTime = 0;
+        selectGripCard(fitTarget);
+        fitCardOnGrip(fitTarget);
+      } else if (clicked) {
+        selectGripCard(clicked);
+      }
     }, { signal, capture: true });
     wrapper.addEventListener("pointermove", (event) => {
       var _a;
@@ -29447,11 +30779,35 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       gripPress = void 0;
       blockedDrag = void 0;
       ctrlSelectPending = false;
+      altDrag = void 0;
+      altDragBlockClick = false;
       if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
       marquee = void 0;
       const target = elementAt(event);
       const grip = gripAt(event, target);
       const node = nodeAt(grip != null ? grip : target);
+      if (this.plugin.settings.getSetting("altDragDuplicateCardEnabled") && !canvas.readonly && !canvas.isDragging && event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !(target && target.closest("a, button, input, textarea, select, .mindmap-collapse-toggle, .collapse-button"))) {
+        const selected = selectedCards().filter((item) => !isTimelineManagedNode(item));
+        let sourceNodes = [];
+        if (node && !node.isEditing && !isTimelineManagedNode(node) && canvas.selection.has(node)) {
+          sourceNodes = selected.length > 1 && selected.includes(node) ? selected : node.getData().type !== "group" ? [node] : [];
+        } else if (locked && onSelectionBackground(target) && selected.length && inSelectionBounds(event, selected)) {
+          sourceNodes = selected;
+        }
+        if (sourceNodes.length) {
+          altDrag = {
+            pointer: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            startCanvasPos: canvas.posFromEvt(event),
+            sourceNodes,
+            cloned: void 0
+          };
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+      }
       if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && node && !node.isEditing && (grip || !(target && target.closest("a, button, input, textarea, select, .mindmap-collapse-toggle, .collapse-button")))) {
         event.preventDefault();
         event.stopPropagation();
@@ -29469,27 +30825,31 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       if (canvas.readonly) return;
       if ((node == null ? void 0 : node.onPointerdown) && grip && isUnmodified(event)) {
         event.stopPropagation();
-        gripPress = { node, pointer: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
+        gripPress = { node, pointer: event.pointerId, x: event.clientX, y: event.clientY, nodeX: node.x, nodeY: node.y, dragged: false };
         if (node.isEditing) node.setIsEditing(false);
         if (!locked || !canvas.selection.has(node)) selectGripCard(node);
         node.onPointerdown(event);
         return;
       }
+      const currentSelected = selectedCards();
+      if (!locked && currentSelected.length > 1) moveMode(true);
       if (locked) {
         if (node && canvas.selection.has(node)) return;
         if (onSelectionBackground(target) && isUnmodified(event)) {
-          const cards = selectedCards();
-          if (inSelectionBounds(event, cards)) {
-            if (target === wrapper && cards[0].onPointerdown) {
-              event.stopPropagation();
-              cards[0].onPointerdown(event);
+          if (currentSelected.length > 1 && inSelectionBounds(event, currentSelected)) {
+            if ((target === wrapper || (target == null ? void 0 : target.closest(".canvas-background")) != null)) {
+              const dragTarget = currentSelected.find((c) => !isTimelineManagedNode(c) && typeof c.onPointerdown === "function");
+              if (dragTarget) {
+                event.stopPropagation();
+                dragTarget.onPointerdown(event);
+              }
             }
             return;
           }
         }
         moveMode(false);
       }
-      if (target === wrapper && !event.ctrlKey && !event.metaKey && !event.altKey)
+      if ((target === wrapper || (target == null ? void 0 : target.closest(".canvas-background")) != null) && !event.ctrlKey && !event.metaKey && !event.altKey)
         marquee = { pointer: event.pointerId, dragging: false };
       const inOverviewDrag = this.plugin.settings.getSetting("overviewModeFeatureEnabled") && this.plugin.settings.getSetting("overviewModeDirectLeftDrag") && wrapper.classList.contains("ce-overview-active");
       if (!inOverviewDrag && isUnmodified(event) && available()) {
@@ -29497,12 +30857,14 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
         if (body && !body.isEditing && ((_a = body.isEditable) == null ? void 0 : _a.call(body)))
           press = { node: body, pointer: event.pointerId, x: event.clientX, y: event.clientY };
       }
-      if (!inOverviewDrag && target && !target.closest(excludedTargets) && (node && !node.isEditing && node.getData().type !== "group" || !node && target.closest(".canvas-selection.mod-group-selection"))) {
+      if (!inOverviewDrag && target && !target.closest(excludedTargets) && (node && !node.isEditing && node.getData().type !== "group" && !isTimelineManagedNode(node) || !node && target.closest(".canvas-selection.mod-group-selection"))) {
         blockedDrag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
         event.stopPropagation();
       }
     }, { signal, capture: true });
     doc.addEventListener("pointercancel", () => {
+      altDrag = void 0;
+      altDragBlockClick = false;
       ctrlSelectPending = false;
       press = void 0;
       gripPress = void 0;
@@ -29518,6 +30880,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       updateResizeHover();
     }, { signal });
     const blockBodyClick = (event) => {
+      if (altDragBlockClick) {
+        altDragBlockClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+      }
       if (ctrlSelectPending) {
         ctrlSelectPending = false;
         event.preventDefault();
@@ -29543,18 +30911,41 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     }, { signal, capture: true });
     wrapper.addEventListener("dblclick", (event) => {
       var _a, _b;
-      const node = doubleGripClick;
+      const prevDouble = doubleGripClick;
       lastGripClick = doubleGripClick = void 0;
+      lastGripClickTime = 0;
       const target = elementAt(event);
       const grip = (_b = gripAt(event, target)) != null ? _b : gripAt(event, (_a = doc.elementFromPoint(event.clientX, event.clientY)) != null ? _a : void 0);
-      if (node && event.button === 0 && isUnmodified(event) && nodeAt(grip) === node) {
+      const gripNode = nodeAt(grip);
+      const node = prevDouble && (!gripNode || gripNode === prevDouble) ? prevDouble : gripNode;
+      if (node && event.button === 0 && isUnmodified(event)) {
         event.preventDefault();
         event.stopPropagation();
-        if (this.plugin.settings.getSetting("fitCardHeightOnGripClick"))
-          void fitTextCardHeight(node, {
-            preserveScrolling: this.plugin.settings.getSetting("protectScrollableCardHeight")
-          }).catch((error) => console.warn("Could not fit card height", error));
+        fitCardOnGrip(node);
         return;
+      }
+      const resizer = target && !target.closest(".canvas-node-connection-point") && target.closest(".canvas-node-resizer");
+      if (resizer && event.button === 0 && isUnmodified(event) && !canvas.readonly) {
+        const win = doc.defaultView;
+        const targetCursor = win && target ? win.getComputedStyle(target).cursor : "";
+        const resizerCursor = win ? win.getComputedStyle(resizer).cursor : "";
+        const isVerticalCursor = (c) => c === "ns-resize" || c === "n-resize" || c === "s-resize";
+        const isVerticalEdge = isVerticalCursor(targetCursor) || isVerticalCursor(resizerCursor) || resizer.classList.contains("mod-top") || resizer.classList.contains("mod-bottom") || resizer.dataset.side === "top" || resizer.dataset.side === "bottom";
+        const layerTarget = canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.target;
+        const candidate = layerTarget && canvas.nodes.get(layerTarget.id) === layerTarget ? layerTarget : canvas.selection.size === 1 ? [...canvas.selection][0] : void 0;
+        const resizerNode = candidate && canvas.nodes.get(candidate.id) === candidate ? candidate : void 0;
+        if (isVerticalEdge && resizerNode && resizerNode.getData().type === "text" && !(typeof isTimelineAxisNode === "function" && isTimelineAxisNode(resizerNode))) {
+          const rect = resizerNode.nodeEl && resizerNode.nodeEl.getBoundingClientRect();
+          const nearTopOrBottom = !rect || Math.abs(event.clientY - rect.top) <= 24 || Math.abs(event.clientY - rect.bottom) <= 24;
+          if (nearTopOrBottom) {
+            event.preventDefault();
+            event.stopPropagation();
+            const scrolling = this.plugin.settings.getSetting("protectScrollableCardHeight") && cardHasVerticalOverflow(resizerNode);
+            if (scrolling) enforceCardMinimumHeight(resizerNode);
+            else void fitTextCardHeight(resizerNode, { preserveScrolling: false, allowEditing: true }).catch((error) => console.warn("Could not fit card height", error));
+            return;
+          }
+        }
       }
       blockBodyClick(event);
     }, { signal, capture: true });
@@ -29822,7 +31213,7 @@ var CardTableWidthsCanvasExtension = class extends CanvasExtension {
       const child = node.child;
       const editor = (_b = persistentCardEditors.get(node)) != null ? _b : (_a = child == null ? void 0 : child.editMode) == null ? void 0 : _a.cm;
       const source = (_c = editor == null ? void 0 : editor.state.doc.toString()) != null ? _c : data.text;
-      if (!enabled() || data.type !== "text" || !node.contentEl || !(source == null ? void 0 : source.includes("|"))) {
+      if (!enabled() || data.type !== "text" || isTimelineAxisData(data) || !node.contentEl || !(source == null ? void 0 : source.includes("|"))) {
         release(node);
         return;
       }
@@ -29874,7 +31265,7 @@ var CardTableWidthsCanvasExtension = class extends CanvasExtension {
         const node = canvas.nodes.get(candidate.id);
         if (!node || node !== candidate) return false;
         const data = node.getData();
-        if (data.type !== "text" || !Object.keys((_a = data.ceTableWidths) != null ? _a : {}).length) return false;
+        if (data.type !== "text" || isTimelineAxisData(data) || !Object.keys((_a = data.ceTableWidths) != null ? _a : {}).length) return false;
         if (!checking) {
           delete data.ceTableWidths;
           node.setData(data, true);
@@ -30600,7 +31991,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // ── Mindmap order ──
   // DFS emission order of the mindmap forest (children sorted by y)
   layoutOrder(canvas) {
-    const nodes = [...canvas.nodes.values()].filter((n) => n.getData().type !== "group");
+    const nodes = [...canvas.nodes.values()].filter((n) => n.getData().type !== "group" && !isTimelineManagedNode(n));
     const byId = new Map(nodes.map((n) => [n.getData().id, n]));
     const childrenOf = /* @__PURE__ */ new Map();
     const incoming = /* @__PURE__ */ new Set();
@@ -30655,7 +32046,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // Move intersecting subtrees along the sibling axis, cascading as needed.
   makeSpace(canvas, rect, exclude, axis = "y") {
     const hit = [...canvas.nodes.values()].find(
-      (n) => !exclude.has(n.getData().id) && this.intersects(rect, n, axis)
+      (n) => !exclude.has(n.getData().id) && !isTimelineManagedNode(n) && this.intersects(rect, n, axis)
     );
     if (!hit) return;
     const extent = axis === "x" ? rect.width : rect.height;
@@ -30692,7 +32083,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       const canvas = this.plugin.getCurrentCanvas();
       if (!canvas || canvas.readonly || !this.plugin.settings.getSetting("mindmapFeatureEnabled")) return false;
       const node = this.getSelectedNode(canvas);
-      if (!node || canvas.nodes.get(node.getData().id) !== node || (canRun == null ? void 0 : canRun(node)) === false) return false;
+      if (!node || canvas.nodes.get(node.getData().id) !== node || isTimelineManagedNode(node) || (canRun == null ? void 0 : canRun(node)) === false) return false;
       if (node.isEditing && (!allowEditing || !this.getFocusedNodeEditor(node))) return false;
       if (!checking) {
         if (node.isEditing) node.setIsEditing(false);
@@ -30843,12 +32234,12 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // ── Node Creation ──
   createChildNode(canvas, force, side = "right") {
     const parent = this.getSelectedNode(canvas);
-    if (!parent || parent.isEditing && !force) return null;
+    if (!parent || isTimelineManagedNode(parent) || parent.isEditing && !force) return null;
     return this.createBranchFrom(parent, side, this.plugin.settings.getSetting("mindmapIThoughtsMovementEnabled"));
   }
   createBranchFrom(parent, side, appendRight = false) {
     const canvas = parent.canvas;
-    if (canvas.readonly || canvas.nodes.get(parent.id) !== parent) return null;
+    if (canvas.readonly || canvas.nodes.get(parent.id) !== parent || isTimelineManagedNode(parent)) return null;
     if (side !== "right") return this.createDirectionalChild(canvas, parent, side);
     const pos = appendRight ? this.rightAppendPosition(canvas, parent) : this.rightChildPosition(canvas, parent);
     if (!appendRight) {
@@ -30913,7 +32304,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   async splitBranch(parent, side, split) {
     var _a, _b;
     const canvas = parent.canvas;
-    if (canvas.readonly || !parent.isEditing || canvas.nodes.get(parent.id) !== parent) return;
+    if (canvas.readonly || !parent.isEditing || canvas.nodes.get(parent.id) !== parent || isTimelineManagedNode(parent)) return;
     const child = canvas.createTextNode({
       pos: { x: parent.x, y: parent.y },
       skipGridAlignment: true,
@@ -31001,7 +32392,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   createSiblingNode(canvas, force) {
     var _a;
     const selected = this.getSelectedNode(canvas);
-    if (!selected || selected.isEditing && !force) return null;
+    if (!selected || isTimelineManagedNode(selected) || selected.isEditing && !force) return null;
     if (this.plugin.settings.getSetting("mindmapIThoughtsMovementEnabled")) {
       const edge = this.structuralParentEdge(selected);
       if (!edge) return null;
@@ -31083,7 +32474,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   moveWithIThoughtsKey(canvas, direction2) {
     var _a;
     const node = this.getSelectedNode(canvas);
-    if (!node || canvas.readonly || canvas.isDragging || node.isEditing || canvas.nodes.get(node.id) !== node) return false;
+    if (!node || isTimelineManagedNode(node) || canvas.readonly || canvas.isDragging || node.isEditing || canvas.nodes.get(node.id) !== node) return false;
     const edge = this.structuralParentEdge(node);
     if (!edge) return false;
     const parent = edge.from.node;
@@ -31202,6 +32593,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:readonly-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", sync));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-removed", sync));
     this.plugin.registerEvent(workspace.on(
       "canvas-enhance:canvas-view-unloaded:before",
@@ -31230,7 +32622,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
     var _a, _b;
     const node = !canvas.readonly && this.plugin.settings.getSetting("mindmapFeatureEnabled") && this.plugin.settings.getSetting("mindmapBranchButtons") ? this.getSelectedNode(canvas) : null;
     const type = node == null ? void 0 : node.getData().type;
-    const visible = node && !node.isEditing && canvas.nodes.get(node.id) === node && (type === "text" || type === "file");
+    const visible = node && !node.isEditing && canvas.nodes.get(node.id) === node && !isTimelineManagedNode(node) && (type === "text" || type === "file");
     if (visible && ((_a = this.branchControls.get(canvas)) == null ? void 0 : _a.element.parentElement) === node.nodeEl) return;
     this.removeBranchControls(canvas);
     if (!visible) return;
@@ -31321,7 +32713,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       (menu3, canvas) => {
         const multiItems = this.plugin.settings.getSetting("multiCardContextMenuItems");
         if (canvas.readonly || !this.plugin.settings.getSetting("mindmapFeatureEnabled") || Array.isArray(multiItems) && !multiItems.includes("rearrange")) return;
-        const selectedNodes = CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id));
+        const selectedNodes = CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id) && !isTimelineManagedNode(node));
         if (selectedNodes.length < 2) return;
         menu3.addItem((item) => {
           if (Array.isArray(menu3.sections) && menu3.sections.includes("canvas")) item.setSection("canvas");
@@ -31334,23 +32726,33 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   }
   // ── Auto-layout ──
   resolveRearrangeScope(nodes, edges, targetIds) {
-    if (!targetIds) return { scopeIds: null, layoutNodes: nodes, layoutEdges: edges };
-    const scopeIds = new Set(targetIds);
+    if (!targetIds) {
+      const timelineIds = new Set(nodes.filter((node) => isTimelineManagedData(node)).map((node) => node.id));
+      if (timelineIds.size === 0) return { scopeIds: null, layoutNodes: nodes, layoutEdges: edges };
+      const layoutNodes2 = nodes.filter((node) => !timelineIds.has(node.id));
+      const layoutEdges2 = edges.filter((edge) => !timelineIds.has(edge.fromNode) && !timelineIds.has(edge.toNode));
+      return { scopeIds: new Set(layoutNodes2.map((node) => node.id)), layoutNodes: layoutNodes2, layoutEdges: layoutEdges2 };
+    }
+    const nodeById = new Map(nodes.map((node) => [node.id, node]));
+    const scopeIds = new Set([...targetIds].filter((id) => {
+      const node = nodeById.get(id);
+      return !node || !isTimelineManagedData(node);
+    }));
     for (const group of nodes) {
-      if (group.type !== "group" || !scopeIds.has(group.id)) continue;
+      if (group.type !== "group" || isTimelineManagedData(group) || !scopeIds.has(group.id)) continue;
       for (const node of nodes) {
-        if (node.id === group.id) continue;
+        if (node.id === group.id || isTimelineManagedData(node)) continue;
         if (node.x >= group.x && node.y >= group.y && node.x + node.width <= group.x + group.width && node.y + node.height <= group.y + group.height) {
           scopeIds.add(node.id);
         }
       }
     }
-    const layoutNodes = nodes.filter((node) => scopeIds.has(node.id));
+    const layoutNodes = nodes.filter((node) => scopeIds.has(node.id) && !isTimelineManagedData(node));
     const layoutEdges = edges.filter((edge) => scopeIds.has(edge.fromNode) && scopeIds.has(edge.toNode));
     return { scopeIds, layoutNodes, layoutEdges };
   }
   async rearrangeSelectedMindmap(canvas) {
-    const selectedIds = new Set(CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id)).map((node) => node.getData().id));
+    const selectedIds = new Set(CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id) && !isTimelineManagedNode(node)).map((node) => node.getData().id));
     if (selectedIds.size < 2) return;
     return this.rearrangeMindmap(canvas, void 0, selectedIds);
   }
@@ -31456,7 +32858,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   }
   async measureLayoutHeights(canvas, data, rigidNodeIds, canContinue) {
     const heights = /* @__PURE__ */ new Map();
-    const candidates = data.nodes.filter((node) => !rigidNodeIds.has(node.id) && !node.ratio && (node.type === "text" || node.type === "file" && node.file.endsWith(".md")));
+    const candidates = data.nodes.filter((node) => !rigidNodeIds.has(node.id) && !node.ratio && !isTimelineManagedData(node) && (node.type === "text" || node.type === "file" && node.file.endsWith(".md")));
     await sleep(10);
     const start = performance.now();
     while (canContinue() && performance.now() - start < 1e3 && candidates.some((data2) => {
@@ -31746,6 +33148,13 @@ var MindmapCollapseCanvasExtension = class extends CanvasExtension {
   }
   updateToggle(canvas, node) {
     var _a;
+    if (isTimelineManagedNode(node)) {
+      for (const elementKey of ["mindmapCollapseEl", "mindmapBottomCollapseEl"]) {
+        (_a = node[elementKey]) == null ? void 0 : _a.remove();
+        node[elementKey] = void 0;
+      }
+      return;
+    }
     const outgoing = canvas.getEdgesForNode(node).filter((edge) => edge.from.node === node && edge.to.node !== node);
     for (const branch of ["side", "bottom"]) {
       const elementKey = branch === "bottom" ? "mindmapBottomCollapseEl" : "mindmapCollapseEl";
@@ -31861,19 +33270,26 @@ function overviewExcerpt(source, prioritizeStyled = false) {
 function overviewExcerptStructured(source, prioritizeStyled = false) {
   var _a;
   const lines = source.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+  let baseLineOffset = 0;
   if (((_a = lines[0]) == null ? void 0 : _a.trim()) === "---") {
     const close = lines.findIndex((line, index) => index > 0 && /^(?:---|\.\.\.)$/.test(line.trim()));
-    if (close > 0) lines.splice(0, close + 1);
+    if (close > 0) {
+      baseLineOffset = close + 1;
+      lines.splice(0, close + 1);
+    }
   }
   const prioritized = [];
   const normal = [];
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const lineNo = baseLineOffset + i + 1;
     const trimmed = line.trim();
     if (/^(?:\x60{3,}|~{3,})/.test(trimmed) || /^[-_*]{3,}$/.test(trimmed) || /^#{1,6}$/.test(trimmed) || /^\|[|\s]*\|$/.test(trimmed) || /^(?:\|\s*)?(?::?-+:?\s*\|\s*)+:?-+:?\s*\|?$/.test(trimmed)) continue;
     const headingMatch = /^(#{1,3})\s+(.+?)(?:\s+#+)?$/.exec(trimmed);
     const level = headingMatch ? headingMatch[1].length : 0;
+    const noIndent = Boolean(level >= 1 || /^#{4,6}\s+/.test(trimmed) || /^(?:[-+*]|\d+[.)])\s+/.test(trimmed) || /^>\s*/.test(trimmed) || /^\|/.test(trimmed));
     const cleaned = cleanOverviewLine(trimmed);
-    const item = { level, text: cleaned };
+    const item = { level, text: cleaned, lineNo, noIndent };
     if (prioritizeStyled && (level >= 1 || trimmed && OVERVIEW_PRIORITY_STYLE_RE.test(trimmed))) {
       prioritized.push(item);
     } else {
@@ -31893,7 +33309,7 @@ function overviewExcerptStructured(source, prioritizeStyled = false) {
   const plain = items.map((item) => item.text).join("\n").trim();
   if (!plain) return null;
   const hasHeadings = items.some((item) => item.level >= 1 && item.level <= 3);
-  const sig = hasHeadings ? items.map((item) => item.level + ":" + item.text).join("\u0000") : plain;
+  const sig = items.map((item) => item.level + ":" + (item.noIndent ? "n" : "i") + ":" + item.text).join("\u0000");
   return { text: plain, items, hasHeadings, sig, summary: true };
 }
 function getOverviewSummarySize(width, height, zoom, maxFontSize, screenFontSize = SUMMARY_SCREEN_FONT_SIZE) {
@@ -32032,7 +33448,7 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
   }
   getNodeTextInfo(node, doc) {
     var _a, _b, _c, _d, _e, _f;
-    if (!node || typeof node.getData !== "function") return { selected: 0, total: 0 };
+    if (!node || typeof node.getData !== "function" || isTimelineManagedNode(node)) return { selected: 0, total: 0 };
     try {
       const data = node.getData() || {};
       const editor = (_b = (_a = node.child) == null ? void 0 : _a.editor) != null ? _b : null;
@@ -32198,7 +33614,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
       if (this.pendingMerge && this.pendingMerge.canvas === canvas) this.clearZone();
       return;
     }
-    if (!draggedNode || draggedNode.getData().type !== "text" || (canvas.selection && canvas.selection.size > 1)) {
+    if (!draggedNode || draggedNode.getData().type !== "text" || isTimelineManagedNode(draggedNode) || (canvas.selection && canvas.selection.size > 1)) {
       this.clearZone();
       return;
     }
@@ -32208,7 +33624,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
     let bestTarget = null;
     let bestDist = Infinity;
     for (const node of canvas.nodes.values()) {
-      if (node === draggedNode || node.getData().type !== "text") continue;
+      if (node === draggedNode || node.getData().type !== "text" || isTimelineManagedNode(node)) continue;
       if (dragRight <= node.x || dragLeft >= node.x + node.width) continue;
       const bottom = node.y + node.height;
       if (dragTop >= bottom - 40 && dragTop <= bottom) {
@@ -32254,7 +33670,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
     this.clearZone();
     if (!pending || pending.canvas !== canvas) return;
     const { draggedNode, targetNode } = pending;
-    if (!canvas.nodes.has(draggedNode.id) || !canvas.nodes.has(targetNode.id) || draggedNode === targetNode) return;
+    if (!canvas.nodes.has(draggedNode.id) || !canvas.nodes.has(targetNode.id) || draggedNode === targetNode || isTimelineManagedNode(draggedNode) || isTimelineManagedNode(targetNode)) return;
     const targetData = targetNode.getData();
     const draggedData = draggedNode.getData();
     const targetText = typeof targetData.text === "string" ? targetData.text : "";
@@ -32418,7 +33834,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(this.plugin.app.workspace.on("editor-menu", (menu3, editor, info) => {
       if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled")) return;
       const node = info == null ? void 0 : info.node;
-      if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text") return;
+      if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text" || isTimelineAxisNode(node)) return;
       const fromOffset = editor.posToOffset(editor.getCursor("from"));
       const toOffset = editor.posToOffset(editor.getCursor("to"));
       const liveText = editor.getValue();
@@ -32441,7 +33857,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3, node) => {
       const singleItems = this.plugin.settings.getSetting("singleCardContextMenuItems");
       if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled") || Array.isArray(singleItems) && !singleItems.includes("annotationLink")) return;
-      if (!node || !node.canvas || node.canvas.readonly || node.getData().type !== "text") return;
+      if (!node || !node.canvas || node.canvas.readonly || node.getData().type !== "text" || isTimelineAxisNode(node)) return;
       menu3.addItem((item) => item.setTitle(t3("\u94FE\u63A5\u5361\u7247\u6807\u6CE8", "Link card as annotation")).setIcon("link").onClick(() => {
         this.startSegmentPickAndLink(node);
       }));
@@ -32888,11 +34304,11 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const cardEl = targetEl == null ? void 0 : targetEl.closest(".canvas-node");
       if (cardEl) {
         for (const n of canvas.nodes.values()) {
-          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text") return n;
+          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text" && !isTimelineAxisNode(n)) return n;
         }
       }
       for (const n of canvas.nodes.values()) {
-        if (n === parent || n.getData().type !== "text" || !n.nodeEl) continue;
+        if (n === parent || n.getData().type !== "text" || isTimelineAxisNode(n) || !n.nodeEl) continue;
         const r = n.nodeEl.getBoundingClientRect();
         if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) {
           return n;
@@ -33005,11 +34421,11 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const cardEl = targetEl == null ? void 0 : targetEl.closest(".canvas-node");
       if (cardEl) {
         for (const n of canvas.nodes.values()) {
-          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text") return n;
+          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text" && !isTimelineAxisNode(n)) return n;
         }
       }
       for (const n of canvas.nodes.values()) {
-        if (n === parent || n.getData().type !== "text" || !n.nodeEl) continue;
+        if (n === parent || n.getData().type !== "text" || isTimelineAxisNode(n) || !n.nodeEl) continue;
         const r = n.nodeEl.getBoundingClientRect();
         if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) {
           return n;
@@ -33420,6 +34836,7 @@ var EdgeOrderTooltipCanvasExtension = class extends CanvasExtension {
   }
 };
 
+var OVERVIEW_IMAGE_EXT_RE = /\.(?:png|jpe?g|gif|webp|svg|bmp|avif|ico|tiff?|heic)$/i;
 var OverviewModeCanvasExtension = class extends CanvasExtension {
   constructor() {
     super(...arguments);
@@ -33554,6 +34971,13 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       this.contentCache.delete(node);
     }
   }
+  isTimelineAxis(node) {
+    var _a, _b;
+    return Boolean(node && typeof node.getData === "function" && ((_b = (_a = node.getData()) == null ? void 0 : _a.ceTimeline) == null ? void 0 : _b.role) === "axis");
+  }
+  isImageFileNode(nodeData) {
+    return Boolean(nodeData && nodeData.type === "file" && typeof nodeData.file === "string" && OVERVIEW_IMAGE_EXT_RE.test(nodeData.file));
+  }
   getZoom(canvas) {
     return Math.pow(2, canvas.tZoom);
   }
@@ -33594,6 +35018,10 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
       return;
     }
     for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxis(node)) {
+        if (this.overlayEls.has(node)) this.removeOverlay(node);
+        continue;
+      }
       const overlay = this.overlayEls.get(node);
       if (!overlay || this.pendingRefit.has(node)) void this.updateNodeOverlay(node);
       else if (overlay.classList.contains("ce-overview-summary") && overlay.isConnected) {
@@ -33603,6 +35031,7 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     }
   }
   canHoldOverview(node) {
+    if (this.isTimelineAxis(node)) return false;
     const canvas = node.canvas;
     const settings3 = this.plugin.settings;
     const zoomSettings = settings3.getCardSizingSettings();
@@ -33636,9 +35065,17 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
   }
   updateNodeOverlay(node) {
     var _a, _b, _c;
+    if (this.isTimelineAxis(node)) {
+      this.removeOverlay(node);
+      return;
+    }
     if (node.isEditing || !node.nodeEl.isConnected) return;
     const nodeData = node.getData();
     if (nodeData.type === "group" || nodeData.type === "link") return;
+    if (this.isImageFileNode(nodeData)) {
+      this.removeOverlay(node);
+      return;
+    }
     if (nodeData.type === "text") {
       const cached = this.contentCache.get(node);
       let content;
@@ -33678,9 +35115,15 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
     }
     this.applyNodeColor(overlay, node.color);
     overlay.classList.toggle("ce-overview-summary", content.summary);
-    if (content.summary && content.hasHeadings && Array.isArray(content.items)) {
+    const nodeData = node.getData();
+    const firstLineIndentOn = Boolean(nodeData && nodeData.type === "text" && nodeData.diagramLayout !== true && nodeData.firstLineIndent === true);
+    const noIndentArr = firstLineIndentOn && Array.isArray(nodeData.noIndentLines) ? nodeData.noIndentLines : [];
+    const noIndentSet = new Set(noIndentArr);
+    overlay.classList.toggle("ce-overview-first-line-indent", firstLineIndentOn);
+    if (content.summary && (content.hasHeadings || firstLineIndentOn) && Array.isArray(content.items)) {
       textEl.classList.add("ce-overview-structured");
-      if (textEl.dataset.ceOverviewSig !== content.sig) {
+      const fullSig = (firstLineIndentOn ? "i:" + noIndentArr.join(",") : "p") + "\u0001" + content.sig;
+      if (textEl.dataset.ceOverviewSig !== fullSig) {
         const doc = textEl.ownerDocument;
         const frag = doc.createDocumentFragment();
         for (const item of content.items) {
@@ -33691,13 +35134,14 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
           } else if (!item.text.length) {
             lineEl.className = "ce-overview-line ce-overview-blank";
           } else {
-            lineEl.className = "ce-overview-line ce-overview-body";
+            const skipIndent = Boolean(item.noIndent || noIndentSet.has(item.lineNo));
+            lineEl.className = skipIndent ? "ce-overview-line ce-overview-body ce-overview-no-indent" : "ce-overview-line ce-overview-body";
             lineEl.textContent = item.text;
           }
           frag.appendChild(lineEl);
         }
         textEl.replaceChildren(frag);
-        textEl.dataset.ceOverviewSig = content.sig;
+        textEl.dataset.ceOverviewSig = fullSig;
       }
     } else {
       textEl.classList.remove("ce-overview-structured");
@@ -33746,12 +35190,14 @@ var OverviewModeCanvasExtension = class extends CanvasExtension {
   }
   async readContent(node) {
     var _a, _b, _c, _d, _e, _f;
+    if (this.isTimelineAxis(node)) return null;
     const data = node.getData();
     const prioritize = Boolean(this.plugin.settings.getSetting("overviewModePrioritizeHighlighted"));
     if (data.type === "text") {
       return overviewExcerptStructured((_c = (_b = data.text) != null ? _b : (_a = node.child) == null ? void 0 : _a.data) != null ? _c : "", prioritize);
     }
     if (data.type !== "file") return null;
+    if (this.isImageFileNode(data)) return null;
     const path = data.file;
     const name = (_f = (_d = node.file) == null ? void 0 : _d.basename) != null ? _f : (_e = path == null ? void 0 : path.split("/").pop()) == null ? void 0 : _e.replace(/\.\w+$/, "");
     if (node.file && (path == null ? void 0 : path.toLowerCase().endsWith(".md")) && this.plugin.settings.getSetting("overviewModeFileNodeTitle") === "first-line") {
@@ -33845,7 +35291,7 @@ var NodeStylesExtension = class extends CanvasExtension {
   onPopupMenuCreated(canvas) {
     var _a;
     const selectionNodeData = canvas.getSelectionData().nodes;
-    if (canvas.readonly || selectionNodeData.length === 0 || selectionNodeData.length !== canvas.selection.size)
+    if (canvas.readonly || selectionNodeData.length === 0 || selectionNodeData.length !== canvas.selection.size || selectionNodeData.every((node) => isTimelineAxisData(node)))
       return;
     const selectedNodeTypes = new Set(selectionNodeData.map((node) => node.type));
     const availableNodeStyles = [
@@ -33865,6 +35311,7 @@ var NodeStylesExtension = class extends CanvasExtension {
   setStyleAttributeForSelection(canvas, attribute, value) {
     const selectionNodeData = canvas.getSelectionData().nodes;
     for (const nodeData of selectionNodeData) {
+      if (isTimelineAxisData(nodeData)) continue;
       const node = canvas.nodes.get(nodeData.id);
       if (!node) continue;
       if (attribute.nodeTypes && !attribute.nodeTypes.includes(nodeData.type)) continue;
@@ -35146,6 +36593,4203 @@ var PATCHERS = [
   EmbedPatcher,
   SearchPatcher
 ];
+// src/features/timeline-extension.js
+// Novel / Event Timeline Canvas Extension for ThoughtNote Canvas
+
+var TIMELINE_AXIS_THICKNESS_V = 148;
+var TIMELINE_AXIS_THICKNESS_H = 92;
+var TIMELINE_MIN_AXIS_LENGTH = 360;
+var TIMELINE_START_PADDING = 44;
+var TIMELINE_TAIL_PADDING = 72;
+var TIMELINE_DOT_ANCHOR_OFFSET = 22;
+var TIMELINE_DROP_HIT_MARGIN = 24;
+var TIMELINE_CARD_STACK_GAP = 12;
+
+function padTimelineNum(n, len) {
+  const s = String(Math.abs(Math.trunc(n)));
+  return s.length >= len ? s : "0".repeat(len - s.length) + s;
+}
+
+function parseTimelineDateLabel(label) {
+  const raw = String(label == null ? "" : label).trim();
+  if (!raw) return { kind: "plain", raw: "" };
+
+  let m = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(raw);
+  if (m) {
+    return {
+      kind: "ymd",
+      sep: m[2],
+      year: Number(m[1]),
+      month: Number(m[3]),
+      day: Number(m[4]),
+      padMonth: m[3].length >= 2,
+      padDay: m[4].length >= 2
+    };
+  }
+
+  m = /^(\d{4})\u5E74(\d{1,2})\u6708(\d{1,2})\u65E5?$/.exec(raw);
+  if (m) {
+    return {
+      kind: "ymd-zh",
+      year: Number(m[1]),
+      month: Number(m[2]),
+      day: Number(m[3]),
+      hasRi: raw.endsWith("\u65E5")
+    };
+  }
+
+  m = /^(\d{1,2})([-/.])(\d{1,2})$/.exec(raw);
+  if (m) {
+    return {
+      kind: "md",
+      sep: m[2],
+      year: 2026,
+      month: Number(m[1]),
+      day: Number(m[3]),
+      padMonth: m[1].length >= 2,
+      padDay: m[3].length >= 2
+    };
+  }
+
+  m = /^(\d{1,2})\u6708(\d{1,2})\u65E5?$/.exec(raw);
+  if (m) {
+    return {
+      kind: "md-zh",
+      year: 2026,
+      month: Number(m[1]),
+      day: Number(m[2]),
+      hasRi: raw.endsWith("\u65E5")
+    };
+  }
+
+  m = /^(.*?)(\d+)([^\d]*)$/.exec(raw);
+  if (m) {
+    return {
+      kind: "numeric",
+      prefix: m[1],
+      value: Number(m[2]),
+      padLen: m[2].length > 1 && m[2].startsWith("0") ? m[2].length : 0,
+      suffix: m[3]
+    };
+  }
+
+  return { kind: "plain", raw };
+}
+
+function formatTimelineParsedDate(parsed) {
+  if (!parsed) return "";
+  if (parsed.kind === "ymd") {
+    const mm = parsed.padMonth ? padTimelineNum(parsed.month, 2) : String(parsed.month);
+    const dd = parsed.padDay ? padTimelineNum(parsed.day, 2) : String(parsed.day);
+    return `${padTimelineNum(parsed.year, 4)}${parsed.sep}${mm}${parsed.sep}${dd}`;
+  }
+  if (parsed.kind === "ymd-zh") {
+    return `${parsed.year}\u5E74${parsed.month}\u6708${parsed.day}${parsed.hasRi ? "\u65E5" : ""}`;
+  }
+  if (parsed.kind === "md") {
+    const mm = parsed.padMonth ? padTimelineNum(parsed.month, 2) : String(parsed.month);
+    const dd = parsed.padDay ? padTimelineNum(parsed.day, 2) : String(parsed.day);
+    return `${mm}${parsed.sep}${dd}`;
+  }
+  if (parsed.kind === "md-zh") {
+    return `${parsed.month}\u6708${parsed.day}${parsed.hasRi ? "\u65E5" : ""}`;
+  }
+  if (parsed.kind === "numeric") {
+    const numStr = parsed.padLen > 0 ? padTimelineNum(parsed.value, parsed.padLen) : String(parsed.value);
+    return `${parsed.prefix}${numStr}${parsed.suffix}`;
+  }
+  return parsed.raw || "";
+}
+
+function timelineParsedToUtcMs(parsed) {
+  if (!parsed) return null;
+  if (parsed.kind === "ymd" || parsed.kind === "ymd-zh" || parsed.kind === "md" || parsed.kind === "md-zh") {
+    return Date.UTC(parsed.year, parsed.month - 1, parsed.day);
+  }
+  return null;
+}
+
+function addTimelineDateStep(baseLabel, stepCount, stepUnit, multiplier) {
+  const mult = multiplier == null ? 1 : multiplier;
+  const count = Number(stepCount);
+  const delta = (Number.isFinite(count) && count !== 0 ? count : 1) * mult;
+  const unit = stepUnit || "day";
+  const parsed = parseTimelineDateLabel(baseLabel);
+
+  if (parsed.kind === "ymd" || parsed.kind === "ymd-zh" || parsed.kind === "md" || parsed.kind === "md-zh") {
+    const dt = new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day));
+    if (unit === "year") {
+      dt.setUTCFullYear(dt.getUTCFullYear() + delta);
+    } else if (unit === "month") {
+      const targetMonth = dt.getUTCMonth() + delta;
+      const origDay = dt.getUTCDate();
+      dt.setUTCDate(1);
+      dt.setUTCMonth(targetMonth);
+      const maxDay = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+      dt.setUTCDate(Math.min(origDay, maxDay));
+    } else if (unit === "week") {
+      dt.setUTCDate(dt.getUTCDate() + delta * 7);
+    } else {
+      dt.setUTCDate(dt.getUTCDate() + delta);
+    }
+    return formatTimelineParsedDate({
+      ...parsed,
+      year: dt.getUTCFullYear(),
+      month: dt.getUTCMonth() + 1,
+      day: dt.getUTCDate()
+    });
+  }
+
+  if (parsed.kind === "numeric") {
+    return formatTimelineParsedDate({
+      ...parsed,
+      value: parsed.value + delta
+    });
+  }
+
+  return `${parsed.raw || "T"} +${delta}`;
+}
+
+function generateTimelineForwardDates(startLabel, stepCount, stepUnit, count) {
+  const safeCount = Math.max(0, Math.min(200, Math.trunc(Number(count) || 0)));
+  const out = [];
+  for (let i = 1; i <= safeCount; i++) {
+    out.push(addTimelineDateStep(startLabel, stepCount, stepUnit, i));
+  }
+  return out;
+}
+
+function generateTimelineRangeDates(startLabel, endLabel, stepCount, stepUnit, maxCount) {
+  const cap = maxCount || 200;
+  const step = Math.max(1, Math.trunc(Number(stepCount) || 1));
+  const unit = stepUnit || "day";
+  const pStart = parseTimelineDateLabel(startLabel);
+  const pEnd = parseTimelineDateLabel(endLabel);
+
+  const startMs = timelineParsedToUtcMs(pStart);
+  const endMs = timelineParsedToUtcMs(pEnd);
+  if (startMs !== null && endMs !== null) {
+    const dir = endMs >= startMs ? 1 : -1;
+    const out = [formatTimelineParsedDate(pStart)];
+    for (let i = 1; i < cap; i++) {
+      const nextLabel = addTimelineDateStep(startLabel, step * dir, unit, i);
+      const nextMs = timelineParsedToUtcMs(parseTimelineDateLabel(nextLabel));
+      if (nextMs === null) break;
+      if ((dir > 0 && nextMs > endMs) || (dir < 0 && nextMs < endMs)) break;
+      out.push(nextLabel);
+      if (nextMs === endMs) break;
+    }
+    return out;
+  }
+
+  if (pStart.kind === "numeric" && pEnd.kind === "numeric") {
+    const dir = pEnd.value >= pStart.value ? 1 : -1;
+    const out = [];
+    for (let i = 0; i < cap; i++) {
+      const val = pStart.value + dir * step * i;
+      if ((dir > 0 && val > pEnd.value) || (dir < 0 && val < pEnd.value)) break;
+      out.push(formatTimelineParsedDate({ ...pStart, value: val }));
+      if (val === pEnd.value) break;
+    }
+    return out;
+  }
+
+  return [String(startLabel || "").trim() || "2026-01-01"];
+}
+
+function inferTimelineNextDateLabel(entries, defaultStartDate, defaultStepCount, defaultStepUnit) {
+  if (!Array.isArray(entries) || entries.length === 0) {
+    return defaultStartDate || "2026-01-01";
+  }
+  const last = entries[entries.length - 1];
+  if (entries.length >= 2) {
+    const prev = entries[entries.length - 2];
+    const pPrev = parseTimelineDateLabel(prev.label);
+    const pLast = parseTimelineDateLabel(last.label);
+    const msPrev = timelineParsedToUtcMs(pPrev);
+    const msLast = timelineParsedToUtcMs(pLast);
+    if (msPrev !== null && msLast !== null) {
+      const diffDays = Math.round((msLast - msPrev) / 86400000);
+      if (diffDays !== 0) {
+        return addTimelineDateStep(last.label, diffDays, "day", 1);
+      }
+    } else if (pPrev.kind === "numeric" && pLast.kind === "numeric") {
+      const diff = pLast.value - pPrev.value;
+      if (diff !== 0) {
+        return addTimelineDateStep(last.label, diff, "custom", 1);
+      }
+    }
+  }
+  return addTimelineDateStep(last.label, defaultStepCount || 1, defaultStepUnit || "day", 1);
+}
+
+function cloneTimelineCanvasData(data) {
+  if (data == null) return data;
+  try {
+    return JSON.parse(JSON.stringify(data));
+  } catch (_) {
+    return data;
+  }
+}
+
+function resolveTimelineCanvasScale(canvas) {
+  if (!canvas) return 1;
+  if (typeof canvas.scale === "number" && Number.isFinite(canvas.scale) && canvas.scale > 0) {
+    return canvas.scale;
+  }
+  if (typeof canvas.tZoom === "number" && Number.isFinite(canvas.tZoom)) {
+    return Math.pow(2, canvas.tZoom);
+  }
+  if (typeof canvas.zoom === "number" && Number.isFinite(canvas.zoom)) {
+    return Math.pow(2, canvas.zoom);
+  }
+  return 1;
+}
+
+function resolveTimelineSlotGap(val, fallback) {
+  const def = Number.isFinite(fallback) ? Math.max(0, fallback) : 6;
+  if (val === "" || val === null || val === void 0) return def;
+  const n = Number(val);
+  return Number.isFinite(n) ? Math.max(0, n) : def;
+}
+
+function computeTimelineCascadeLayout(axisRect, meta, slotSizesById) {
+  const orientation = meta.orientation === "horizontal" ? "horizontal" : "vertical";
+  const minGapPx = Math.max(8, Number(meta.minGapPx) || 36);
+  const slotGapFromAxis = resolveTimelineSlotGap(meta.slotGapFromAxis, 6);
+  const axisCrossThickness = orientation === "vertical" ? TIMELINE_AXIS_THICKNESS_V : TIMELINE_AXIS_THICKNESS_H;
+  const defaultW = Math.max(120, Number(meta.defaultSlotWidth) || 360);
+  const defaultH = Math.max(60, Number(meta.defaultSlotHeight) || 140);
+  const entries = Array.isArray(meta.entries) ? [...meta.entries] : [];
+  entries.sort((a, b) => (Number(a.offset) || 0) - (Number(b.offset) || 0));
+
+  let cursor = TIMELINE_START_PADDING;
+  const placements = [];
+
+  for (const entry of entries) {
+    const measured = slotSizesById && entry.slotNodeId ? slotSizesById[entry.slotNodeId] : null;
+    const slotWidth = Math.max(defaultW, measured && Number.isFinite(measured.width) ? measured.width : defaultW);
+    const slotHeight = Math.max(defaultH, measured && Number.isFinite(measured.height) ? measured.height : defaultH);
+    const desired = Math.max(TIMELINE_START_PADDING, Number(entry.offset) || TIMELINE_START_PADDING);
+    const actualOffset = Math.max(desired, cursor);
+    const span = orientation === "vertical" ? slotHeight : slotWidth;
+
+    const slotX = orientation === "vertical"
+      ? axisRect.x + axisCrossThickness + slotGapFromAxis
+      : axisRect.x + actualOffset;
+    const slotY = orientation === "vertical"
+      ? axisRect.y + actualOffset
+      : axisRect.y + axisCrossThickness + slotGapFromAxis;
+
+    placements.push({
+      entryId: entry.id,
+      slotNodeId: entry.slotNodeId,
+      actualOffset,
+      slotX,
+      slotY,
+      slotWidth,
+      slotHeight
+    });
+
+    cursor = actualOffset + span + minGapPx;
+  }
+
+  const requiredAxisLength = Math.max(
+    TIMELINE_MIN_AXIS_LENGTH,
+    entries.length > 0 ? cursor - minGapPx + TIMELINE_TAIL_PADDING : TIMELINE_MIN_AXIS_LENGTH
+  );
+  const currentLength = orientation === "vertical" ? axisRect.height : axisRect.width;
+  const nextLength = Math.max(currentLength, requiredAxisLength);
+
+  return {
+    placements,
+    requiredAxisLength,
+    nextAxisWidth: orientation === "vertical" ? TIMELINE_AXIS_THICKNESS_V : nextLength,
+    nextAxisHeight: orientation === "vertical" ? nextLength : TIMELINE_AXIS_THICKNESS_H
+  };
+}
+
+function expandTimelineRect(rect, margin) {
+  const m = Number.isFinite(margin) ? margin : 0;
+  return {
+    x: rect.x - m,
+    y: rect.y - m,
+    width: rect.width + m * 2,
+    height: rect.height + m * 2
+  };
+}
+
+function timelineRectIntersectionArea(a, b) {
+  if (!a || !b) return 0;
+  const xOverlap = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  if (xOverlap <= 0) return 0;
+  const yOverlap = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  if (yOverlap <= 0) return 0;
+  return xOverlap * yOverlap;
+}
+
+function findBestTimelineSlotDropTarget(draggedRect, slotCandidates, margin) {
+  if (!draggedRect || !Array.isArray(slotCandidates) || slotCandidates.length === 0) return null;
+  const padMargin = Number.isFinite(margin) ? margin : TIMELINE_DROP_HIT_MARGIN;
+  const dragCx = draggedRect.x + draggedRect.width / 2;
+  const dragCy = draggedRect.y + draggedRect.height / 2;
+
+  let best = null;
+  let bestExactOverlap = -1;
+  let bestExpandedOverlap = -1;
+  let bestDistSq = Infinity;
+
+  for (const candidate of slotCandidates) {
+    if (!candidate || !candidate.rect) continue;
+    const expanded = expandTimelineRect(candidate.rect, padMargin);
+    const expandedOverlap = timelineRectIntersectionArea(draggedRect, expanded);
+    if (expandedOverlap <= 0) continue;
+
+    const exactOverlap = timelineRectIntersectionArea(draggedRect, candidate.rect);
+    const candCx = candidate.rect.x + candidate.rect.width / 2;
+    const candCy = candidate.rect.y + candidate.rect.height / 2;
+    const dx = dragCx - candCx;
+    const dy = dragCy - candCy;
+    const distSq = dx * dx + dy * dy;
+
+    const isBetter =
+      exactOverlap > bestExactOverlap ||
+      (exactOverlap === bestExactOverlap && expandedOverlap > bestExpandedOverlap) ||
+      (exactOverlap === bestExactOverlap && expandedOverlap === bestExpandedOverlap && distSq < bestDistSq);
+
+    if (isBetter) {
+      best = candidate;
+      bestExactOverlap = exactOverlap;
+      bestExpandedOverlap = expandedOverlap;
+      bestDistSq = distSq;
+    }
+  }
+
+  return best;
+}
+
+function isCardOutsideTimelineSlot(cardRect, slotRect, margin) {
+  if (!cardRect || !slotRect) return true;
+  const m = Number.isFinite(margin) ? margin : TIMELINE_DROP_HIT_MARGIN;
+  const cx = cardRect.x + cardRect.width / 2;
+  const cy = cardRect.y + cardRect.height / 2;
+  return (
+    cx < slotRect.x - m ||
+    cx > slotRect.x + slotRect.width + m ||
+    cy < slotRect.y - m ||
+    cy > slotRect.y + slotRect.height + m
+  );
+}
+
+function computeTimelineCardDropPositions(slotRect, existingCardRects, droppedCardSizes, pad, gap) {
+  const padding = Math.max(8, Number.isFinite(pad) ? pad : 16);
+  const stackGap = Math.max(4, Number.isFinite(gap) ? gap : TIMELINE_CARD_STACK_GAP);
+  let cursorY = slotRect.y + padding;
+
+  if (Array.isArray(existingCardRects) && existingCardRects.length > 0) {
+    let maxY = -Infinity;
+    for (const r of existingCardRects) {
+      if (!r) continue;
+      const bottom = r.y + r.height;
+      if (bottom > maxY) maxY = bottom;
+    }
+    if (Number.isFinite(maxY)) {
+      cursorY = maxY + stackGap;
+    }
+  }
+
+  const out = [];
+  const list = Array.isArray(droppedCardSizes) ? droppedCardSizes : [];
+  for (const sz of list) {
+    const h = sz && Number.isFinite(sz.height) && sz.height > 0 ? sz.height : 110;
+    out.push({
+      x: Math.round(slotRect.x + padding),
+      y: Math.round(cursorY)
+    });
+    cursorY += h + stackGap;
+  }
+  return out;
+}
+
+function createTimelineBatchModal(app, options, onSubmit) {
+  const ModalCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Modal : null;
+  const SettingCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Setting : null;
+  if (!ModalCtor || !SettingCtor) return;
+
+  const isEn = typeof getActiveLanguage === "function" && getActiveLanguage() === "en";
+  const tr = (zh, en) => (isEn ? en : zh);
+
+  class TimelineBatchGenerateModal extends ModalCtor {
+    constructor() {
+      super(app);
+      this.mode = options.mode === "range" ? "range" : "forward";
+      this.startLabel = options.startLabel || "2026-01-01";
+      this.endLabel = options.endLabel || addTimelineDateStep(this.startLabel, 5, options.stepUnit || "day", 1);
+      this.stepCount = Math.max(1, Number(options.stepCount) || 1);
+      this.stepUnit = options.stepUnit || "day";
+      this.count = Math.max(1, Number(options.count) || 5);
+      this.spacingPx = Math.max(0, Number(options.spacingPx) || 0);
+    }
+
+    onOpen() {
+      const { contentEl } = this;
+      contentEl.empty();
+      contentEl.classList.add("ce-timeline-modal");
+      contentEl.createEl("h3", {
+        text: this.mode === "range"
+          ? tr("按起止日期生成时间节点", "Generate Dates by Start & End Range")
+          : tr("向后等长批量生成日期", "Generate Dates Forward")
+      });
+
+      const previewEl = contentEl.createDiv({ cls: "ce-timeline-modal-preview" });
+      const updatePreview = () => {
+        const list = this.computePreview();
+        if (!list.length) {
+          previewEl.setText(tr("暂无可生成的日期，请检查输入。", "No dates to generate."));
+        } else if (list.length <= 5) {
+          previewEl.setText(tr(`将生成 ${list.length} 个节点：${list.join("  →  ")}`, `Will create ${list.length} nodes: ${list.join(" → ")}`));
+        } else {
+          previewEl.setText(tr(
+            `将生成 ${list.length} 个节点：${list[0]} → ${list[1]} → ... → ${list[list.length - 1]}`,
+            `Will create ${list.length} nodes: ${list[0]} → ${list[1]} → ... → ${list[list.length - 1]}`
+          ));
+        }
+      };
+
+      new SettingCtor(contentEl)
+        .setName(tr("生成模式", "Mode"))
+        .addDropdown((dd) => {
+          dd.addOption("forward", tr("向后等长生成（间隔 + 数量）", "Forward (interval + count)"));
+          dd.addOption("range", tr("起止日期生成（起始 + 结束 + 间隔）", "Range (start + end + interval)"));
+          dd.setValue(this.mode);
+          dd.onChange((val) => {
+            this.mode = val;
+            this.onOpen();
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("起始日期 / 编号", "Start date / label"))
+        .setDesc(tr("支持如 2026-01-01、01-15、2026年1月1日、第1章、Day 1", "e.g. 2026-01-01, 01-15, Day 1, 第1章"))
+        .addText((text) => {
+          text.setValue(this.startLabel).onChange((v) => {
+            this.startLabel = v.trim();
+            updatePreview();
+          });
+        });
+
+      if (this.mode === "range") {
+        new SettingCtor(contentEl)
+          .setName(tr("结束日期 / 编号", "End date / label"))
+          .addText((text) => {
+            text.setValue(this.endLabel).onChange((v) => {
+              this.endLabel = v.trim();
+              updatePreview();
+            });
+          });
+      }
+
+      new SettingCtor(contentEl)
+        .setName(tr("间隔时长数值", "Interval step"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "1";
+          text.setValue(String(this.stepCount)).onChange((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 1) {
+              this.stepCount = Math.round(n);
+              updatePreview();
+            }
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("间隔单位", "Interval unit"))
+        .addDropdown((dd) => {
+          dd.addOption("day", tr("天（Day）", "Day"));
+          dd.addOption("week", tr("周（Week）", "Week"));
+          dd.addOption("month", tr("月（Month）", "Month"));
+          dd.addOption("year", tr("年（Year）", "Year"));
+          dd.addOption("custom", tr("数字 / 章节步长", "Numeric / Chapter"));
+          dd.setValue(this.stepUnit);
+          dd.onChange((v) => {
+            this.stepUnit = v;
+            updatePreview();
+          });
+        });
+
+      if (this.mode === "forward") {
+        new SettingCtor(contentEl)
+          .setName(tr("生成数量", "Count"))
+          .addText((text) => {
+            text.inputEl.type = "number";
+            text.inputEl.min = "1";
+            text.inputEl.max = "100";
+            text.setValue(String(this.count)).onChange((v) => {
+              const n = Number(v);
+              if (Number.isFinite(n) && n >= 1) {
+                this.count = Math.min(100, Math.round(n));
+                updatePreview();
+              }
+            });
+          });
+      }
+
+      new SettingCtor(contentEl)
+        .setName(tr("节点等距步长（px，0 表示自动按容器+最小间隔）", "Equal distance step (px, 0 = auto)"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "0";
+          text.setValue(String(this.spacingPx)).onChange((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 0) this.spacingPx = Math.round(n);
+          });
+        });
+
+      updatePreview();
+
+      new SettingCtor(contentEl)
+        .addButton((btn) => {
+          btn.setButtonText(tr("取消", "Cancel")).onClick(() => this.close());
+        })
+        .addButton((btn) => {
+          btn.setButtonText(tr("生成节点", "Generate")).setCta().onClick(() => {
+            const labels = this.computePreview();
+            if (!labels.length) return;
+            this.close();
+            onSubmit({
+              mode: this.mode,
+              labels,
+              stepCount: this.stepCount,
+              stepUnit: this.stepUnit,
+              spacingPx: this.spacingPx
+            });
+          });
+        });
+    }
+
+    computePreview() {
+      if (this.mode === "range") {
+        return generateTimelineRangeDates(this.startLabel, this.endLabel, this.stepCount, this.stepUnit, 100);
+      }
+      return generateTimelineForwardDates(this.startLabel, this.stepCount, this.stepUnit, this.count);
+    }
+  }
+
+  new TimelineBatchGenerateModal().open();
+}
+
+function createTimelineAxisConfigModal(app, meta, onSubmit) {
+  const ModalCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Modal : null;
+  const SettingCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Setting : null;
+  if (!ModalCtor || !SettingCtor) return;
+
+  const isEn = typeof getActiveLanguage === "function" && getActiveLanguage() === "en";
+  const tr = (zh, en) => (isEn ? en : zh);
+
+  class TimelineAxisConfigModal extends ModalCtor {
+    constructor() {
+      super(app);
+      this.orientation = meta.orientation === "horizontal" ? "horizontal" : "vertical";
+      this.minGapPx = Math.max(8, Number(meta.minGapPx) || 36);
+      this.slotGapFromAxis = resolveTimelineSlotGap(meta.slotGapFromAxis, 6);
+      this.defaultSlotWidth = Math.max(120, Number(meta.defaultSlotWidth) || 360);
+      this.defaultSlotHeight = Math.max(60, Number(meta.defaultSlotHeight) || 140);
+      this.accentColor = meta.accentColor || "#10b981";
+    }
+
+    onOpen() {
+      const { contentEl } = this;
+      contentEl.empty();
+      contentEl.classList.add("ce-timeline-modal");
+      contentEl.createEl("h3", { text: tr("此时间轴参数设置", "Timeline Axis Settings") });
+
+      new SettingCtor(contentEl)
+        .setName(tr("显示方向", "Orientation"))
+        .addDropdown((dd) => {
+          dd.addOption("vertical", tr("竖向", "Vertical"));
+          dd.addOption("horizontal", tr("横向", "Horizontal"));
+          dd.setValue(this.orientation);
+          dd.onChange((v) => { this.orientation = v; });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("最小间隔（px）", "Minimum gap (px)"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "8";
+          text.setValue(String(this.minGapPx)).onChange((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 8) this.minGapPx = Math.round(n);
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("容器与轴线距离（px）", "Container gap from axis (px)"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "0";
+          text.inputEl.max = "200";
+          text.setValue(String(this.slotGapFromAxis)).onChange((v) => {
+            if (String(v).trim() === "") return;
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 0) this.slotGapFromAxis = Math.round(n);
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("默认容器宽度（px）", "Default container width (px)"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "140";
+          text.setValue(String(this.defaultSlotWidth)).onChange((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 140) this.defaultSlotWidth = Math.round(n);
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("默认容器高度（px）", "Default container height (px)"))
+        .addText((text) => {
+          text.inputEl.type = "number";
+          text.inputEl.min = "70";
+          text.setValue(String(this.defaultSlotHeight)).onChange((v) => {
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 70) this.defaultSlotHeight = Math.round(n);
+          });
+        });
+
+      new SettingCtor(contentEl)
+        .setName(tr("主题强调色", "Accent color"))
+        .addColorPicker((picker) => {
+          picker.setValue(this.accentColor).onChange((v) => { this.accentColor = v; });
+        });
+
+      new SettingCtor(contentEl)
+        .addButton((btn) => btn.setButtonText(tr("取消", "Cancel")).onClick(() => this.close()))
+        .addButton((btn) => {
+          btn.setButtonText(tr("应用并重排", "Apply & Reflow")).setCta().onClick(() => {
+            this.close();
+            onSubmit({
+              orientation: this.orientation,
+              minGapPx: this.minGapPx,
+              slotGapFromAxis: this.slotGapFromAxis,
+              defaultSlotWidth: this.defaultSlotWidth,
+              defaultSlotHeight: this.defaultSlotHeight,
+              accentColor: this.accentColor
+            });
+          });
+        });
+    }
+  }
+
+  new TimelineAxisConfigModal().open();
+}
+
+var TimelineCanvasExtension = class extends CanvasExtension {
+  constructor() {
+    super(...arguments);
+    this.isReflowing = false;
+    this.axisPositions = /* @__PURE__ */ new Map();
+    this.reflowTimers = /* @__PURE__ */ new Map();
+    this.selectedEntry = null; // { canvas, axisId, entryId }
+    this.inlineEditing = false;
+    this.pendingBlankContextMenu = null;
+    this.activeAxisDrag = /* @__PURE__ */ new Map(); // axisId -> { canvas, axisNode, startAxis, slots, cards }
+    this.activeSlotDrag = /* @__PURE__ */ new Map(); // slotId -> { canvas, axisId, entryId, slotNode }
+    this.pendingCardDrop = null; // { canvas, axisNode, entryId, slotNode, draggedNodes, hintEl }
+    this.activeCardDrag = null; // { canvas, draggedNodes, releasedCardIds: Set }
+    this.draggedCardOrigins = /* @__PURE__ */ new Map(); // cardId -> { canvas, axisId, entryId, slotNodeId } | null
+    this.hoveredSlotByCanvas = /* @__PURE__ */ new WeakMap(); // canvas -> slotNode
+    this.hoverLastNodeElByCanvas = /* @__PURE__ */ new WeakMap(); // canvas -> Element | null
+    this.hoverBoundWrappers = /* @__PURE__ */ new WeakSet(); // wrapperEl
+    this.hoverCleanupFns = /* @__PURE__ */ new Map(); // wrapperEl -> cleanup fn
+    this.historyTxDepth = 0;
+    this.dragHistoryBaselines = /* @__PURE__ */ new WeakMap(); // canvas -> tx baseline
+  }
+
+  isEnabled() {
+    return "timelineFeatureEnabled";
+  }
+
+  getSetting(key) {
+    return getTimelineSetting(this.plugin.settings, key);
+  }
+
+  tr(zh, en) {
+    return timelineText(zh, en);
+  }
+
+  isTimelineAxisData(data) {
+    return Boolean(data && data.ceTimeline && data.ceTimeline.role === "axis");
+  }
+
+  isTimelineSlotData(data) {
+    return Boolean(data && data.ceTimeline && data.ceTimeline.role === "slot");
+  }
+
+  isTimelineAxisNode(node) {
+    if (!node || typeof node.getData !== "function") return false;
+    return this.isTimelineAxisData(node.getData());
+  }
+
+  isTimelineSlotNode(node) {
+    if (!node || typeof node.getData !== "function") return false;
+    return this.isTimelineSlotData(node.getData());
+  }
+
+  makeId(prefix) {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  init() {
+    this.plugin.timelineExtension = this;
+
+    this.plugin.addCommand({
+      id: "timeline-create-vertical",
+      name: () => this.tr("时间轴：新建竖向时间轴", "Timeline: Create vertical timeline"),
+      checkCallback: CanvasHelper.canvasCommand(
+        this.plugin,
+        () => true,
+        (canvas) => this.createTimeline(canvas, "vertical")
+      )
+    });
+
+    this.plugin.addCommand({
+      id: "timeline-create-horizontal",
+      name: () => this.tr("时间轴：新建横向时间轴", "Timeline: Create horizontal timeline"),
+      checkCallback: CanvasHelper.canvasCommand(
+        this.plugin,
+        () => true,
+        (canvas) => this.createTimeline(canvas, "horizontal")
+      )
+    });
+
+    this.plugin.addCommand({
+      id: "timeline-reflow-all",
+      name: () => this.tr("时间轴：重新排版当前画布所有时间轴", "Timeline: Reflow all timelines"),
+      checkCallback: CanvasHelper.canvasCommand(
+        this.plugin,
+        () => true,
+        (canvas) => this.runTimelineHistoryTransaction(canvas, () => this.reflowAllAxes(canvas))
+      )
+    });
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:data-loaded:after",
+      (canvas) => {
+        if (canvas && canvas._ceApplyingHistory) {
+          this.onHistoryRestored(canvas);
+          return;
+        }
+        this.syncAllAxes(canvas, false);
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:undo",
+      (canvas) => {
+        this.onHistoryRestored(canvas);
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:redo",
+      (canvas) => {
+        this.onHistoryRestored(canvas);
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-rendered",
+      (canvas, node) => {
+        if (this.isTimelineAxisNode(node)) {
+          this.rememberAxisPosition(node);
+          this.renderAxisOverlay(canvas, node);
+        } else if (this.isTimelineSlotNode(node)) {
+          this.decorateSlotNode(node, canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-editing-state-changed",
+      (_canvas, node, editing) => {
+        if (_canvas && _canvas._ceApplyingHistory) return;
+        if (editing && this.isTimelineAxisNode(node)) {
+          if (typeof node.setIsEditing === "function") node.setIsEditing(false);
+          return;
+        }
+        if (!editing && !this.isReflowing && this.getSetting("timelineAutoReflow")) {
+          this.scheduleReflow(_canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-moved",
+      (canvas, node, ended) => {
+        if (this.isReflowing || !canvas || !node || canvas._ceApplyingHistory) return;
+        if (this.isTimelineAxisNode(node)) {
+          if (!ended && canvas.isDragging) {
+            this.onAxisDraggingMove(canvas, node);
+          } else if (this.activeAxisDrag.has(node.id)) {
+            const baseline = this.dragHistoryBaselines.get(canvas) || null;
+            if (baseline) this.dragHistoryBaselines.delete(canvas);
+            this.historyTxDepth++;
+            try {
+              this.finalizeAxisDragForNode(canvas, node);
+            } finally {
+              this.historyTxDepth = Math.max(0, this.historyTxDepth - 1);
+            }
+            if (baseline) this.commitTimelineHistoryTransaction(canvas, baseline, { mergeIfAdvanced: true });
+            else this.mergeTimelineHistoryHead(canvas);
+          } else {
+            this.handleAxisMoved(canvas, node);
+          }
+          return;
+        }
+        if (this.isTimelineSlotNode(node)) {
+          if (!ended && canvas.isDragging) {
+            this.ensureSlotDragSnapshot(canvas, node);
+          } else {
+            const baseline = this.dragHistoryBaselines.get(canvas) || null;
+            if (baseline) this.dragHistoryBaselines.delete(canvas);
+            let hadSlot = false;
+            this.historyTxDepth++;
+            try {
+              hadSlot = this.finalizeSlotDrag(canvas);
+            } finally {
+              this.historyTxDepth = Math.max(0, this.historyTxDepth - 1);
+            }
+            if (hadSlot) {
+              if (baseline) this.commitTimelineHistoryTransaction(canvas, baseline, { mergeIfAdvanced: true });
+              else this.mergeTimelineHistoryHead(canvas);
+            }
+          }
+          return;
+        }
+        // Normal non-timeline card
+        if (!ended && canvas.isDragging) {
+          this.onCardDraggingMove(canvas, node);
+        } else {
+          const baseline = this.dragHistoryBaselines.get(canvas) || null;
+          if (baseline) this.dragHistoryBaselines.delete(canvas);
+          let hadCard = false;
+          this.historyTxDepth++;
+          try {
+            hadCard = this.finalizeCardDrag(canvas, node);
+          } finally {
+            this.historyTxDepth = Math.max(0, this.historyTxDepth - 1);
+          }
+          if (hadCard) {
+            if (baseline) this.commitTimelineHistoryTransaction(canvas, baseline, { mergeIfAdvanced: true });
+            else this.mergeTimelineHistoryHead(canvas);
+          }
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-changed",
+      (canvas, node) => {
+        if (this.isReflowing || !canvas || canvas._ceApplyingHistory) return;
+        if (canvas.isDragging || this.activeAxisDrag.size > 0 || this.activeCardDrag) return;
+        if (this.isTimelineAxisNode(node)) {
+          this.handleAxisMoved(canvas, node);
+          this.renderAxisOverlay(canvas, node);
+          return;
+        }
+        if (this.isTimelineSlotNode(node)) {
+          this.decorateSlotNode(node, canvas);
+        }
+        if (this.getSetting("timelineAutoReflow")) {
+          this.scheduleReflow(canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-interaction",
+      (canvas, node) => {
+        this.syncInteractionLayerForAxis(canvas, node);
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-resized",
+      (canvas, node) => {
+        if (this.isReflowing || !canvas || canvas._ceApplyingHistory) return;
+        if (canvas.isDragging || this.activeAxisDrag.size > 0) return;
+        if (this.isTimelineAxisNode(node)) {
+          if (!canvas.readonly && this.hasAxisThicknessMismatch(node)) {
+            this.reflowAxis(canvas, node, null, { historyMode: "merge" });
+            return;
+          }
+          this.renderAxisOverlay(canvas, node);
+          this.scheduleReflow(canvas);
+          return;
+        }
+        if (this.getSetting("timelineAutoReflow")) {
+          this.scheduleReflow(canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:node-removed",
+      (canvas, node) => {
+        if (!canvas || !node || canvas._ceApplyingHistory) return;
+        if (this.isTimelineAxisNode(node)) {
+          this.axisPositions.delete(node.id);
+          this.activeAxisDrag.delete(node.id);
+          const interactionEl = canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.interactionEl;
+          if (interactionEl && typeof interactionEl.removeAttribute === "function") {
+            interactionEl.removeAttribute("data-ce-timeline-axis");
+          }
+          if (this.selectedEntry && this.selectedEntry.axisId === node.id) {
+            this.selectedEntry = null;
+          }
+          return;
+        }
+        if (this.isReflowing) return;
+        if (this.isTimelineSlotNode(node)) {
+          this.activeSlotDrag.delete(node.id);
+          if (this.hoveredSlotByCanvas.get(canvas) === node) {
+            this.setHoveredTimelineSlot(canvas, null, true);
+          }
+          const sData = node.getData();
+          const slotMeta = sData && sData.ceTimeline;
+          if (slotMeta && slotMeta.axisNodeId) {
+            const axisNode = canvas.nodes.get(slotMeta.axisNodeId);
+            if (axisNode && this.isTimelineAxisNode(axisNode)) {
+              const aData = axisNode.getData();
+              const aMeta = aData && aData.ceTimeline;
+              if (aMeta && Array.isArray(aMeta.entries)) {
+                const nextEntries = aMeta.entries.filter((e) => e.slotNodeId !== node.id && e.id !== slotMeta.entryId);
+                if (nextEntries.length !== aMeta.entries.length) {
+                  this.isReflowing = true;
+                  try {
+                    axisNode.setData({ ...aData, ceTimeline: { ...aMeta, entries: nextEntries } });
+                  } finally {
+                    this.isReflowing = false;
+                  }
+                  this.scheduleReflow(canvas);
+                }
+              }
+            }
+          }
+          return;
+        }
+        // Normal card removed: prune from any owning entry's cardIds and reflow
+        const removedSet = new Set([node.id]);
+        let prunedAny = false;
+        for (const axisNode of canvas.nodes.values()) {
+          if (this.isTimelineAxisNode(axisNode) && this.removeCardIdsFromAxis(axisNode, removedSet)) {
+            prunedAny = true;
+          }
+        }
+        if (prunedAny && this.getSetting("timelineAutoReflow")) {
+          this.scheduleReflow(canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:canvas-view-unloaded:before",
+      (view) => {
+        const canvas = view && view.canvas;
+        const wrapperEl = canvas && canvas.wrapperEl;
+        if (wrapperEl && this.hoverCleanupFns.has(wrapperEl)) {
+          this.hoverCleanupFns.get(wrapperEl)();
+          this.hoverCleanupFns.delete(wrapperEl);
+        } else if (canvas) {
+          this.setHoveredTimelineSlot(canvas, null, true);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:dragging-state-changed",
+      (canvas, active) => {
+        if (!canvas || canvas._ceApplyingHistory) return;
+        if (active) {
+          this.setHoveredTimelineSlot(canvas, null, true);
+          this.onCanvasDragStart(canvas);
+          return;
+        }
+        if (this.isReflowing) return;
+
+        const dragBaseline = this.dragHistoryBaselines.get(canvas) || null;
+        this.dragHistoryBaselines.delete(canvas);
+
+        let hadAxisDrag = false;
+        let hadSlotDrag = false;
+        let hadCardAction = false;
+        let anyFallbackAxisMoved = false;
+        let anyAxisHealed = false;
+
+        this.historyTxDepth++;
+        try {
+          hadAxisDrag = this.finalizeAxisDrag(canvas);
+          hadSlotDrag = this.finalizeSlotDrag(canvas);
+          hadCardAction = this.finalizeCardDrag(canvas, null);
+
+          // Fallback sync if an axis moved without firing node-moved, and heal any corrupted axis thickness
+          for (const node of canvas.nodes.values()) {
+            if (!this.isTimelineAxisNode(node)) continue;
+            if (!hadAxisDrag && this.handleAxisMoved(canvas, node)) {
+              anyFallbackAxisMoved = true;
+            }
+            if (!canvas.readonly && this.hasAxisThicknessMismatch(node)) {
+              this.reflowAxis(canvas, node);
+              anyAxisHealed = true;
+            }
+          }
+        } finally {
+          this.historyTxDepth = Math.max(0, this.historyTxDepth - 1);
+        }
+
+        if (hadAxisDrag || hadSlotDrag || hadCardAction || anyFallbackAxisMoved || anyAxisHealed) {
+          if (dragBaseline) {
+            this.commitTimelineHistoryTransaction(canvas, dragBaseline, { mergeIfAdvanced: true });
+          } else {
+            this.mergeTimelineHistoryHead(canvas);
+          }
+        } else if (this.getSetting("timelineAutoReflow")) {
+          this.scheduleReflow(canvas);
+        }
+      }
+    ));
+
+    this.plugin.register(() => {
+      this.clearPendingCardDrop();
+      this.activeAxisDrag.clear();
+      this.activeSlotDrag.clear();
+      this.activeCardDrag = null;
+      this.draggedCardOrigins.clear();
+      for (const timer of this.reflowTimers.values()) window.clearTimeout(timer);
+      this.reflowTimers.clear();
+      for (const cleanup of Array.from(this.hoverCleanupFns.values())) {
+        try { cleanup(); } catch (_) {}
+      }
+      this.hoverCleanupFns.clear();
+      if (this.plugin && typeof this.plugin.getCanvases === "function") {
+        for (const canvas of this.plugin.getCanvases()) {
+          const interactionEl = canvas && canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.interactionEl;
+          if (interactionEl && typeof interactionEl.removeAttribute === "function") {
+            interactionEl.removeAttribute("data-ce-timeline-axis");
+          }
+        }
+      }
+    });
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas-enhance:timeline-settings-changed",
+      () => {
+        for (const canvas of this.plugin.getCanvases()) {
+          this.syncAllAxes(canvas, false);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(this.plugin.app.workspace.on(
+      "canvas:node-menu",
+      (menu, node) => {
+        const canvas = node && node.canvas;
+        if (!canvas) return;
+        if (this.isTimelineAxisNode(node)) {
+          this.populateAxisMenu(menu, canvas, node, null);
+        } else if (this.isTimelineSlotNode(node)) {
+          const data = node.getData();
+          const axisNode = canvas.nodes.get(data.ceTimeline.axisNodeId);
+          if (axisNode && this.isTimelineAxisNode(axisNode)) {
+            this.populateEntryMenu(menu, canvas, axisNode, data.ceTimeline.entryId);
+          }
+        }
+      }
+    ));
+
+    // Keyboard Delete / Backspace for selected date entry
+    this.plugin.registerDomEvent(document, "keydown", (event) => {
+      if (!this.selectedEntry || this.inlineEditing) return;
+      if (event.key !== "Delete" && event.key !== "Backspace") return;
+
+      const activeEl = document.activeElement;
+      if (activeEl && (
+        activeEl.tagName === "INPUT" ||
+        activeEl.tagName === "TEXTAREA" ||
+        activeEl.isContentEditable ||
+        activeEl.closest(".cm-editor")
+      )) {
+        return;
+      }
+
+      const { canvas, axisId, entryId } = this.selectedEntry;
+      if (!canvas || !canvas.nodes) {
+        this.selectedEntry = null;
+        return;
+      }
+      for (const n of canvas.nodes.values()) {
+        if (n.isEditing) return;
+      }
+      const axisNode = canvas.nodes.get(axisId);
+      if (!axisNode || !this.isTimelineAxisNode(axisNode)) {
+        this.selectedEntry = null;
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+      this.deleteDateEntry(canvas, axisNode, entryId);
+    });
+
+    // Clear selected date entry when clicking elsewhere on canvas
+    this.plugin.registerDomEvent(document, "pointerdown", (event) => {
+      if (!this.selectedEntry) return;
+      const target = event.target;
+      if (target && target.closest && target.closest(".ce-timeline-entry")) return;
+      if (target && target.closest && target.closest(".menu")) return;
+      this.clearSelectedEntry();
+    });
+
+    // Inject "Add vertical/horizontal timeline" into blank canvas right-click menu
+    this.plugin.registerDomEvent(document, "contextmenu", (event) => {
+      if (!this.getSetting("timelineFeatureEnabled")) return;
+      const target = event.target;
+      if (!target || !target.closest) return;
+      const wrapper = target.closest(".canvas-wrapper");
+      if (!wrapper) return;
+      if (target.closest(".canvas-node, .canvas-menu, .canvas-controls, .canvas-card-menu, .canvas-path-interaction")) {
+        this.pendingBlankContextMenu = null;
+        return;
+      }
+      const canvas = this.plugin.getCanvases().find((c) => c && c.wrapperEl === wrapper);
+      if (!canvas || canvas.readonly) return;
+      const pos = typeof canvas.posFromEvt === "function" ? canvas.posFromEvt(event) : null;
+      this.pendingBlankContextMenu = { canvas, pos, time: Date.now() };
+    }, true);
+
+    const MenuCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Menu : null;
+    if (MenuCtor && MenuCtor.prototype && typeof Patcher !== "undefined") {
+      const ext = this;
+      Patcher.patchPrototype(this.plugin, MenuCtor.prototype, {
+        showAtMouseEvent: Patcher.OverrideExisting((next) => function(event) {
+          const pending = ext.pendingBlankContextMenu;
+          if (pending && ext.getSetting("timelineFeatureEnabled") && Date.now() - pending.time < 300 && !this._ceTimelineInjected) {
+            this._ceTimelineInjected = true;
+            ext.pendingBlankContextMenu = null;
+            const beforeLen = Array.isArray(this.items) ? this.items.length : -1;
+            let insertAfterIdx = -1;
+            if (Array.isArray(this.items)) {
+              insertAfterIdx = this.items.findIndex((it) => {
+                const title = String((it && it.titleEl && it.titleEl.textContent) || (it && it.title) || "");
+                return /\u521B\u5EFA\u5206\u7EC4|Add group|Create group/i.test(title);
+              });
+            }
+            this.addItem((item) => {
+              item
+                .setTitle(ext.tr("\u6DFB\u52A0\u7AD6\u5411\u65F6\u95F4\u8F74", "Add vertical timeline"))
+                .setIcon("git-commit-vertical")
+                .onClick(() => ext.createTimeline(pending.canvas, "vertical", pending.pos));
+            });
+            this.addItem((item) => {
+              item
+                .setTitle(ext.tr("\u6DFB\u52A0\u6A2A\u5411\u65F6\u95F4\u8F74", "Add horizontal timeline"))
+                .setIcon("git-commit-horizontal")
+                .onClick(() => ext.createTimeline(pending.canvas, "horizontal", pending.pos));
+            });
+            if (insertAfterIdx >= 0 && beforeLen >= 0 && Array.isArray(this.items) && this.items.length === beforeLen + 2) {
+              const added = this.items.splice(beforeLen, 2);
+              this.items.splice(insertAfterIdx + 1, 0, ...added);
+            }
+          }
+          return next.call(this, event);
+        })
+      });
+    }
+
+    // Initial sync for already-open canvases
+    window.setTimeout(() => {
+      for (const canvas of this.plugin.getCanvases()) {
+        this.syncAllAxes(canvas, false);
+      }
+    }, 200);
+  }
+
+  rememberAxisPosition(axisNode) {
+    this.axisPositions.set(axisNode.id, { x: axisNode.x, y: axisNode.y });
+  }
+
+  cancelScheduledReflow(canvas) {
+    if (!canvas || !canvas.wrapperEl) return;
+    const prevTimer = this.reflowTimers.get(canvas.wrapperEl);
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+      this.reflowTimers.delete(canvas.wrapperEl);
+    }
+  }
+
+  beginTimelineHistoryTransaction(canvas) {
+    if (!canvas) return null;
+    this.cancelScheduledReflow(canvas);
+    const rawBefore = typeof canvas.getData === "function" ? canvas.getData() : null;
+    const beforeData = cloneTimelineCanvasData(rawBefore);
+    const beforeJson = beforeData != null ? JSON.stringify(beforeData) : "";
+    let baseIndex = -1;
+
+    if (canvas.history && Array.isArray(canvas.history.data)) {
+      if (canvas.history.data.length === 0 && typeof canvas.pushHistory === "function" && beforeData != null) {
+        canvas.pushHistory(beforeData);
+      } else if (
+        canvas.history.current === canvas.history.data.length - 1 &&
+        typeof canvas.overrideHistory === "function"
+      ) {
+        canvas.overrideHistory();
+      }
+      baseIndex = Number.isInteger(canvas.history.current)
+        ? canvas.history.current
+        : canvas.history.data.length - 1;
+    }
+
+    return { canvas, beforeData, beforeJson, baseIndex };
+  }
+
+  commitTimelineHistoryTransaction(canvas, tx, _options) {
+    if (!canvas || !tx || canvas._ceApplyingHistory) return false;
+    this.cancelScheduledReflow(canvas);
+    const rawAfter = typeof canvas.getData === "function" ? canvas.getData() : null;
+    const afterData = cloneTimelineCanvasData(rawAfter);
+    const afterJson = afterData != null ? JSON.stringify(afterData) : "";
+
+    if (tx.beforeData != null && afterData != null && afterJson === tx.beforeJson) {
+      return false;
+    }
+
+    if (
+      canvas.history &&
+      Array.isArray(canvas.history.data) &&
+      typeof canvas.pushHistory === "function" &&
+      afterData != null
+    ) {
+      if (tx.baseIndex >= 0) {
+        canvas.history.data.length = Math.min(canvas.history.data.length, tx.baseIndex + 1);
+        canvas.history.current = Math.min(tx.baseIndex, canvas.history.data.length - 1);
+      }
+      canvas.pushHistory(afterData);
+      if (typeof canvas.updateHistoryUI === "function") {
+        canvas.updateHistoryUI();
+      }
+      if (typeof canvas.requestSave === "function") {
+        canvas.requestSave(false);
+      }
+      return true;
+    }
+
+    if (typeof canvas.requestSave === "function") {
+      canvas.requestSave();
+    }
+    return true;
+  }
+
+  runTimelineHistoryTransaction(canvas, fn, options) {
+    if (!canvas || canvas._ceApplyingHistory || this.historyTxDepth > 0) {
+      return fn();
+    }
+    const tx = this.beginTimelineHistoryTransaction(canvas);
+    this.historyTxDepth++;
+    let result;
+    try {
+      result = fn();
+    } finally {
+      this.historyTxDepth = Math.max(0, this.historyTxDepth - 1);
+    }
+    this.commitTimelineHistoryTransaction(canvas, tx, options);
+    return result;
+  }
+
+  mergeTimelineHistoryHead(canvas) {
+    if (!canvas || canvas._ceApplyingHistory) return;
+    if (canvas.history && Array.isArray(canvas.history.data) && canvas.history.data.length > 0) {
+      const cur = canvas.history.current;
+      if (cur === canvas.history.data.length - 1 && typeof canvas.getData === "function") {
+        canvas.history.data[cur] = cloneTimelineCanvasData(canvas.getData());
+      }
+      if (typeof canvas.requestSave === "function") {
+        canvas.requestSave(false);
+      }
+      return;
+    }
+    if (typeof canvas.requestSave === "function") {
+      canvas.requestSave();
+    }
+  }
+
+  onHistoryRestored(canvas) {
+    if (!canvas || !canvas.nodes) return;
+    this.cancelScheduledReflow(canvas);
+
+    // Clear transient drag/drop/hover/inline-editing states for this canvas
+    if (this.pendingCardDrop && this.pendingCardDrop.canvas === canvas) {
+      this.clearPendingCardDrop();
+    }
+    for (const [axisId, snap] of Array.from(this.activeAxisDrag.entries())) {
+      if (snap.canvas === canvas) {
+        if (snap.axisNode && snap.axisNode.nodeEl) {
+          snap.axisNode.nodeEl.classList.remove("is-dragging");
+        }
+        this.activeAxisDrag.delete(axisId);
+      }
+    }
+    for (const [slotId, info] of Array.from(this.activeSlotDrag.entries())) {
+      if (info.canvas === canvas) this.activeSlotDrag.delete(slotId);
+    }
+    if (this.activeCardDrag && this.activeCardDrag.canvas === canvas) {
+      this.activeCardDrag = null;
+      this.draggedCardOrigins.clear();
+    }
+    this.dragHistoryBaselines.delete(canvas);
+    this.setHoveredTimelineSlot(canvas, null, true);
+    this.inlineEditing = false;
+
+    // Reconcile selectedEntry: keep if axis & entry still exist on canvas, clear otherwise
+    if (this.selectedEntry && this.selectedEntry.canvas === canvas) {
+      const selAxis = canvas.nodes.get(this.selectedEntry.axisId);
+      const selMeta = selAxis && this.isTimelineAxisNode(selAxis) ? selAxis.getData().ceTimeline : null;
+      const exists = Boolean(
+        selMeta &&
+        Array.isArray(selMeta.entries) &&
+        selMeta.entries.some((e) => e.id === this.selectedEntry.entryId)
+      );
+      if (!exists) {
+        this.selectedEntry = null;
+      }
+    }
+
+    // Refresh axisPositions for restored axes & prune stale IDs not present on any open canvas
+    const liveAxisIdsOnCanvas = new Set();
+    for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxisNode(node)) {
+        liveAxisIdsOnCanvas.add(node.id);
+        this.rememberAxisPosition(node);
+      }
+    }
+    const openCanvases = this.plugin && typeof this.plugin.getCanvases === "function"
+      ? this.plugin.getCanvases()
+      : [canvas];
+    for (const axisId of Array.from(this.axisPositions.keys())) {
+      if (liveAxisIdsOnCanvas.has(axisId)) continue;
+      const existsElsewhere = openCanvases.some((c) => c && c !== canvas && c.nodes && c.nodes.has(axisId));
+      if (!existsElsewhere) {
+        this.axisPositions.delete(axisId);
+      }
+    }
+
+    // Re-render overlays and re-decorate slots without mutating data or calling requestSave
+    this.ensureSlotHoverTracking(canvas);
+    for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxisNode(node)) {
+        this.renderAxisOverlay(canvas, node);
+      } else if (this.isTimelineSlotNode(node)) {
+        this.decorateSlotNode(node, canvas);
+      }
+    }
+
+    const targetNode = canvas.nodeInteractionLayer ? canvas.nodeInteractionLayer.target : null;
+    this.syncInteractionLayerForAxis(canvas, targetNode);
+  }
+
+  moveNodePosition(node, nextX, nextY) {
+    if (!node || typeof node.getData !== "function") return false;
+    const rx = Math.round(nextX);
+    const ry = Math.round(nextY);
+    if (Math.abs(node.x - rx) < 0.01 && Math.abs(node.y - ry) < 0.01) return false;
+    if (typeof node.moveTo === "function") {
+      node.moveTo({ x: rx, y: ry });
+    }
+    const nData = node.getData();
+    if (nData && (nData.x !== rx || nData.y !== ry)) {
+      node.setData({ ...nData, x: rx, y: ry });
+    }
+    return true;
+  }
+
+  collectAxisSlotsAndCards(canvas, axisNode) {
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    const slots = [];
+    const cards = [];
+    if (!meta || !Array.isArray(meta.entries)) return { slots, cards };
+
+    const seenSlotIds = new Set();
+    const seenCardIds = new Set();
+    const sel = canvas && canvas.selection;
+
+    for (const entry of meta.entries) {
+      const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+      if (!slotNode || seenSlotIds.has(slotNode.id)) continue;
+      seenSlotIds.add(slotNode.id);
+      const slotInSelection = Boolean(sel && typeof sel.has === "function" && sel.has(slotNode));
+      slots.push({
+        entry,
+        node: slotNode,
+        startX: slotNode.x,
+        startY: slotNode.y,
+        inSelection: slotInSelection
+      });
+
+      const slotRect = { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height };
+      const entryCards = this.getEntryChildCards(canvas, axisNode, entry, slotNode, null, seenCardIds);
+      for (const cardNode of entryCards) {
+        seenCardIds.add(cardNode.id);
+        const cardInSelection = Boolean(sel && typeof sel.has === "function" && sel.has(cardNode));
+        // If the slot group itself is selected in canvas.selection, Obsidian already drags cards geometrically inside it
+        const geoInside = !isCardOutsideTimelineSlot(
+          { x: cardNode.x, y: cardNode.y, width: cardNode.width, height: cardNode.height },
+          slotRect,
+          8
+        );
+        cards.push({
+          entryId: entry.id,
+          node: cardNode,
+          startX: cardNode.x,
+          startY: cardNode.y,
+          inSelection: cardInSelection || (slotInSelection && geoInside)
+        });
+      }
+    }
+
+    return { slots, cards };
+  }
+
+  onCanvasDragStart(canvas) {
+    if (!canvas || canvas._ceApplyingHistory || !canvas.selection || canvas.selection.size === 0) return;
+    if (!this.dragHistoryBaselines.has(canvas)) {
+      const baseline = this.beginTimelineHistoryTransaction(canvas);
+      if (baseline) this.dragHistoryBaselines.set(canvas, baseline);
+    }
+    const selectedNormalCards = [];
+    let hasTimelineAxisSelected = false;
+
+    for (const node of canvas.selection) {
+      if (!node || !canvas.nodes || !canvas.nodes.has(node.id)) continue;
+      if (this.isTimelineAxisNode(node)) {
+        hasTimelineAxisSelected = true;
+        this.ensureAxisDragSnapshot(canvas, node);
+      } else if (this.isTimelineSlotNode(node)) {
+        this.ensureSlotDragSnapshot(canvas, node);
+      } else {
+        selectedNormalCards.push(node);
+      }
+    }
+
+    if (!hasTimelineAxisSelected && selectedNormalCards.length > 0) {
+      this.draggedCardOrigins.clear();
+      for (const card of selectedNormalCards) {
+        this.draggedCardOrigins.set(card.id, this.findCardOwningSlot(canvas, card, false));
+      }
+      this.activeCardDrag = {
+        canvas,
+        draggedNodes: selectedNormalCards,
+        releasedCardIds: new Set()
+      };
+    }
+  }
+
+  ensureAxisDragSnapshot(canvas, axisNode) {
+    let snap = this.activeAxisDrag.get(axisNode.id);
+    if (snap && snap.canvas === canvas) return snap;
+
+    const prev = this.axisPositions.get(axisNode.id);
+    const startX = prev && Number.isFinite(prev.x)
+      ? prev.x
+      : (Number.isFinite(axisNode.prevX) ? axisNode.prevX : axisNode.x);
+    const startY = prev && Number.isFinite(prev.y)
+      ? prev.y
+      : (Number.isFinite(axisNode.prevY) ? axisNode.prevY : axisNode.y);
+
+    const { slots, cards } = this.collectAxisSlotsAndCards(canvas, axisNode);
+    snap = {
+      canvas,
+      axisNode,
+      startAxis: { x: startX, y: startY },
+      slots,
+      cards
+    };
+    this.activeAxisDrag.set(axisNode.id, snap);
+    return snap;
+  }
+
+  onAxisDraggingMove(canvas, axisNode) {
+    // Cancel any stray card drop UI if an axis drag starts
+    if (this.pendingCardDrop) this.clearPendingCardDrop();
+    this.activeCardDrag = null;
+
+    const snap = this.ensureAxisDragSnapshot(canvas, axisNode);
+    const dx = axisNode.x - snap.startAxis.x;
+    const dy = axisNode.y - snap.startAxis.y;
+
+    if (axisNode.nodeEl) axisNode.nodeEl.classList.add("is-dragging");
+
+    this.isReflowing = true;
+    try {
+      for (const slot of snap.slots) {
+        if (slot.inSelection || !canvas.nodes.has(slot.node.id)) continue;
+        this.moveNodePosition(slot.node, slot.startX + dx, slot.startY + dy);
+      }
+      for (const card of snap.cards) {
+        if (card.inSelection || !canvas.nodes.has(card.node.id)) continue;
+        this.moveNodePosition(card.node, card.startX + dx, card.startY + dy);
+      }
+    } finally {
+      this.isReflowing = false;
+    }
+  }
+
+  finalizeAxisDragForNode(canvas, axisNode) {
+    const snap = this.activeAxisDrag.get(axisNode.id);
+    if (!snap || snap.canvas !== canvas) return false;
+    this.activeAxisDrag.delete(axisNode.id);
+
+    if (axisNode.nodeEl) axisNode.nodeEl.classList.remove("is-dragging");
+
+    const dx = axisNode.x - snap.startAxis.x;
+    const dy = axisNode.y - snap.startAxis.y;
+
+    this.isReflowing = true;
+    try {
+      for (const slot of snap.slots) {
+        if (slot.inSelection || !canvas.nodes.has(slot.node.id)) continue;
+        this.moveNodePosition(slot.node, slot.startX + dx, slot.startY + dy);
+      }
+      for (const card of snap.cards) {
+        if (card.inSelection || !canvas.nodes.has(card.node.id)) continue;
+        this.moveNodePosition(card.node, card.startX + dx, card.startY + dy);
+      }
+    } finally {
+      this.isReflowing = false;
+    }
+
+    this.rememberAxisPosition(axisNode);
+    if (this.historyTxDepth === 0 && typeof canvas.requestSave === "function") {
+      canvas.requestSave();
+    }
+    return true;
+  }
+
+  finalizeAxisDrag(canvas) {
+    let finalized = false;
+    for (const [axisId, snap] of Array.from(this.activeAxisDrag.entries())) {
+      if (snap.canvas !== canvas) continue;
+      if (this.finalizeAxisDragForNode(canvas, snap.axisNode)) {
+        finalized = true;
+      } else {
+        this.activeAxisDrag.delete(axisId);
+      }
+    }
+    return finalized;
+  }
+
+  ensureSlotDragSnapshot(canvas, slotNode) {
+    if (this.activeSlotDrag.has(slotNode.id)) return;
+    const sData = slotNode.getData();
+    const slotMeta = sData && sData.ceTimeline;
+    if (!slotMeta || !slotMeta.axisNodeId || !slotMeta.entryId) return;
+    const axisNode = canvas.nodes.get(slotMeta.axisNodeId);
+    if (!axisNode || !this.isTimelineAxisNode(axisNode)) return;
+
+    // Persist any geometric children into entry.cardIds right before slot drag so no card is ever lost
+    const aData = axisNode.getData();
+    const aMeta = aData && aData.ceTimeline;
+    if (aMeta && Array.isArray(aMeta.entries)) {
+      const entry = aMeta.entries.find((e) => e.id === slotMeta.entryId);
+      if (entry) {
+        const children = this.getEntryChildCards(canvas, axisNode, entry, slotNode);
+        const mergedIds = children.map((c) => c.id);
+        const prevIds = Array.isArray(entry.cardIds) ? entry.cardIds : [];
+        if (mergedIds.length !== prevIds.length || mergedIds.some((id, i) => prevIds[i] !== id)) {
+          this.isReflowing = true;
+          try {
+            const nextEntries = aMeta.entries.map((e) => e.id === entry.id ? { ...e, cardIds: mergedIds, cardCount: mergedIds.length } : e);
+            axisNode.setData({ ...aData, ceTimeline: { ...aMeta, entries: nextEntries } });
+          } finally {
+            this.isReflowing = false;
+          }
+        }
+      }
+    }
+
+    this.activeSlotDrag.set(slotNode.id, {
+      canvas,
+      axisId: slotMeta.axisNodeId,
+      entryId: slotMeta.entryId,
+      slotNode
+    });
+  }
+
+  finalizeSlotDrag(canvas) {
+    let hadAny = false;
+    const affectedAxisIds = new Set();
+    for (const [slotId, info] of Array.from(this.activeSlotDrag.entries())) {
+      if (info.canvas !== canvas) continue;
+      this.activeSlotDrag.delete(slotId);
+      affectedAxisIds.add(info.axisId);
+      hadAny = true;
+    }
+    if (hadAny && this.activeAxisDrag.size === 0) {
+      for (const axisId of affectedAxisIds) {
+        const axisNode = canvas.nodes.get(axisId);
+        if (axisNode && this.isTimelineAxisNode(axisNode)) {
+          this.reflowAxis(canvas, axisNode);
+        }
+      }
+    }
+    return hadAny;
+  }
+
+  handleAxisMoved(canvas, axisNode) {
+    const prev = this.axisPositions.get(axisNode.id);
+    if (!prev) {
+      this.rememberAxisPosition(axisNode);
+      return false;
+    }
+    const dx = axisNode.x - prev.x;
+    const dy = axisNode.y - prev.y;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return false;
+
+    this.rememberAxisPosition(axisNode);
+    const { slots, cards } = this.collectAxisSlotsAndCards(canvas, axisNode);
+    if (slots.length === 0 && cards.length === 0) return false;
+
+    this.isReflowing = true;
+    try {
+      for (const slot of slots) {
+        if (slot.inSelection) continue;
+        this.moveNodePosition(slot.node, slot.startX + dx, slot.startY + dy);
+      }
+      for (const card of cards) {
+        if (card.inSelection) continue;
+        this.moveNodePosition(card.node, card.startX + dx, card.startY + dy);
+      }
+      if (this.historyTxDepth === 0) {
+        this.mergeTimelineHistoryHead(canvas);
+      }
+    } finally {
+      this.isReflowing = false;
+    }
+    return true;
+  }
+
+  findCardOwningSlot(canvas, cardNode, usePrevPos) {
+    if (!canvas || !cardNode) return null;
+    // 1. Explicit persisted cardIds take priority
+    for (const axisNode of canvas.nodes.values()) {
+      if (!this.isTimelineAxisNode(axisNode)) continue;
+      const meta = axisNode.getData().ceTimeline;
+      if (!meta || !Array.isArray(meta.entries)) continue;
+      for (const entry of meta.entries) {
+        if (Array.isArray(entry.cardIds) && entry.cardIds.includes(cardNode.id) && entry.slotNodeId) {
+          return { canvas, axisId: axisNode.id, entryId: entry.id, slotNodeId: entry.slotNodeId };
+        }
+      }
+    }
+    // 2. Fallback to geometric containment (using pre-move coords if requested)
+    const cx = (usePrevPos && Number.isFinite(cardNode.prevX) ? cardNode.prevX : cardNode.x) + cardNode.width / 2;
+    const cy = (usePrevPos && Number.isFinite(cardNode.prevY) ? cardNode.prevY : cardNode.y) + cardNode.height / 2;
+    const tol = 8;
+    for (const axisNode of canvas.nodes.values()) {
+      if (!this.isTimelineAxisNode(axisNode)) continue;
+      const meta = axisNode.getData().ceTimeline;
+      if (!meta || !Array.isArray(meta.entries)) continue;
+      for (const entry of meta.entries) {
+        const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+        if (!slotNode) continue;
+        if (
+          cx >= slotNode.x - tol &&
+          cx <= slotNode.x + slotNode.width + tol &&
+          cy >= slotNode.y - tol &&
+          cy <= slotNode.y + slotNode.height + tol
+        ) {
+          return { canvas, axisId: axisNode.id, entryId: entry.id, slotNodeId: slotNode.id };
+        }
+      }
+    }
+    return null;
+  }
+
+  getDraggedNormalCards(canvas, draggedNode) {
+    const out = [];
+    if (canvas && canvas.selection && canvas.selection.size > 1 && canvas.selection.has(draggedNode)) {
+      for (const n of canvas.selection) {
+        if (!n || !canvas.nodes || !canvas.nodes.has(n.id)) continue;
+        if (this.isTimelineAxisNode(n) || this.isTimelineSlotNode(n)) continue;
+        out.push(n);
+      }
+    } else if (draggedNode && !this.isTimelineAxisNode(draggedNode) && !this.isTimelineSlotNode(draggedNode)) {
+      out.push(draggedNode);
+    }
+    return out;
+  }
+
+  onCardDraggingMove(canvas, draggedNode) {
+    if (!canvas || canvas.readonly || !canvas.isDragging) {
+      this.clearPendingCardDrop();
+      return;
+    }
+    // Skip card drop-in when an axis or slot itself is being dragged
+    if (this.activeAxisDrag.size > 0 || this.activeSlotDrag.size > 0) {
+      this.clearPendingCardDrop();
+      return;
+    }
+
+    const draggedNodes = this.getDraggedNormalCards(canvas, draggedNode);
+    if (draggedNodes.length === 0) {
+      this.clearPendingCardDrop();
+      return;
+    }
+
+    // Lazily initialize origins on first move tick if dragging-state-changed didn't pre-populate
+    if (!this.activeCardDrag || this.activeCardDrag.canvas !== canvas) {
+      this.draggedCardOrigins.clear();
+      for (const c of draggedNodes) {
+        this.draggedCardOrigins.set(c.id, this.findCardOwningSlot(canvas, c, true));
+      }
+      this.activeCardDrag = {
+        canvas,
+        draggedNodes,
+        releasedCardIds: new Set()
+      };
+    } else {
+      this.activeCardDrag.draggedNodes = draggedNodes;
+      for (const c of draggedNodes) {
+        if (!this.draggedCardOrigins.has(c.id)) {
+          this.draggedCardOrigins.set(c.id, this.findCardOwningSlot(canvas, c, true));
+        }
+      }
+    }
+
+    // Combined bounding box of dragged card(s)
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const c of draggedNodes) {
+      if (c.x < minX) minX = c.x;
+      if (c.y < minY) minY = c.y;
+      if (c.x + c.width > maxX) maxX = c.x + c.width;
+      if (c.y + c.height > maxY) maxY = c.y + c.height;
+    }
+    const draggedRect = {
+      x: minX,
+      y: minY,
+      width: Math.max(1, maxX - minX),
+      height: Math.max(1, maxY - minY)
+    };
+
+    // Gather all timeline slot candidates on canvas
+    const candidates = [];
+    for (const axisNode of canvas.nodes.values()) {
+      if (!this.isTimelineAxisNode(axisNode)) continue;
+      const meta = axisNode.getData().ceTimeline;
+      if (!meta || !Array.isArray(meta.entries)) continue;
+      for (const entry of meta.entries) {
+        const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+        if (!slotNode || !slotNode.nodeEl) continue;
+        candidates.push({
+          axisId: axisNode.id,
+          axisNode,
+          entryId: entry.id,
+          slotNodeId: slotNode.id,
+          slotNode,
+          label: entry.label || "",
+          rect: { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height }
+        });
+      }
+    }
+
+    const bestTarget = findBestTimelineSlotDropTarget(draggedRect, candidates, TIMELINE_DROP_HIT_MARGIN);
+
+    if (bestTarget) {
+      // Skip drop hint if EVERY dragged card already originated inside this exact same slot
+      const allAlreadyInSameSlot = draggedNodes.every((c) => {
+        const origin = this.draggedCardOrigins.get(c.id);
+        return Boolean(origin && origin.slotNodeId === bestTarget.slotNodeId);
+      });
+
+      for (const c of draggedNodes) {
+        this.activeCardDrag.releasedCardIds.delete(c.id);
+      }
+
+      if (allAlreadyInSameSlot) {
+        this.clearPendingCardDrop();
+      } else {
+        this.showCardDropHint(canvas, bestTarget, draggedNodes);
+      }
+      return;
+    }
+
+    // No target slot hovered: clear green hint and check for drag-out release
+    this.clearPendingCardDrop();
+    for (const c of draggedNodes) {
+      const origin = this.draggedCardOrigins.get(c.id);
+      if (!origin) continue;
+      const originSlot = canvas.nodes.get(origin.slotNodeId);
+      if (!originSlot) continue;
+      const outside = isCardOutsideTimelineSlot(
+        { x: c.x, y: c.y, width: c.width, height: c.height },
+        { x: originSlot.x, y: originSlot.y, width: originSlot.width, height: originSlot.height },
+        TIMELINE_DROP_HIT_MARGIN
+      );
+      if (outside) {
+        this.activeCardDrag.releasedCardIds.add(c.id);
+      } else {
+        this.activeCardDrag.releasedCardIds.delete(c.id);
+      }
+    }
+  }
+
+  showCardDropHint(canvas, target, draggedNodes) {
+    const slotNode = target.slotNode;
+    if (!slotNode || !slotNode.nodeEl) return;
+
+    const label = target.label || "";
+    const count = draggedNodes.length;
+    const hintText = count > 1
+      ? this.tr(`+ 松开加入 ${count} 张卡片到「${label}」`, `+ Drop ${count} cards into "${label}"`)
+      : this.tr(`+ 松开加入「${label}」`, `+ Drop to add to "${label}"`);
+
+    if (
+      this.pendingCardDrop &&
+      this.pendingCardDrop.slotNode === slotNode &&
+      this.pendingCardDrop.hintEl &&
+      slotNode.nodeEl.contains(this.pendingCardDrop.hintEl)
+    ) {
+      this.pendingCardDrop.draggedNodes = draggedNodes;
+      if (this.pendingCardDrop.hintEl.textContent !== hintText) {
+        this.pendingCardDrop.hintEl.textContent = hintText;
+      }
+      return;
+    }
+
+    this.clearPendingCardDrop();
+
+    slotNode.nodeEl.classList.add("ce-timeline-slot-drop-target");
+    const hintEl = slotNode.nodeEl.ownerDocument.createElement("div");
+    hintEl.className = "ce-timeline-drop-hint";
+    hintEl.textContent = hintText;
+    slotNode.nodeEl.appendChild(hintEl);
+
+    this.pendingCardDrop = {
+      canvas,
+      axisNode: target.axisNode,
+      entryId: target.entryId,
+      slotNode,
+      draggedNodes,
+      hintEl
+    };
+  }
+
+  clearPendingCardDrop() {
+    if (!this.pendingCardDrop) return;
+    const { slotNode, hintEl } = this.pendingCardDrop;
+    if (hintEl && hintEl.parentNode) {
+      hintEl.remove();
+    }
+    if (slotNode && slotNode.nodeEl) {
+      slotNode.nodeEl.classList.remove("ce-timeline-slot-drop-target");
+    }
+    this.pendingCardDrop = null;
+  }
+
+  removeCardIdsFromAxis(axisNode, cardIdSet) {
+    if (!axisNode || !cardIdSet || cardIdSet.size === 0) return false;
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || !Array.isArray(meta.entries)) return false;
+
+    let changed = false;
+    const nextEntries = meta.entries.map((entry) => {
+      if (!Array.isArray(entry.cardIds) || entry.cardIds.length === 0) return entry;
+      const filtered = entry.cardIds.filter((id) => !cardIdSet.has(id));
+      if (filtered.length !== entry.cardIds.length) {
+        changed = true;
+        return { ...entry, cardIds: filtered, cardCount: filtered.length };
+      }
+      return entry;
+    });
+
+    if (changed) {
+      const prevReflowing = this.isReflowing;
+      this.isReflowing = true;
+      try {
+        axisNode.setData({ ...data, ceTimeline: { ...meta, entries: nextEntries } });
+      } finally {
+        this.isReflowing = prevReflowing;
+      }
+    }
+    return changed;
+  }
+
+  finalizeCardDrag(canvas, fallbackNode) {
+    const pending = this.pendingCardDrop;
+    const dragState = this.activeCardDrag;
+    const origins = new Map(this.draggedCardOrigins);
+
+    this.clearPendingCardDrop();
+    if (dragState && dragState.canvas === canvas) {
+      this.activeCardDrag = null;
+      this.draggedCardOrigins.clear();
+    }
+
+    // 1. Active green drop target -> snap dropped card(s) neatly inside target slot & reflow
+    if (pending && pending.canvas === canvas) {
+      const { axisNode, entryId, slotNode, draggedNodes } = pending;
+      if (axisNode && slotNode && canvas.nodes.has(axisNode.id) && canvas.nodes.has(slotNode.id)) {
+        const droppedCards = draggedNodes.filter((n) => n && canvas.nodes.has(n.id));
+        if (droppedCards.length > 0) {
+          const droppedIds = new Set(droppedCards.map((c) => c.id));
+          const affectedAxisIds = new Set([axisNode.id]);
+
+          // Remove dropped IDs from any previous slot's cardIds across all axes
+          for (const otherAxis of canvas.nodes.values()) {
+            if (!this.isTimelineAxisNode(otherAxis)) continue;
+            if (this.removeCardIdsFromAxis(otherAxis, droppedIds)) {
+              affectedAxisIds.add(otherAxis.id);
+            }
+          }
+
+          const aData = axisNode.getData();
+          const aMeta = aData && aData.ceTimeline;
+          const targetEntry = aMeta && Array.isArray(aMeta.entries)
+            ? aMeta.entries.find((e) => e.id === entryId)
+            : null;
+
+          if (targetEntry) {
+            const pad = Math.max(8, Number(aMeta.cardPadding) || Number(this.getSetting("timelineCardPadding")) || 16);
+            const existingChildren = this.getEntryChildCards(canvas, axisNode, targetEntry, slotNode, droppedIds);
+            const existingRects = existingChildren.map((c) => ({ x: c.x, y: c.y, width: c.width, height: c.height }));
+            const slotRect = { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height };
+            const dropPositions = computeTimelineCardDropPositions(
+              slotRect,
+              existingRects,
+              droppedCards.map((c) => ({ width: c.width, height: c.height })),
+              pad,
+              TIMELINE_CARD_STACK_GAP
+            );
+
+            this.isReflowing = true;
+            try {
+              for (let i = 0; i < droppedCards.length; i++) {
+                this.moveNodePosition(droppedCards[i], dropPositions[i].x, dropPositions[i].y);
+              }
+              const mergedIds = Array.from(new Set([
+                ...existingChildren.map((c) => c.id),
+                ...droppedCards.map((c) => c.id)
+              ]));
+              const nextEntries = aMeta.entries.map((e) =>
+                e.id === entryId ? { ...e, cardIds: mergedIds, cardCount: mergedIds.length } : e
+              );
+              axisNode.setData({ ...aData, ceTimeline: { ...aMeta, entries: nextEntries } });
+            } finally {
+              this.isReflowing = false;
+            }
+
+            // Immediately reflow target axis so slot auto-resizes & cascades subsequent slots
+            this.reflowAxis(canvas, axisNode);
+            // Also shrink any other axis that lost a card
+            for (const otherAxisId of affectedAxisIds) {
+              if (otherAxisId === axisNode.id) continue;
+              const otherAxis = canvas.nodes.get(otherAxisId);
+              if (otherAxis && this.isTimelineAxisNode(otherAxis)) {
+                this.reflowAxis(canvas, otherAxis, droppedIds);
+              }
+            }
+          }
+        }
+      }
+      return true;
+    }
+
+    // 2. Card(s) dragged OUT of a previous slot -> detach cleanly and shrink old slot without snapping back
+    const candidatesToCheck = dragState && dragState.canvas === canvas
+      ? dragState.draggedNodes
+      : (fallbackNode && !this.isTimelineAxisNode(fallbackNode) && !this.isTimelineSlotNode(fallbackNode) ? [fallbackNode] : []);
+
+    if (candidatesToCheck.length > 0) {
+      const releasedByAxis = new Map();
+      for (const c of candidatesToCheck) {
+        if (!c || !canvas.nodes.has(c.id)) continue;
+        const origin = origins.has(c.id) ? origins.get(c.id) : this.findCardOwningSlot(canvas, c, true);
+        if (!origin) continue;
+        const originSlot = canvas.nodes.get(origin.slotNodeId);
+        if (!originSlot) continue;
+        const markedReleased = Boolean(dragState && dragState.releasedCardIds && dragState.releasedCardIds.has(c.id));
+        const outsideNow = isCardOutsideTimelineSlot(
+          { x: c.x, y: c.y, width: c.width, height: c.height },
+          { x: originSlot.x, y: originSlot.y, width: originSlot.width, height: originSlot.height },
+          TIMELINE_DROP_HIT_MARGIN
+        );
+        if (markedReleased || outsideNow) {
+          if (!releasedByAxis.has(origin.axisId)) releasedByAxis.set(origin.axisId, new Set());
+          releasedByAxis.get(origin.axisId).add(c.id);
+        }
+      }
+
+      if (releasedByAxis.size > 0) {
+        for (const [axisId, releasedSet] of releasedByAxis.entries()) {
+          const axisNode = canvas.nodes.get(axisId);
+          if (!axisNode || !this.isTimelineAxisNode(axisNode)) continue;
+          this.removeCardIdsFromAxis(axisNode, releasedSet);
+          this.reflowAxis(canvas, axisNode, releasedSet);
+        }
+        return true;
+      }
+
+      // Keyboard nudge or in-slot move when ended
+      if (fallbackNode && this.getSetting("timelineAutoReflow")) {
+        this.scheduleReflow(canvas);
+      }
+    }
+
+    return false;
+  }
+
+  scheduleReflow(canvas) {
+    if (!canvas || !canvas.wrapperEl || canvas._ceApplyingHistory) return;
+    const prevTimer = this.reflowTimers.get(canvas.wrapperEl);
+    if (prevTimer) window.clearTimeout(prevTimer);
+    const timer = window.setTimeout(() => {
+      this.reflowTimers.delete(canvas.wrapperEl);
+      if (canvas._ceApplyingHistory || canvas.isDragging || this.activeAxisDrag.size > 0 || this.activeCardDrag) return;
+      this.reflowAllAxes(canvas, { historyMode: "merge" });
+    }, 60);
+    this.reflowTimers.set(canvas.wrapperEl, timer);
+  }
+
+  migrateTimelineMetaIfNeeded(axisNode) {
+    if (!axisNode || typeof axisNode.getData !== "function") return false;
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || meta.role !== "axis") return false;
+    const version = Number(meta.version) || 0;
+    if (version >= 2) return false;
+
+    const nextMeta = { ...meta, version: 2 };
+    let needsReflow = false;
+    if (Number(meta.slotGapFromAxis) === 28) {
+      nextMeta.slotGapFromAxis = 6;
+      needsReflow = true;
+    }
+
+    const prevReflowing = this.isReflowing;
+    this.isReflowing = true;
+    try {
+      axisNode.setData({ ...data, ceTimeline: nextMeta });
+    } finally {
+      this.isReflowing = prevReflowing;
+    }
+    return needsReflow;
+  }
+
+  syncInteractionLayerForAxis(canvas, targetNode) {
+    const interactionEl = canvas && canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.interactionEl;
+    if (!interactionEl) return;
+    if (targetNode && this.isTimelineAxisNode(targetNode)) {
+      if (typeof interactionEl.setAttribute === "function") {
+        interactionEl.setAttribute("data-ce-timeline-axis", "true");
+      }
+    } else if (typeof interactionEl.removeAttribute === "function") {
+      interactionEl.removeAttribute("data-ce-timeline-axis");
+    }
+  }
+
+  hasAxisThicknessMismatch(axisNode) {
+    if (!axisNode || typeof axisNode.getData !== "function") return false;
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || meta.role !== "axis") return false;
+    const isVert = meta.orientation !== "horizontal";
+    return isVert
+      ? Math.abs(axisNode.width - TIMELINE_AXIS_THICKNESS_V) >= 1
+      : Math.abs(axisNode.height - TIMELINE_AXIS_THICKNESS_H) >= 1;
+  }
+
+  needsAxisGeometryHeal(canvas, axisNode) {
+    if (!canvas || !axisNode || typeof axisNode.getData !== "function") return false;
+    if (this.hasAxisThicknessMismatch(axisNode)) return true;
+
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || meta.role !== "axis") return false;
+
+    const isVert = meta.orientation !== "horizontal";
+    const expectedThickness = isVert ? TIMELINE_AXIS_THICKNESS_V : TIMELINE_AXIS_THICKNESS_H;
+    const slotGap = resolveTimelineSlotGap(meta.slotGapFromAxis, 6);
+    const expectedCross = isVert
+      ? axisNode.x + expectedThickness + slotGap
+      : axisNode.y + expectedThickness + slotGap;
+
+    const entries = Array.isArray(meta.entries) ? meta.entries : [];
+    for (const entry of entries) {
+      const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+      if (!slotNode) continue;
+      const actualCross = isVert ? slotNode.x : slotNode.y;
+      if (Math.abs(actualCross - expectedCross) >= 2) return true;
+    }
+    return false;
+  }
+
+  setHoveredTimelineSlot(canvas, nextSlotNode, resetLast) {
+    if (!canvas) return;
+    if (resetLast && this.hoverLastNodeElByCanvas) {
+      this.hoverLastNodeElByCanvas.delete(canvas);
+    }
+    const prevSlot = this.hoveredSlotByCanvas.get(canvas) || null;
+    if (prevSlot === nextSlotNode) {
+      if (nextSlotNode && nextSlotNode.nodeEl && nextSlotNode.nodeEl.classList) {
+        nextSlotNode.nodeEl.classList.add("ce-timeline-slot-card-hovered");
+      }
+      return;
+    }
+    if (prevSlot && prevSlot.nodeEl && prevSlot.nodeEl.classList) {
+      prevSlot.nodeEl.classList.remove("ce-timeline-slot-card-hovered");
+    }
+    if (nextSlotNode && nextSlotNode.nodeEl && nextSlotNode.nodeEl.classList) {
+      nextSlotNode.nodeEl.classList.add("ce-timeline-slot-card-hovered");
+      this.hoveredSlotByCanvas.set(canvas, nextSlotNode);
+    } else {
+      this.hoveredSlotByCanvas.delete(canvas);
+    }
+  }
+
+  findNodeByElement(canvas, nodeEl) {
+    if (!canvas || !canvas.nodes || !nodeEl) return null;
+    for (const node of canvas.nodes.values()) {
+      if (node && node.nodeEl === nodeEl) return node;
+    }
+    return null;
+  }
+
+  handleSlotHoverPointerOver(canvas, event) {
+    if (!canvas || canvas.readonly || canvas.isDragging || this.activeAxisDrag.size > 0 || this.activeCardDrag) {
+      this.setHoveredTimelineSlot(canvas, null);
+      return;
+    }
+    const target = event && event.target;
+    const nodeEl = target && typeof target.closest === "function" ? target.closest(".canvas-node") : null;
+    if (!nodeEl) {
+      this.setHoveredTimelineSlot(canvas, null);
+      return;
+    }
+    if (nodeEl.classList && nodeEl.classList.contains("ce-timeline-slot")) {
+      const slotNode = this.findNodeByElement(canvas, nodeEl);
+      this.setHoveredTimelineSlot(canvas, slotNode || null);
+      return;
+    }
+    if (nodeEl.classList && nodeEl.classList.contains("ce-timeline-axis")) {
+      this.setHoveredTimelineSlot(canvas, null);
+      return;
+    }
+    const cardNode = this.findNodeByElement(canvas, nodeEl);
+    if (!cardNode || this.isTimelineAxisNode(cardNode) || this.isTimelineSlotNode(cardNode)) {
+      this.setHoveredTimelineSlot(canvas, null);
+      return;
+    }
+    const owner = this.findCardOwningSlot(canvas, cardNode, true);
+    const ownerSlot = owner && owner.slotNodeId ? canvas.nodes.get(owner.slotNodeId) : null;
+    this.setHoveredTimelineSlot(canvas, ownerSlot || null);
+  }
+
+  ensureSlotHoverTracking(canvas) {
+    const wrapperEl = canvas && canvas.wrapperEl;
+    if (!wrapperEl || this.hoverBoundWrappers.has(wrapperEl)) return;
+    this.hoverBoundWrappers.add(wrapperEl);
+
+    const onPointerOver = (event) => {
+      if (canvas.readonly || canvas.isDragging || this.activeAxisDrag.size > 0 || this.activeCardDrag) {
+        this.setHoveredTimelineSlot(canvas, null, true);
+        return;
+      }
+      const target = event && event.target;
+      const nodeEl = target && typeof target.closest === "function" ? target.closest(".canvas-node") : null;
+      if (this.hoverLastNodeElByCanvas.has(canvas) && this.hoverLastNodeElByCanvas.get(canvas) === nodeEl) return;
+      this.hoverLastNodeElByCanvas.set(canvas, nodeEl);
+      this.handleSlotHoverPointerOver(canvas, event);
+    };
+    const onPointerLeave = () => {
+      this.setHoveredTimelineSlot(canvas, null, true);
+    };
+
+    wrapperEl.addEventListener("pointerover", onPointerOver);
+    wrapperEl.addEventListener("pointerleave", onPointerLeave);
+    this.hoverCleanupFns.set(wrapperEl, () => {
+      wrapperEl.removeEventListener("pointerover", onPointerOver);
+      wrapperEl.removeEventListener("pointerleave", onPointerLeave);
+      this.hoverBoundWrappers.delete(wrapperEl);
+      this.setHoveredTimelineSlot(canvas, null, true);
+    });
+  }
+
+  syncAllAxes(canvas, doReflow) {
+    if (!canvas || !canvas.nodes) return;
+    if (canvas._ceApplyingHistory) {
+      this.onHistoryRestored(canvas);
+      return;
+    }
+    this.ensureSlotHoverTracking(canvas);
+    if (canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.target) {
+      this.syncInteractionLayerForAxis(canvas, canvas.nodeInteractionLayer.target);
+    }
+    for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxisNode(node)) {
+        this.rememberAxisPosition(node);
+        const migrated = !canvas.readonly && this.migrateTimelineMetaIfNeeded(node);
+        const needsHeal = !canvas.readonly && this.needsAxisGeometryHeal(canvas, node);
+        if (doReflow || migrated || needsHeal) {
+          this.reflowAxis(canvas, node, null, doReflow ? null : { historyMode: "merge" });
+        } else {
+          this.renderAxisOverlay(canvas, node);
+        }
+      } else if (this.isTimelineSlotNode(node)) {
+        this.decorateSlotNode(node, canvas);
+      }
+    }
+  }
+
+  reflowAllAxes(canvas, options) {
+    if (!canvas || !canvas.nodes || this.isReflowing || canvas._ceApplyingHistory) return;
+    for (const node of canvas.nodes.values()) {
+      if (this.isTimelineAxisNode(node)) {
+        this.reflowAxis(canvas, node, null, options);
+      }
+    }
+  }
+
+  createTimeline(canvas, orientationOverride, posOverride) {
+    if (!canvas) return null;
+    const orientation = orientationOverride || this.getSetting("timelineDefaultOrientation") || "vertical";
+    const isVert = orientation === "vertical";
+    const axisNode = this.runTimelineHistoryTransaction(canvas, () => {
+      const width = isVert ? TIMELINE_AXIS_THICKNESS_V : 760;
+      const height = isVert ? 680 : TIMELINE_AXIS_THICKNESS_H;
+      const pos = posOverride && Number.isFinite(posOverride.x) && Number.isFinite(posOverride.y)
+        ? { x: posOverride.x, y: posOverride.y }
+        : CanvasHelper.getCenterCoordinates(canvas, { width, height });
+
+      const startDate = String(this.getSetting("timelineDefaultStartDate") || "2026-01-01");
+      const stepCount = Math.max(1, Number(this.getSetting("timelineDefaultStepCount")) || 1);
+      const stepUnit = String(this.getSetting("timelineDefaultStepUnit") || "day");
+
+      const createdAxis = canvas.createTextNode({
+        pos: { x: Math.round(pos.x), y: Math.round(pos.y) },
+        size: { width, height },
+        text: "",
+        focus: false
+      });
+
+      const meta = {
+        role: "axis",
+        version: 2,
+        orientation,
+        minGapPx: Math.max(8, Number(this.getSetting("timelineDefaultMinGapPx")) || 36),
+        slotGapFromAxis: resolveTimelineSlotGap(this.getSetting("timelineSlotGapFromAxis"), 6),
+        defaultSlotWidth: Math.max(140, Number(this.getSetting("timelineDefaultSlotWidth")) || 360),
+        defaultSlotHeight: Math.max(70, Number(this.getSetting("timelineDefaultSlotHeight")) || 140),
+        cardPadding: Math.max(8, Number(this.getSetting("timelineCardPadding")) || 16),
+        defaultStepCount: stepCount,
+        defaultStepUnit: stepUnit,
+        accentColor: String(this.getSetting("timelineAccentColor") || "#10b981"),
+        entries: []
+      };
+
+      createdAxis.setData({
+        ...createdAxis.getData(),
+        text: "",
+        ceTimeline: meta
+      });
+      this.rememberAxisPosition(createdAxis);
+
+      // Create initial 2 date entries so the user immediately sees the timeline structure
+      this.addDateEntry(canvas, createdAxis, { label: startDate, offset: TIMELINE_START_PADDING, skipReflow: true });
+      const secondLabel = addTimelineDateStep(startDate, stepCount, stepUnit, 1);
+      const firstSpan = isVert ? meta.defaultSlotHeight : meta.defaultSlotWidth;
+      this.addDateEntry(canvas, createdAxis, {
+        label: secondLabel,
+        offset: TIMELINE_START_PADDING + firstSpan + meta.minGapPx,
+        skipReflow: true
+      });
+
+      this.reflowAxis(canvas, createdAxis);
+      return createdAxis;
+    });
+
+    const NoticeCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Notice : null;
+    if (NoticeCtor) {
+      new NoticeCtor(this.tr(
+        `已创建${isVert ? "竖向" : "横向"}时间轴（双击轴线可快速等距新增日期，右键打开管理菜单）`,
+        `Created ${orientation} timeline (double-click axis to quick-add dates, right-click for menu)`
+      ));
+    }
+    return axisNode;
+  }
+
+  addDateEntry(canvas, axisNode, opts) {
+    return this.runTimelineHistoryTransaction(canvas, () => {
+      const data = axisNode.getData();
+      const meta = data && data.ceTimeline;
+      if (!meta || meta.role !== "axis") return null;
+
+      const entries = Array.isArray(meta.entries) ? [...meta.entries] : [];
+      const orientation = meta.orientation === "horizontal" ? "horizontal" : "vertical";
+      const defaultW = Math.max(140, Number(meta.defaultSlotWidth) || 360);
+      const defaultH = Math.max(70, Number(meta.defaultSlotHeight) || 140);
+      const slotGap = resolveTimelineSlotGap(meta.slotGapFromAxis, 6);
+
+      const label = opts && opts.label
+        ? String(opts.label)
+        : inferTimelineNextDateLabel(
+            entries,
+            String(this.getSetting("timelineDefaultStartDate") || "2026-01-01"),
+            meta.defaultStepCount || this.getSetting("timelineDefaultStepCount") || 1,
+            meta.defaultStepUnit || this.getSetting("timelineDefaultStepUnit") || "day"
+          );
+
+      let offset = opts && Number.isFinite(opts.offset) ? opts.offset : null;
+      if (offset === null) {
+        if (entries.length === 0) {
+          offset = TIMELINE_START_PADDING;
+        } else if (entries.length === 1) {
+          const prevSlot = canvas.nodes.get(entries[0].slotNodeId);
+          const prevSpan = orientation === "vertical"
+            ? (prevSlot ? prevSlot.height : defaultH)
+            : (prevSlot ? prevSlot.width : defaultW);
+          offset = (Number(entries[0].offset) || TIMELINE_START_PADDING) + prevSpan + (Number(meta.minGapPx) || 36);
+        } else {
+          const sorted = [...entries].sort((a, b) => (Number(a.offset) || 0) - (Number(b.offset) || 0));
+          const last = sorted[sorted.length - 1];
+          const prev = sorted[sorted.length - 2];
+          const lastGap = Math.max(
+            (orientation === "vertical" ? defaultH : defaultW) + (Number(meta.minGapPx) || 36),
+            (Number(last.actualOffset != null ? last.actualOffset : last.offset) || 0) -
+            (Number(prev.actualOffset != null ? prev.actualOffset : prev.offset) || 0)
+          );
+          offset = (Number(last.actualOffset != null ? last.actualOffset : last.offset) || 0) + lastGap;
+        }
+      }
+
+      const entryId = this.makeId("tle");
+      const slotX = orientation === "vertical"
+        ? axisNode.x + axisNode.width + slotGap
+        : axisNode.x + offset;
+      const slotY = orientation === "vertical"
+        ? axisNode.y + offset
+        : axisNode.y + axisNode.height + slotGap;
+
+      const slotNode = canvas.createGroupNode({
+        pos: { x: Math.round(slotX), y: Math.round(slotY) },
+        size: { width: defaultW, height: defaultH },
+        label
+      });
+
+      slotNode.setData({
+        ...slotNode.getData(),
+        label,
+        ceTimeline: {
+          role: "slot",
+          axisNodeId: axisNode.id,
+          entryId
+        }
+      });
+      this.decorateSlotNode(slotNode, canvas, axisNode);
+
+      const newEntry = {
+        id: entryId,
+        label,
+        subtitle: "",
+        offset: Math.max(TIMELINE_START_PADDING, Math.round(offset)),
+        actualOffset: Math.max(TIMELINE_START_PADDING, Math.round(offset)),
+        slotNodeId: slotNode.id,
+        cardIds: [],
+        cardCount: 0
+      };
+
+      entries.push(newEntry);
+      entries.sort((a, b) => (Number(a.offset) || 0) - (Number(b.offset) || 0));
+
+      axisNode.setData({
+        ...data,
+        ceTimeline: {
+          ...meta,
+          entries
+        }
+      });
+
+      if (!opts || !opts.skipReflow) {
+        this.reflowAxis(canvas, axisNode);
+      }
+      return newEntry;
+    });
+  }
+
+  deleteDateEntry(canvas, axisNode, entryId) {
+    this.runTimelineHistoryTransaction(canvas, () => {
+      const data = axisNode.getData();
+      const meta = data && data.ceTimeline;
+      if (!meta || !Array.isArray(meta.entries)) return;
+
+      const idx = meta.entries.findIndex((e) => e.id === entryId);
+      if (idx < 0) return;
+
+      const entry = meta.entries[idx];
+      const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+      const removeCards = Boolean(this.getSetting("timelineDeleteRemovesCards"));
+
+      this.isReflowing = true;
+      try {
+        if (slotNode) {
+          if (removeCards) {
+            const children = this.getEntryChildCards(canvas, axisNode, entry, slotNode);
+            for (const child of children) {
+              if (typeof canvas.removeNode === "function") canvas.removeNode(child);
+            }
+          }
+          if (typeof canvas.removeNode === "function") canvas.removeNode(slotNode);
+        }
+
+        const nextEntries = meta.entries.filter((e) => e.id !== entryId);
+        axisNode.setData({
+          ...data,
+          ceTimeline: {
+            ...meta,
+            entries: nextEntries
+          }
+        });
+
+        if (this.selectedEntry && this.selectedEntry.entryId === entryId) {
+          this.selectedEntry = null;
+        }
+      } finally {
+        this.isReflowing = false;
+      }
+
+      this.reflowAxis(canvas, axisNode);
+    });
+  }
+
+  deleteTimeline(canvas, axisNode) {
+    this.runTimelineHistoryTransaction(canvas, () => {
+      const data = axisNode.getData();
+      const meta = data && data.ceTimeline;
+      const removeCards = Boolean(this.getSetting("timelineDeleteRemovesCards"));
+      this.isReflowing = true;
+      try {
+        if (meta && Array.isArray(meta.entries)) {
+          const removedCardIds = new Set();
+          for (const entry of meta.entries) {
+            const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+            if (slotNode) {
+              if (removeCards) {
+                const children = this.getEntryChildCards(canvas, axisNode, entry, slotNode, null, removedCardIds);
+                for (const child of children) {
+                  removedCardIds.add(child.id);
+                  if (typeof canvas.removeNode === "function") canvas.removeNode(child);
+                }
+              }
+              if (typeof canvas.removeNode === "function") canvas.removeNode(slotNode);
+            }
+          }
+        }
+        if (typeof canvas.removeNode === "function") canvas.removeNode(axisNode);
+        this.axisPositions.delete(axisNode.id);
+        if (this.selectedEntry && this.selectedEntry.axisId === axisNode.id) {
+          this.selectedEntry = null;
+        }
+      } finally {
+        this.isReflowing = false;
+      }
+    });
+  }
+
+  getSlotChildCards(canvas, slotRect, axisNodeId) {
+    const out = [];
+    const tol = 8;
+    for (const node of canvas.nodes.values()) {
+      if (node.id === axisNodeId) continue;
+      if (this.isTimelineAxisNode(node) || this.isTimelineSlotNode(node)) continue;
+      const cx = node.x + node.width / 2;
+      const cy = node.y + node.height / 2;
+      if (
+        cx >= slotRect.x - tol &&
+        cx <= slotRect.x + slotRect.width + tol &&
+        cy >= slotRect.y - tol &&
+        cy <= slotRect.y + slotRect.height + tol
+      ) {
+        out.push(node);
+      }
+    }
+    return out;
+  }
+
+  getEntryChildCards(canvas, axisNode, entry, slotNode, excludeCardIds, alreadyClaimedIds) {
+    const out = [];
+    const seen = new Set();
+    const isValidCard = (cardNode) => {
+      if (!cardNode || cardNode.id === axisNode.id) return false;
+      if (this.isTimelineAxisNode(cardNode) || this.isTimelineSlotNode(cardNode)) return false;
+      if (seen.has(cardNode.id)) return false;
+      if (excludeCardIds && excludeCardIds.has(cardNode.id)) return false;
+      if (alreadyClaimedIds && alreadyClaimedIds.has(cardNode.id)) return false;
+      return true;
+    };
+
+    if (entry && Array.isArray(entry.cardIds)) {
+      for (const cid of entry.cardIds) {
+        if (!cid) continue;
+        const cardNode = canvas.nodes.get(cid);
+        if (isValidCard(cardNode)) {
+          seen.add(cardNode.id);
+          out.push(cardNode);
+        }
+      }
+    }
+
+    if (slotNode) {
+      const geo = this.getSlotChildCards(
+        canvas,
+        { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height },
+        axisNode.id
+      );
+      for (const cardNode of geo) {
+        if (isValidCard(cardNode)) {
+          seen.add(cardNode.id);
+          out.push(cardNode);
+        }
+      }
+    }
+
+    return out;
+  }
+
+  reflowAxis(canvas, axisNode, excludeCardIds, options) {
+    if (!canvas || !axisNode || this.isReflowing || canvas._ceApplyingHistory) return false;
+    let didMutate = false;
+    if (!canvas.readonly && this.migrateTimelineMetaIfNeeded(axisNode)) {
+      didMutate = true;
+    }
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || meta.role !== "axis") return false;
+
+    const entries = Array.isArray(meta.entries) ? [...meta.entries] : [];
+    const pad = Math.max(8, Number(meta.cardPadding) || Number(this.getSetting("timelineCardPadding")) || 16);
+    const defaultW = Math.max(140, Number(meta.defaultSlotWidth) || 360);
+    const defaultH = Math.max(70, Number(meta.defaultSlotHeight) || 140);
+    const excluded = excludeCardIds instanceof Set ? excludeCardIds : null;
+
+    // 1. Collect valid entries & build explicit card ownership map so geometric checks don't steal tracked cards
+    const validEntries = [];
+    const explicitOwnerByCardId = new Map();
+    for (const entry of entries) {
+      const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+      if (!slotNode) continue;
+      validEntries.push(entry);
+      if (Array.isArray(entry.cardIds)) {
+        for (const cid of entry.cardIds) {
+          if (!cid || (excluded && excluded.has(cid)) || explicitOwnerByCardId.has(cid)) continue;
+          const cardNode = canvas.nodes.get(cid);
+          if (cardNode && cardNode.id !== axisNode.id && !this.isTimelineAxisNode(cardNode) && !this.isTimelineSlotNode(cardNode)) {
+            explicitOwnerByCardId.set(cid, entry.id);
+          }
+        }
+      }
+    }
+
+    // 2. Capture child cards per slot (explicit + geometric, deduplicated) & measure adaptive dimensions
+    const claimedCardIds = new Set();
+    const slotSnapshot = new Map();
+    const slotSizesById = {};
+
+    for (const entry of validEntries) {
+      const slotNode = canvas.nodes.get(entry.slotNodeId);
+      const oldRect = { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height };
+      const children = [];
+
+      if (Array.isArray(entry.cardIds)) {
+        for (const cid of entry.cardIds) {
+          if (!cid || claimedCardIds.has(cid) || (excluded && excluded.has(cid))) continue;
+          if (explicitOwnerByCardId.get(cid) !== entry.id) continue;
+          const cardNode = canvas.nodes.get(cid);
+          if (!cardNode || cardNode.id === axisNode.id || this.isTimelineAxisNode(cardNode) || this.isTimelineSlotNode(cardNode)) {
+            continue;
+          }
+          claimedCardIds.add(cid);
+          children.push(cardNode);
+        }
+      }
+
+      const geoChildren = this.getSlotChildCards(canvas, oldRect, axisNode.id);
+      for (const cardNode of geoChildren) {
+        if (claimedCardIds.has(cardNode.id) || (excluded && excluded.has(cardNode.id))) continue;
+        const explicitOwner = explicitOwnerByCardId.get(cardNode.id);
+        if (explicitOwner && explicitOwner !== entry.id) continue;
+        claimedCardIds.add(cardNode.id);
+        children.push(cardNode);
+      }
+
+      let measuredW = defaultW;
+      let measuredH = defaultH;
+      const childRel = [];
+
+      if (children.length > 0) {
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        for (const c of children) {
+          if (c.x < minX) minX = c.x;
+          if (c.y < minY) minY = c.y;
+          if (c.x + c.width > maxX) maxX = c.x + c.width;
+          if (c.y + c.height > maxY) maxY = c.y + c.height;
+        }
+        measuredW = Math.max(defaultW, Math.ceil((maxX - minX) + pad * 2));
+        measuredH = Math.max(defaultH, Math.ceil((maxY - minY) + pad * 2));
+        for (const c of children) {
+          childRel.push({
+            node: c,
+            relX: (c.x - minX) + pad,
+            relY: (c.y - minY) + pad
+          });
+        }
+      }
+
+      slotSizesById[slotNode.id] = { width: measuredW, height: measuredH };
+      slotSnapshot.set(slotNode.id, {
+        slotNode,
+        childRel,
+        cardIds: children.map((c) => c.id),
+        cardCount: children.length
+      });
+    }
+
+    // 3. Compute cascade layout
+    const axisRect = { x: axisNode.x, y: axisNode.y, width: axisNode.width, height: axisNode.height };
+    const layout = computeTimelineCascadeLayout(axisRect, { ...meta, entries: validEntries }, slotSizesById);
+
+    // 4. Apply all geometry updates cleanly
+    this.isReflowing = true;
+    try {
+      const placementByEntryId = new Map();
+      for (const p of layout.placements) placementByEntryId.set(p.entryId, p);
+
+      const updatedEntries = validEntries.map((entry) => {
+        const p = placementByEntryId.get(entry.id);
+        const snap = entry.slotNodeId ? slotSnapshot.get(entry.slotNodeId) : null;
+        if (p && snap) {
+          const sData = snap.slotNode.getData();
+          const nextX = Math.round(p.slotX);
+          const nextY = Math.round(p.slotY);
+          const nextW = Math.round(p.slotWidth);
+          const nextH = Math.round(p.slotHeight);
+
+          if (
+            sData.x !== nextX ||
+            sData.y !== nextY ||
+            sData.width !== nextW ||
+            sData.height !== nextH ||
+            sData.label !== entry.label
+          ) {
+            didMutate = true;
+            snap.slotNode.setData({
+              ...sData,
+              x: nextX,
+              y: nextY,
+              width: nextW,
+              height: nextH,
+              label: entry.label
+            });
+          }
+
+          for (const item of snap.childRel) {
+            const cx = Math.round(nextX + item.relX);
+            const cy = Math.round(nextY + item.relY);
+            if (this.moveNodePosition(item.node, cx, cy)) didMutate = true;
+          }
+          this.decorateSlotNode(snap.slotNode, canvas, axisNode);
+        }
+
+        return {
+          ...entry,
+          actualOffset: p ? Math.round(p.actualOffset) : entry.offset,
+          cardIds: snap ? snap.cardIds : [],
+          cardCount: snap ? snap.cardCount : 0
+        };
+      });
+
+      const nextAxisW = Math.round(layout.nextAxisWidth);
+      const nextAxisH = Math.round(layout.nextAxisHeight);
+      const entriesChanged = JSON.stringify(updatedEntries) !== JSON.stringify(meta.entries);
+      if (data.width !== nextAxisW || data.height !== nextAxisH || entriesChanged) {
+        didMutate = true;
+        axisNode.setData({
+          ...data,
+          width: nextAxisW,
+          height: nextAxisH,
+          ceTimeline: {
+            ...meta,
+            entries: updatedEntries
+          }
+        });
+      }
+
+      this.rememberAxisPosition(axisNode);
+      this.renderAxisOverlay(canvas, axisNode);
+      if (this.historyTxDepth === 0 && !canvas._ceApplyingHistory) {
+        if (options && options.historyMode === "merge") {
+          if (didMutate) this.mergeTimelineHistoryHead(canvas);
+        } else if (didMutate && typeof canvas.requestSave === "function") {
+          canvas.requestSave();
+        }
+      }
+      return didMutate;
+    } finally {
+      this.isReflowing = false;
+    }
+  }
+
+  decorateSlotNode(slotNode, canvas, axisNode) {
+    if (!slotNode || !slotNode.nodeEl) return;
+    slotNode.nodeEl.classList.add("ce-timeline-slot");
+    const data = slotNode.getData();
+    const slotMeta = data && data.ceTimeline;
+    const isSelected = Boolean(
+      this.selectedEntry &&
+      slotMeta &&
+      this.selectedEntry.entryId === slotMeta.entryId
+    );
+    slotNode.nodeEl.classList.toggle("ce-timeline-slot-selected", isSelected);
+
+    const activeCanvas = canvas || slotNode.canvas;
+    const resolvedAxis = axisNode || (activeCanvas && slotMeta && slotMeta.axisNodeId
+      ? activeCanvas.nodes.get(slotMeta.axisNodeId)
+      : null);
+    const axisMeta = resolvedAxis && this.isTimelineAxisNode(resolvedAxis)
+      ? resolvedAxis.getData().ceTimeline
+      : null;
+    const isVert = !axisMeta || axisMeta.orientation !== "horizontal";
+    slotNode.nodeEl.classList.toggle("ce-timeline-vertical", isVert);
+    slotNode.nodeEl.classList.toggle("ce-timeline-horizontal", !isVert);
+    const accent = (axisMeta && axisMeta.accentColor) || String(this.getSetting("timelineAccentColor") || "#10b981");
+    slotNode.nodeEl.style.setProperty("--ce-timeline-accent", accent);
+    if (activeCanvas) this.ensureSlotHoverTracking(activeCanvas);
+
+    // Mount persistent subtle hover "+ 添加卡片" quick button once per slot node
+    let addBtn = slotNode.nodeEl.querySelector(":scope > .ce-timeline-slot-add-btn");
+    if (!addBtn) {
+      addBtn = slotNode.nodeEl.ownerDocument.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "ce-timeline-slot-add-btn";
+      addBtn.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      });
+      addBtn.addEventListener("dblclick", (event) => {
+        event.stopPropagation();
+      });
+      addBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof addBtn.blur === "function") addBtn.blur();
+        const curCanvas = slotNode.canvas;
+        const curData = slotNode.getData();
+        const curMeta = curData && curData.ceTimeline;
+        if (!curCanvas || curCanvas.readonly || !curMeta || !curMeta.axisNodeId || !curMeta.entryId) return;
+        const targetAxis = curCanvas.nodes.get(curMeta.axisNodeId);
+        if (!targetAxis || !this.isTimelineAxisNode(targetAxis)) return;
+        this.addCardInsideSlot(curCanvas, targetAxis, curMeta.entryId);
+      });
+      slotNode.nodeEl.appendChild(addBtn);
+    }
+    const btnText = this.tr("+ 添加卡片", "+ Add card");
+    if (addBtn.textContent !== btnText) addBtn.textContent = btnText;
+    addBtn.title = this.tr("在此日期容器内新建事件卡片", "Create a new event card inside this date container");
+  }
+
+  selectDateEntry(canvas, axisNode, entryId, shouldFocus) {
+    this.clearSelectedEntry();
+    this.selectedEntry = { canvas, axisId: axisNode.id, entryId };
+    this.renderAxisOverlay(canvas, axisNode);
+
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    const entry = meta && Array.isArray(meta.entries) ? meta.entries.find((e) => e.id === entryId) : null;
+    if (!entry) return;
+
+    const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+    if (slotNode) this.decorateSlotNode(slotNode, canvas, axisNode);
+
+    if (shouldFocus && this.getSetting("timelineFocusOnSelect")) {
+      this.focusDateEntry(canvas, axisNode, entry);
+    }
+  }
+
+  clearSelectedEntry() {
+    if (!this.selectedEntry) return;
+    const { canvas, axisId, entryId } = this.selectedEntry;
+    this.selectedEntry = null;
+    if (canvas && canvas.nodes) {
+      const axisNode = canvas.nodes.get(axisId);
+      if (axisNode && this.isTimelineAxisNode(axisNode)) {
+        this.renderAxisOverlay(canvas, axisNode);
+        const meta = axisNode.getData().ceTimeline;
+        const entry = meta && meta.entries ? meta.entries.find((e) => e.id === entryId) : null;
+        if (entry && entry.slotNodeId) {
+          const slotNode = canvas.nodes.get(entry.slotNodeId);
+          if (slotNode) this.decorateSlotNode(slotNode, canvas, axisNode);
+        }
+      }
+    }
+  }
+
+  focusDateEntry(canvas, axisNode, entry) {
+    if (!canvas || !axisNode || !entry) return;
+    const slotNode = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+    if (slotNode && typeof canvas.zoomToBbox === "function") {
+      const pad = 80;
+      const minX = Math.min(axisNode.x, slotNode.x) - pad;
+      const minY = Math.min(axisNode.y + (entry.actualOffset || entry.offset || 0), slotNode.y) - pad;
+      const maxX = Math.max(axisNode.x + axisNode.width, slotNode.x + slotNode.width) + pad;
+      const maxY = Math.max(slotNode.y + slotNode.height, minY + 240) + pad;
+      canvas.zoomToBbox({ minX, minY, maxX, maxY });
+    }
+  }
+
+  startInlineEditEntry(canvas, axisNode, entryId, labelEl) {
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || !Array.isArray(meta.entries)) return;
+    const entry = meta.entries.find((e) => e.id === entryId);
+    if (!entry) return;
+
+    this.inlineEditing = true;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "ce-timeline-inline-input";
+    input.value = entry.label || "";
+    labelEl.empty();
+    labelEl.appendChild(input);
+
+    let finished = false;
+    const finish = (commit) => {
+      if (finished) return;
+      finished = true;
+      this.inlineEditing = false;
+      const hadInputFocus = typeof document !== "undefined" && document.activeElement === input;
+      if (typeof input.blur === "function") input.blur();
+      const nextVal = input.value.trim();
+      if (commit && nextVal && nextVal !== entry.label) {
+        this.runTimelineHistoryTransaction(canvas, () => {
+          const curData = axisNode.getData();
+          const curMeta = curData.ceTimeline;
+          const nextEntries = curMeta.entries.map((e) => e.id === entryId ? { ...e, label: nextVal } : e);
+          axisNode.setData({ ...curData, ceTimeline: { ...curMeta, entries: nextEntries } });
+          if (entry.slotNodeId) {
+            const slotNode = canvas.nodes.get(entry.slotNodeId);
+            if (slotNode) {
+              slotNode.setData({ ...slotNode.getData(), label: nextVal });
+            }
+          }
+        });
+      }
+      this.renderAxisOverlay(canvas, axisNode);
+      if (hadInputFocus || (typeof document !== "undefined" && document.activeElement === document.body)) {
+        if (canvas && canvas.wrapperEl && typeof canvas.wrapperEl.focus === "function") {
+          try {
+            canvas.wrapperEl.focus({ preventScroll: true });
+          } catch (_) {
+            canvas.wrapperEl.focus();
+          }
+        }
+      }
+    };
+
+    input.addEventListener("pointerdown", (e) => e.stopPropagation());
+    input.addEventListener("click", (e) => e.stopPropagation());
+    input.addEventListener("dblclick", (e) => e.stopPropagation());
+    input.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") {
+        e.preventDefault();
+        finish(true);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        finish(false);
+      }
+    });
+    input.addEventListener("blur", () => finish(true));
+
+    window.setTimeout(() => {
+      input.focus();
+      input.select();
+    }, 0);
+  }
+
+  addCardInsideSlot(canvas, axisNode, entryId) {
+    this.runTimelineHistoryTransaction(canvas, () => {
+      const data = axisNode.getData();
+      const meta = data && data.ceTimeline;
+      const entry = meta && meta.entries ? meta.entries.find((e) => e.id === entryId) : null;
+      if (!entry || !entry.slotNodeId) return;
+      const slotNode = canvas.nodes.get(entry.slotNodeId);
+      if (!slotNode) return;
+
+      const pad = Math.max(8, Number(meta.cardPadding) || Number(this.getSetting("timelineCardPadding")) || 16);
+      const children = this.getEntryChildCards(canvas, axisNode, entry, slotNode);
+      const existingRects = children.map((c) => ({ x: c.x, y: c.y, width: c.width, height: c.height }));
+      const cardWidth = Math.max(240, slotNode.width - pad * 2);
+      const cardHeight = 110;
+      const positions = computeTimelineCardDropPositions(
+        { x: slotNode.x, y: slotNode.y, width: slotNode.width, height: slotNode.height },
+        existingRects,
+        [{ width: cardWidth, height: cardHeight }],
+        pad,
+        TIMELINE_CARD_STACK_GAP
+      );
+      const pos = positions[0] || { x: Math.round(slotNode.x + pad), y: Math.round(slotNode.y + pad) };
+
+      const createdNode = canvas.createTextNode({
+        pos: { x: pos.x, y: pos.y },
+        size: { width: Math.round(cardWidth), height: cardHeight },
+        text: "",
+        focus: true
+      });
+
+      if (createdNode && createdNode.id) {
+        const curData = axisNode.getData();
+        const curMeta = curData && curData.ceTimeline;
+        if (curMeta && Array.isArray(curMeta.entries)) {
+          const nextCardIds = Array.from(new Set([...children.map((c) => c.id), createdNode.id]));
+          const nextEntries = curMeta.entries.map((e) =>
+            e.id === entryId ? { ...e, cardIds: nextCardIds, cardCount: nextCardIds.length } : e
+          );
+          this.isReflowing = true;
+          try {
+            axisNode.setData({ ...curData, ceTimeline: { ...curMeta, entries: nextEntries } });
+          } finally {
+            this.isReflowing = false;
+          }
+        }
+      }
+
+      this.reflowAxis(canvas, axisNode);
+    });
+  }
+
+  runBatchGeneration(canvas, axisNode, anchorEntryId, mode) {
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta) return;
+
+    const entries = Array.isArray(meta.entries) ? meta.entries : [];
+    const anchorEntry = anchorEntryId
+      ? entries.find((e) => e.id === anchorEntryId)
+      : (entries.length ? entries[entries.length - 1] : null);
+
+    const startLabel = anchorEntry
+      ? anchorEntry.label
+      : String(this.getSetting("timelineDefaultStartDate") || "2026-01-01");
+
+    createTimelineBatchModal(
+      this.plugin.app,
+      {
+        mode,
+        startLabel,
+        stepCount: meta.defaultStepCount || this.getSetting("timelineDefaultStepCount") || 1,
+        stepUnit: meta.defaultStepUnit || this.getSetting("timelineDefaultStepUnit") || "day",
+        count: 5,
+        spacingPx: 0
+      },
+      (result) => {
+        this.runTimelineHistoryTransaction(canvas, () => {
+          const curData = axisNode.getData();
+          const curMeta = curData.ceTimeline;
+          const isVert = curMeta.orientation !== "horizontal";
+          const defaultSpan = isVert ? (curMeta.defaultSlotHeight || 140) : (curMeta.defaultSlotWidth || 360);
+          const minGap = Math.max(8, Number(curMeta.minGapPx) || 36);
+          const stepPx = result.spacingPx > 0 ? result.spacingPx : (defaultSpan + minGap);
+
+          let baseOffset = TIMELINE_START_PADDING;
+          if (anchorEntry) {
+            const anchorSlot = anchorEntry.slotNodeId ? canvas.nodes.get(anchorEntry.slotNodeId) : null;
+            const anchorSpan = anchorSlot
+              ? (isVert ? anchorSlot.height : anchorSlot.width)
+              : defaultSpan;
+            baseOffset = (anchorEntry.actualOffset != null ? anchorEntry.actualOffset : anchorEntry.offset) +
+              (result.spacingPx > 0 ? result.spacingPx : anchorSpan + minGap);
+          }
+
+          // Save last used step into axis metadata
+          axisNode.setData({
+            ...curData,
+            ceTimeline: {
+              ...curMeta,
+              defaultStepCount: result.stepCount,
+              defaultStepUnit: result.stepUnit
+            }
+          });
+
+          let labelsToCreate = result.labels;
+          if (result.mode === "range" && anchorEntry && labelsToCreate[0] === anchorEntry.label) {
+            labelsToCreate = labelsToCreate.slice(1);
+          }
+
+          for (let i = 0; i < labelsToCreate.length; i++) {
+            this.addDateEntry(canvas, axisNode, {
+              label: labelsToCreate[i],
+              offset: baseOffset + i * stepPx,
+              skipReflow: true
+            });
+          }
+          this.reflowAxis(canvas, axisNode);
+        });
+      }
+    );
+  }
+
+  toggleAxisOrientation(canvas, axisNode) {
+    this.runTimelineHistoryTransaction(canvas, () => {
+      const data = axisNode.getData();
+      const meta = data && data.ceTimeline;
+      if (!meta) return;
+      const nextOrientation = meta.orientation === "horizontal" ? "vertical" : "horizontal";
+      axisNode.setData({
+        ...data,
+        width: nextOrientation === "vertical" ? TIMELINE_AXIS_THICKNESS_V : Math.max(760, axisNode.height),
+        height: nextOrientation === "vertical" ? Math.max(680, axisNode.width) : TIMELINE_AXIS_THICKNESS_H,
+        ceTimeline: {
+          ...meta,
+          orientation: nextOrientation
+        }
+      });
+      this.reflowAxis(canvas, axisNode);
+    });
+  }
+
+  populateAxisMenu(menu, canvas, axisNode, clickOffset) {
+    const meta = axisNode.getData().ceTimeline;
+    const isVert = meta.orientation !== "horizontal";
+
+    if (Number.isFinite(clickOffset)) {
+      menu.addItem((item) => {
+        item
+          .setTitle(this.tr("在此处插入日期节点", "Insert date entry here"))
+          .setIcon("plus-circle")
+          .onClick(() => {
+            const created = this.addDateEntry(canvas, axisNode, { offset: Math.max(TIMELINE_START_PADDING, clickOffset) });
+            if (created) this.selectDateEntry(canvas, axisNode, created.id, false);
+          });
+      });
+    }
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("向后快速追加等距日期", "Append equidistant date"))
+        .setIcon("plus")
+        .onClick(() => {
+          const created = this.addDateEntry(canvas, axisNode, {});
+          if (created) this.selectDateEntry(canvas, axisNode, created.id, true);
+        });
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("向后批量等长生成（间隔 + 数量）...", "Batch generate forward..."))
+        .setIcon("calendar-plus")
+        .onClick(() => this.runBatchGeneration(canvas, axisNode, null, "forward"));
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("按起止日期生成（起始 + 结束 + 间隔）...", "Generate by date range..."))
+        .setIcon("calendar-range")
+        .onClick(() => this.runBatchGeneration(canvas, axisNode, null, "range"));
+    });
+
+    menu.addSeparator();
+
+    menu.addItem((item) => {
+      item
+        .setTitle(isVert ? this.tr("切换为横向显示", "Switch to horizontal") : this.tr("切换为竖向显示", "Switch to vertical"))
+        .setIcon("arrow-left-right")
+        .onClick(() => this.toggleAxisOrientation(canvas, axisNode));
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("设置此时间轴最小间隔与样式...", "Timeline axis settings..."))
+        .setIcon("sliders")
+        .onClick(() => {
+          createTimelineAxisConfigModal(this.plugin.app, meta, (patch) => {
+            this.runTimelineHistoryTransaction(canvas, () => {
+              const cur = axisNode.getData();
+              axisNode.setData({
+                ...cur,
+                ceTimeline: {
+                  ...cur.ceTimeline,
+                  ...patch,
+                  version: Math.max(2, Number(cur.ceTimeline && cur.ceTimeline.version) || 2)
+                }
+              });
+              this.reflowAxis(canvas, axisNode);
+            });
+          });
+        });
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("立即重新排版", "Reflow timeline now"))
+        .setIcon("refresh-cw")
+        .onClick(() => this.runTimelineHistoryTransaction(canvas, () => this.reflowAxis(canvas, axisNode)));
+    });
+
+    menu.addSeparator();
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("删除整条时间轴", "Delete entire timeline"))
+        .setIcon("trash")
+        .onClick(() => this.deleteTimeline(canvas, axisNode));
+    });
+  }
+
+  populateEntryMenu(menu, canvas, axisNode, entryId) {
+    const meta = axisNode.getData().ceTimeline;
+    const entry = meta && meta.entries ? meta.entries.find((e) => e.id === entryId) : null;
+    if (!entry) return;
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("在容器内新建事件卡片", "New event card in container"))
+        .setIcon("file-plus")
+        .onClick(() => this.addCardInsideSlot(canvas, axisNode, entryId));
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("聚焦到此日期节点", "Focus on this date"))
+        .setIcon("crosshair")
+        .onClick(() => this.selectDateEntry(canvas, axisNode, entryId, true));
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("编辑日期标签", "Edit date label"))
+        .setIcon("pencil")
+        .onClick(() => {
+          const labelEl = axisNode.nodeEl && axisNode.nodeEl.querySelector(`.ce-timeline-entry[data-entry-id="${entryId}"] .ce-timeline-label`);
+          if (labelEl) this.startInlineEditEntry(canvas, axisNode, entryId, labelEl);
+        });
+    });
+
+    menu.addSeparator();
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("从此日期向后批量生成...", "Generate forward from this date..."))
+        .setIcon("calendar-plus")
+        .onClick(() => this.runBatchGeneration(canvas, axisNode, entryId, "forward"));
+    });
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("在此后插入等距日期节点", "Insert equidistant date after"))
+        .setIcon("plus")
+        .onClick(() => {
+          const isVert = meta.orientation !== "horizontal";
+          const slot = entry.slotNodeId ? canvas.nodes.get(entry.slotNodeId) : null;
+          const span = slot ? (isVert ? slot.height : slot.width) : (isVert ? meta.defaultSlotHeight : meta.defaultSlotWidth);
+          const nextOffset = (entry.actualOffset != null ? entry.actualOffset : entry.offset) + span + (meta.minGapPx || 36);
+          const nextLabel = addTimelineDateStep(
+            entry.label,
+            meta.defaultStepCount || this.getSetting("timelineDefaultStepCount") || 1,
+            meta.defaultStepUnit || this.getSetting("timelineDefaultStepUnit") || "day",
+            1
+          );
+          const created = this.addDateEntry(canvas, axisNode, { label: nextLabel, offset: nextOffset });
+          if (created) this.selectDateEntry(canvas, axisNode, created.id, true);
+        });
+    });
+
+    menu.addSeparator();
+
+    menu.addItem((item) => {
+      item
+        .setTitle(this.tr("删除此日期节点 (Delete)", "Delete this date (Delete)"))
+        .setIcon("trash")
+        .onClick(() => this.deleteDateEntry(canvas, axisNode, entryId));
+    });
+  }
+
+  attachAxisDragHandle(handleEl, canvas, axisNode, options) {
+    const dragThresholdPx = options && Number.isFinite(options.dragThresholdPx)
+      ? Math.max(0, options.dragThresholdPx)
+      : 0;
+
+    handleEl.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      if (canvas && canvas.readonly) return;
+
+      event.stopPropagation();
+      if (dragThresholdPx === 0) {
+        event.preventDefault();
+      }
+      if (typeof canvas.selectOnly === "function") {
+        canvas.selectOnly(axisNode);
+      }
+      this.syncInteractionLayerForAxis(canvas, axisNode);
+      this.setHoveredTimelineSlot(canvas, null, true);
+      if (this.pendingCardDrop) this.clearPendingCardDrop();
+      this.activeCardDrag = null;
+
+      const startClientX = event.clientX;
+      const startClientY = event.clientY;
+      const rawStartPos = typeof canvas.posFromEvt === "function" ? canvas.posFromEvt(event) : null;
+      const startCanvasPos = rawStartPos && Number.isFinite(rawStartPos.x) && Number.isFinite(rawStartPos.y)
+        ? { x: rawStartPos.x, y: rawStartPos.y }
+        : null;
+      const startAxisX = axisNode.x;
+      const startAxisY = axisNode.y;
+      const { slots, cards } = this.collectAxisSlotsAndCards(canvas, axisNode);
+      const doc = handleEl.ownerDocument;
+
+      let dragging = dragThresholdPx === 0;
+      let moved = false;
+      let dragTx = null;
+
+      if (dragging) {
+        dragTx = this.beginTimelineHistoryTransaction(canvas);
+        handleEl.classList.add("is-dragging");
+        if (axisNode.nodeEl) axisNode.nodeEl.classList.add("is-dragging");
+      }
+
+      const onMove = (moveEvt) => {
+        const screenDx = moveEvt.clientX - startClientX;
+        const screenDy = moveEvt.clientY - startClientY;
+        if (!dragging) {
+          if (Math.hypot(screenDx, screenDy) < dragThresholdPx) return;
+          dragging = true;
+          dragTx = this.beginTimelineHistoryTransaction(canvas);
+          handleEl.classList.add("is-dragging");
+          if (axisNode.nodeEl) axisNode.nodeEl.classList.add("is-dragging");
+        }
+        moveEvt.preventDefault();
+        let dx;
+        let dy;
+        const curCanvasPos = startCanvasPos && typeof canvas.posFromEvt === "function"
+          ? canvas.posFromEvt(moveEvt)
+          : null;
+        if (startCanvasPos && curCanvasPos && Number.isFinite(curCanvasPos.x) && Number.isFinite(curCanvasPos.y)) {
+          dx = Math.round(curCanvasPos.x - startCanvasPos.x);
+          dy = Math.round(curCanvasPos.y - startCanvasPos.y);
+        } else {
+          const scale = resolveTimelineCanvasScale(canvas);
+          dx = Math.round(screenDx / scale);
+          dy = Math.round(screenDy / scale);
+        }
+        if (dx !== 0 || dy !== 0) moved = true;
+
+        this.isReflowing = true;
+        try {
+          this.moveNodePosition(axisNode, startAxisX + dx, startAxisY + dy);
+          for (const slot of slots) {
+            if (!canvas.nodes.has(slot.node.id)) continue;
+            this.moveNodePosition(slot.node, slot.startX + dx, slot.startY + dy);
+          }
+          for (const card of cards) {
+            if (!canvas.nodes.has(card.node.id)) continue;
+            this.moveNodePosition(card.node, card.startX + dx, card.startY + dy);
+          }
+          this.rememberAxisPosition(axisNode);
+        } finally {
+          this.isReflowing = false;
+        }
+      };
+
+      const onUp = () => {
+        handleEl.classList.remove("is-dragging");
+        if (axisNode.nodeEl) axisNode.nodeEl.classList.remove("is-dragging");
+        doc.removeEventListener("pointermove", onMove);
+        doc.removeEventListener("pointerup", onUp);
+        doc.removeEventListener("pointercancel", onUp);
+        this.rememberAxisPosition(axisNode);
+        if (moved && dragTx) {
+          this.commitTimelineHistoryTransaction(canvas, dragTx);
+        }
+      };
+
+      doc.addEventListener("pointermove", onMove);
+      doc.addEventListener("pointerup", onUp);
+      doc.addEventListener("pointercancel", onUp);
+    });
+  }
+
+  attachTailDragHandle(handleEl, canvas, axisNode) {
+    handleEl.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      if (canvas && canvas.readonly) return;
+      event.preventDefault();
+      event.stopPropagation();
+
+      const dragTx = this.beginTimelineHistoryTransaction(canvas);
+      const startClientX = event.clientX;
+      const startClientY = event.clientY;
+      const startW = axisNode.width;
+      const startH = axisNode.height;
+      const data = axisNode.getData();
+      const meta = data.ceTimeline;
+      const isVert = meta.orientation !== "horizontal";
+
+      // Compute minimum allowed length so existing entries aren't clipped
+      const entries = Array.isArray(meta.entries) ? meta.entries : [];
+      let minRequired = TIMELINE_MIN_AXIS_LENGTH;
+      if (entries.length > 0) {
+        const last = entries[entries.length - 1];
+        const slot = last.slotNodeId ? canvas.nodes.get(last.slotNodeId) : null;
+        const lastSpan = slot ? (isVert ? slot.height : slot.width) : (isVert ? meta.defaultSlotHeight : meta.defaultSlotWidth);
+        minRequired = Math.max(
+          TIMELINE_MIN_AXIS_LENGTH,
+          (last.actualOffset != null ? last.actualOffset : last.offset) + lastSpan + TIMELINE_TAIL_PADDING
+        );
+      }
+
+      const scale = resolveTimelineCanvasScale(canvas);
+      const doc = handleEl.ownerDocument;
+      handleEl.classList.add("is-dragging");
+      let changed = false;
+
+      const onMove = (moveEvt) => {
+        const deltaScreen = isVert ? (moveEvt.clientY - startClientY) : (moveEvt.clientX - startClientX);
+        const deltaCanvas = deltaScreen / scale;
+        const nextLen = Math.max(minRequired, Math.round((isVert ? startH : startW) + deltaCanvas));
+        this.isReflowing = true;
+        try {
+          const cur = axisNode.getData();
+          const curLen = isVert ? cur.height : cur.width;
+          if (curLen !== nextLen) changed = true;
+          axisNode.setData({
+            ...cur,
+            width: isVert ? cur.width : nextLen,
+            height: isVert ? nextLen : cur.height
+          });
+          this.renderAxisOverlay(canvas, axisNode);
+        } finally {
+          this.isReflowing = false;
+        }
+      };
+
+      const onUp = () => {
+        handleEl.classList.remove("is-dragging");
+        doc.removeEventListener("pointermove", onMove);
+        doc.removeEventListener("pointerup", onUp);
+        doc.removeEventListener("pointercancel", onUp);
+        if (changed && dragTx) {
+          this.commitTimelineHistoryTransaction(canvas, dragTx);
+        }
+      };
+
+      doc.addEventListener("pointermove", onMove);
+      doc.addEventListener("pointerup", onUp);
+      doc.addEventListener("pointercancel", onUp);
+    });
+  }
+
+  renderAxisOverlay(canvas, axisNode) {
+    if (!axisNode || !axisNode.nodeEl) return;
+    const data = axisNode.getData();
+    const meta = data && data.ceTimeline;
+    if (!meta || meta.role !== "axis") return;
+
+    const isVert = meta.orientation !== "horizontal";
+    const accent = meta.accentColor || String(this.getSetting("timelineAccentColor") || "#10b981");
+    const nodeEl = axisNode.nodeEl;
+
+    nodeEl.classList.add("ce-timeline-axis");
+    nodeEl.classList.toggle("ce-timeline-vertical", isVert);
+    nodeEl.classList.toggle("ce-timeline-horizontal", !isVert);
+    nodeEl.style.setProperty("--ce-timeline-accent", accent);
+
+    let overlay = nodeEl.querySelector(":scope > .ce-timeline-overlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "ce-timeline-overlay";
+      nodeEl.appendChild(overlay);
+    }
+    overlay.innerHTML = "";
+
+    // Interactive track layer (drag to move timeline, double-click to quick-append equidistant date, right-click for menu)
+    const trackEl = document.createElement("div");
+    trackEl.className = "ce-timeline-track";
+    trackEl.title = this.tr("拖动移动时间轴；双击快速追加等距日期；右键打开管理菜单", "Drag to move timeline; double-click to quick-add equidistant date; right-click for menu");
+    overlay.appendChild(trackEl);
+    this.attachAxisDragHandle(trackEl, canvas, axisNode, { dragThresholdPx: 4 });
+
+    trackEl.addEventListener("dblclick", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const created = this.addDateEntry(canvas, axisNode, {});
+      if (created) this.selectDateEntry(canvas, axisNode, created.id, false);
+    });
+
+    trackEl.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const MenuCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Menu : null;
+      if (!MenuCtor) return;
+      const rect = overlay.getBoundingClientRect();
+      const scale = resolveTimelineCanvasScale(canvas);
+      const rawOffset = isVert
+        ? (event.clientY - rect.top) / scale
+        : (event.clientX - rect.left) / scale;
+      const menu = new MenuCtor();
+      this.populateAxisMenu(menu, canvas, axisNode, Math.round(rawOffset));
+      menu.showAtMouseEvent(event);
+    });
+
+    // Arrow straight line
+    const lineEl = document.createElement("div");
+    lineEl.className = "ce-timeline-line";
+    overlay.appendChild(lineEl);
+
+    // Start-of-axis drag grip (custom pointer drag moves axis, all slots, and all child cards smoothly)
+    const gripEl = document.createElement("div");
+    gripEl.className = "ce-timeline-drag-grip";
+    gripEl.title = this.tr("拖动移动整条时间轴（含所有日期容器和卡片）", "Drag to move entire timeline (including all containers & cards)");
+    gripEl.innerHTML = `<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.2" fill="currentColor"/><circle cx="9.5" cy="3.5" r="1.2" fill="currentColor"/><circle cx="4.5" cy="7" r="1.2" fill="currentColor"/><circle cx="9.5" cy="7" r="1.2" fill="currentColor"/><circle cx="4.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor"/></svg>`;
+    overlay.appendChild(gripEl);
+    this.attachAxisDragHandle(gripEl, canvas, axisNode, { dragThresholdPx: 0 });
+    gripEl.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const MenuCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Menu : null;
+      if (!MenuCtor) return;
+      const menu = new MenuCtor();
+      this.populateAxisMenu(menu, canvas, axisNode, null);
+      menu.showAtMouseEvent(event);
+    });
+
+    // Single-click '+' quick-append button right before the arrow tail handle
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "ce-timeline-add-btn";
+    const addTitle = this.tr("快速追加下一个等距日期", "Quick-add next equidistant date");
+    addBtn.title = addTitle;
+    addBtn.setAttribute("aria-label", addTitle);
+    addBtn.innerHTML = `<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    overlay.appendChild(addBtn);
+    addBtn.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    addBtn.addEventListener("dblclick", (event) => {
+      event.stopPropagation();
+    });
+    addBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof addBtn.blur === "function") addBtn.blur();
+      if (canvas.readonly) return;
+      const created = this.addDateEntry(canvas, axisNode, {});
+      if (created) this.selectDateEntry(canvas, axisNode, created.id, false);
+    });
+
+    // Arrow tail drag handle
+    const tailEl = document.createElement("div");
+    tailEl.className = "ce-timeline-tail-handle";
+    tailEl.title = this.tr("拖动箭头末端调整时间轴长度", "Drag arrow tip to resize timeline length");
+    tailEl.innerHTML = isVert
+      ? `<svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 2v10M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      : `<svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 8h10M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    overlay.appendChild(tailEl);
+    this.attachTailDragHandle(tailEl, canvas, axisNode);
+
+    // Render all date entries
+    const entries = Array.isArray(meta.entries) ? meta.entries : [];
+    for (const entry of entries) {
+      const pos = Number(entry.actualOffset != null ? entry.actualOffset : entry.offset) || TIMELINE_START_PADDING;
+      const isSelected = Boolean(
+        this.selectedEntry &&
+        this.selectedEntry.axisId === axisNode.id &&
+        this.selectedEntry.entryId === entry.id
+      );
+
+      const entryEl = document.createElement("div");
+      entryEl.className = "ce-timeline-entry" + (isSelected ? " is-selected" : "");
+      entryEl.setAttribute("data-entry-id", entry.id);
+      if (isVert) {
+        entryEl.style.top = `${pos + TIMELINE_DOT_ANCHOR_OFFSET}px`;
+      } else {
+        entryEl.style.left = `${pos + TIMELINE_DOT_ANCHOR_OFFSET}px`;
+      }
+
+      const metaEl = document.createElement("div");
+      metaEl.className = "ce-timeline-entry-meta";
+
+      const labelEl = document.createElement("div");
+      labelEl.className = "ce-timeline-label";
+      labelEl.textContent = entry.label || "";
+      metaEl.appendChild(labelEl);
+
+      const count = Number(entry.cardCount) || 0;
+      const subEl = document.createElement("div");
+      subEl.className = "ce-timeline-sub";
+      subEl.textContent = entry.subtitle
+        ? entry.subtitle
+        : (count > 0 ? this.tr(`${count} 张卡片`, `${count} cards`) : this.tr("空容器", "Empty"));
+      metaEl.appendChild(subEl);
+
+      const dotEl = document.createElement("div");
+      dotEl.className = "ce-timeline-dot";
+
+      entryEl.appendChild(metaEl);
+      entryEl.appendChild(dotEl);
+      overlay.appendChild(entryEl);
+
+      entryEl.addEventListener("pointerdown", (event) => {
+        if (event.button === 0) event.stopPropagation();
+      });
+
+      entryEl.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.selectDateEntry(canvas, axisNode, entry.id, true);
+      });
+
+      labelEl.addEventListener("dblclick", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.selectDateEntry(canvas, axisNode, entry.id, false);
+        this.startInlineEditEntry(canvas, axisNode, entry.id, labelEl);
+      });
+
+      entryEl.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const MenuCtor = typeof import_obsidian53 !== "undefined" ? import_obsidian53.Menu : null;
+        if (!MenuCtor) return;
+        this.selectDateEntry(canvas, axisNode, entry.id, false);
+        const menu = new MenuCtor();
+        this.populateEntryMenu(menu, canvas, axisNode, entry.id);
+        menu.showAtMouseEvent(event);
+      });
+    }
+  }
+};
+
+// src/features/group-auto-expand.js
+// Regular Canvas Group Auto-Expand Extension for ThoughtNote Canvas
+
+var GROUP_AUTO_EXPAND_DEFAULT_PADDING = 24;
+var GROUP_AUTO_EXPAND_MIN_PADDING = 8;
+var GROUP_AUTO_EXPAND_MAX_PADDING = 80;
+var GROUP_AUTO_EXPAND_DEBOUNCE_MS = 50;
+
+function isNodeInsideGroupForAutoExpand(nodeRect, groupRect, wasMember) {
+  if (!nodeRect || !groupRect) return false;
+  const nx = Number(nodeRect.x);
+  const ny = Number(nodeRect.y);
+  const nw = Number(nodeRect.width);
+  const nh = Number(nodeRect.height);
+  const gx = Number(groupRect.x);
+  const gy = Number(groupRect.y);
+  const gw = Number(groupRect.width);
+  const gh = Number(groupRect.height);
+  if (
+    !Number.isFinite(nx) || !Number.isFinite(ny) || !Number.isFinite(nw) || !Number.isFinite(nh) ||
+    !Number.isFinite(gx) || !Number.isFinite(gy) || !Number.isFinite(gw) || !Number.isFinite(gh) ||
+    nw <= 0 || nh <= 0 || gw <= 0 || gh <= 0
+  ) {
+    return false;
+  }
+
+  const interW = Math.max(0, Math.min(nx + nw, gx + gw) - Math.max(nx, gx));
+  const interH = Math.max(0, Math.min(ny + nh, gy + gh) - Math.max(ny, gy));
+  const interArea = interW * interH;
+
+  if (wasMember) {
+    return interArea > 0;
+  }
+
+  const overlapRatio = interArea / Math.max(1, nw * nh);
+  const cx = nx + nw / 2;
+  const cy = ny + nh / 2;
+  const centerInside = cx >= gx && cx <= gx + gw && cy >= gy && cy <= gy + gh;
+  return centerInside || overlapRatio >= 0.25;
+}
+
+function computeGroupAutoExpandBounds(groupRect, childRects, padding, options) {
+  const pad = Number.isFinite(Number(padding)) ? Math.max(0, Number(padding)) : GROUP_AUTO_EXPAND_DEFAULT_PADDING;
+  const allowShrink = Boolean(options && options.allowShrink);
+  const gx = Number(groupRect && groupRect.x);
+  const gy = Number(groupRect && groupRect.y);
+  const gw = Number(groupRect && groupRect.width);
+  const gh = Number(groupRect && groupRect.height);
+  if (!Number.isFinite(gx) || !Number.isFinite(gy) || !Number.isFinite(gw) || !Number.isFinite(gh)) {
+    return { x: 0, y: 0, width: 0, height: 0, changed: false };
+  }
+
+  let validCount = 0;
+  let childMinX = Infinity;
+  let childMinY = Infinity;
+  let childMaxX = -Infinity;
+  let childMaxY = -Infinity;
+
+  if (Array.isArray(childRects)) {
+    for (const child of childRects) {
+      if (!child) continue;
+      const cx = Number(child.x);
+      const cy = Number(child.y);
+      const cw = Number(child.width);
+      const ch = Number(child.height);
+      if (!Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(cw) || !Number.isFinite(ch)) continue;
+      validCount++;
+      if (cx - pad < childMinX) childMinX = cx - pad;
+      if (cy - pad < childMinY) childMinY = cy - pad;
+      if (cx + cw + pad > childMaxX) childMaxX = cx + cw + pad;
+      if (cy + ch + pad > childMaxY) childMaxY = cy + ch + pad;
+    }
+  }
+
+  if (validCount === 0) {
+    return {
+      x: Math.round(gx),
+      y: Math.round(gy),
+      width: Math.round(gw),
+      height: Math.round(gh),
+      changed: false
+    };
+  }
+
+  const minX = allowShrink ? childMinX : Math.min(gx, childMinX);
+  const minY = allowShrink ? childMinY : Math.min(gy, childMinY);
+  const maxX = allowShrink ? childMaxX : Math.max(gx + gw, childMaxX);
+  const maxY = allowShrink ? childMaxY : Math.max(gy + gh, childMaxY);
+
+  const nextX = Math.round(minX);
+  const nextY = Math.round(minY);
+  const nextMaxX = Math.round(maxX);
+  const nextMaxY = Math.round(maxY);
+  const nextW = Math.max(1, nextMaxX - nextX);
+  const nextH = Math.max(1, nextMaxY - nextY);
+
+  const changed =
+    Math.abs(nextX - gx) >= 1 ||
+    Math.abs(nextY - gy) >= 1 ||
+    Math.abs(nextW - gw) >= 1 ||
+    Math.abs(nextH - gh) >= 1;
+
+  if (!changed) {
+    return {
+      x: Math.round(gx),
+      y: Math.round(gy),
+      width: Math.round(gw),
+      height: Math.round(gh),
+      changed: false
+    };
+  }
+
+  return {
+    x: nextX,
+    y: nextY,
+    width: nextW,
+    height: nextH,
+    changed: true
+  };
+}
+
+var GroupAutoExpandCanvasExtension = class extends CanvasExtension {
+  constructor() {
+    super(...arguments);
+    this.membershipByCanvas = /* @__PURE__ */ new WeakMap();
+    this.dragStateByCanvas = /* @__PURE__ */ new WeakMap();
+    this.debounceTimers = /* @__PURE__ */ new Map();
+    this.isExpanding = false;
+  }
+
+  isEnabled() {
+    return true;
+  }
+
+  isAutoExpandEnabled() {
+    var _a, _b;
+    return Boolean((_b = (_a = this.plugin) == null ? void 0 : _a.settings) == null ? void 0 : _b.getSetting("groupAutoExpandEnabled"));
+  }
+
+  isAutoShrinkEnabled() {
+    var _a, _b;
+    const value = (_b = (_a = this.plugin) == null ? void 0 : _a.settings) == null ? void 0 : _b.getSetting("groupAutoShrinkEnabled");
+    return value === void 0 ? true : Boolean(value);
+  }
+
+  getPadding() {
+    var _a, _b;
+    const raw = Number((_b = (_a = this.plugin) == null ? void 0 : _a.settings) == null ? void 0 : _b.getSetting("groupAutoExpandPadding"));
+    if (!Number.isFinite(raw)) return GROUP_AUTO_EXPAND_DEFAULT_PADDING;
+    return Math.max(GROUP_AUTO_EXPAND_MIN_PADDING, Math.min(GROUP_AUTO_EXPAND_MAX_PADDING, raw));
+  }
+
+  isTimelineAxis(node, data) {
+    if (typeof isTimelineAxisNode === "function") return isTimelineAxisNode(node);
+    const d = data || (node && typeof node.getData === "function" ? node.getData() : null);
+    return Boolean(d && d.ceTimeline && d.ceTimeline.role === "axis");
+  }
+
+  isTimelineSlot(node, data) {
+    if (typeof isTimelineSlotNode === "function") return isTimelineSlotNode(node);
+    const d = data || (node && typeof node.getData === "function" ? node.getData() : null);
+    return Boolean(d && d.ceTimeline && d.ceTimeline.role === "slot");
+  }
+
+  getNodeRect(node, data) {
+    if (!node) return null;
+    const d = data || (typeof node.getData === "function" ? node.getData() : null);
+    const x = Number.isFinite(node.x) ? node.x : Number(d && d.x);
+    const y = Number.isFinite(node.y) ? node.y : Number(d && d.y);
+    const width = Number.isFinite(node.width) ? node.width : Number(d && d.width);
+    const height = Number.isFinite(node.height) ? node.height : Number(d && d.height);
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(width) || !Number.isFinite(height)) return null;
+    return { x, y, width, height };
+  }
+
+  clearDebounce(canvas) {
+    const entry = this.debounceTimers.get(canvas);
+    if (entry !== void 0) {
+      clearTimeout(entry.timer);
+      this.debounceTimers.delete(canvas);
+    }
+  }
+
+  scheduleExpand(canvas, options) {
+    if (!canvas || canvas._ceApplyingHistory || canvas.readonly || canvas.isDragging || this.isExpanding || !this.isAutoExpandEnabled()) return;
+    const prev = this.debounceTimers.get(canvas);
+    const requestedShrink = options && typeof options.allowShrink === "boolean"
+      ? options.allowShrink
+      : this.isAutoShrinkEnabled();
+    const mergedAllowShrink = Boolean((prev && prev.allowShrink) || requestedShrink);
+    if (prev !== void 0) {
+      clearTimeout(prev.timer);
+    }
+    const timer = setTimeout(() => {
+      this.debounceTimers.delete(canvas);
+      this.expandCanvas(canvas, { allowShrink: mergedAllowShrink });
+    }, GROUP_AUTO_EXPAND_DEBOUNCE_MS);
+    this.debounceTimers.set(canvas, { timer, allowShrink: mergedAllowShrink });
+  }
+
+  snapshotMembership(canvas, mergeWithPrev) {
+    if (!canvas || !canvas.nodes || typeof canvas.nodes.values !== "function") return;
+    const allNodes = [...canvas.nodes.values()];
+    const dataMap = new Map();
+    const rectMap = new Map();
+    const areaMap = new Map();
+    for (const node of allNodes) {
+      if (!node || typeof node.getData !== "function") continue;
+      const data = node.getData();
+      if (!data) continue;
+      const rect = this.getNodeRect(node, data);
+      if (!rect) continue;
+      dataMap.set(node.id, data);
+      rectMap.set(node.id, rect);
+      areaMap.set(node.id, rect.width * rect.height);
+    }
+
+    const eligibleGroups = [];
+    for (const node of allNodes) {
+      const data = dataMap.get(node.id);
+      if (!data || data.type !== "group" || data.collapsed === true) continue;
+      if (this.isTimelineSlot(node, data)) continue;
+      const rect = rectMap.get(node.id);
+      if (!rect) continue;
+      eligibleGroups.push({ node, data, rect, area: areaMap.get(node.id) });
+    }
+
+    eligibleGroups.sort((a, b) => a.area - b.area);
+
+    const prevMap = mergeWithPrev ? (this.membershipByCanvas.get(canvas) || null) : null;
+    const nextMap = new Map();
+
+    for (const entry of eligibleGroups) {
+      const group = entry.node;
+      const groupRect = entry.rect;
+      const groupArea = entry.area;
+      const prevMembers = prevMap ? prevMap.get(group.id) : null;
+      const members = new Set();
+
+      for (const candidate of allNodes) {
+        if (!candidate || candidate.id === group.id) continue;
+        const candData = dataMap.get(candidate.id);
+        const candRect = rectMap.get(candidate.id);
+        if (!candData || !candRect) continue;
+        if (this.isTimelineAxis(candidate, candData) || this.isTimelineSlot(candidate, candData)) continue;
+
+        const wasMember = Boolean(prevMembers && prevMembers.has(candidate.id));
+        if (candData.type === "group") {
+          const candMembers = nextMap.get(candidate.id);
+          if (candMembers && candMembers.has(group.id)) continue;
+          const candArea = areaMap.get(candidate.id);
+          if (!wasMember && candArea >= groupArea) continue;
+        }
+
+        if (isNodeInsideGroupForAutoExpand(candRect, groupRect, wasMember)) {
+          members.add(candidate.id);
+        }
+      }
+
+      nextMap.set(group.id, members);
+    }
+
+    this.membershipByCanvas.set(canvas, nextMap);
+  }
+
+  recordDragStart(canvas) {
+    if (!canvas) return;
+    this.snapshotMembership(canvas, true);
+    let selectedNonGroup = false;
+    let selectedGroup = false;
+    if (canvas.selection && typeof canvas.selection[Symbol.iterator] === "function") {
+      for (const item of canvas.selection) {
+        if (!item || typeof item.getData !== "function") continue;
+        const data = item.getData();
+        if (!data) continue;
+        if (data.type === "group") selectedGroup = true;
+        else selectedNonGroup = true;
+      }
+    }
+    this.dragStateByCanvas.set(canvas, {
+      selectedNonGroup,
+      selectedGroup,
+      movedNonGroup: false,
+      movedGroup: false
+    });
+  }
+
+  recordNodeMoved(canvas, node) {
+    if (!canvas || !node || typeof node.getData !== "function") return;
+    const state = this.dragStateByCanvas.get(canvas);
+    if (!state) return;
+    const data = node.getData();
+    if (!data) return;
+    if (data.type === "group") state.movedGroup = true;
+    else state.movedNonGroup = true;
+  }
+
+  onDragEnd(canvas) {
+    if (!canvas) return;
+    const state = this.dragStateByCanvas.get(canvas);
+    this.dragStateByCanvas.delete(canvas);
+    if (!this.isAutoExpandEnabled() || canvas.readonly) return;
+
+    const onlyGroupDragged = state
+      ? (state.selectedGroup && !state.selectedNonGroup) || (!state.selectedNonGroup && !state.movedNonGroup && state.movedGroup)
+      : false;
+
+    if (onlyGroupDragged) {
+      // User manually dragged or resized a group: refresh membership without fighting them.
+      this.snapshotMembership(canvas, false);
+      return;
+    }
+
+    if (!state || state.selectedNonGroup || state.movedNonGroup) {
+      this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+    } else {
+      this.snapshotMembership(canvas, false);
+    }
+  }
+
+  expandCanvas(canvas, options) {
+    const force = Boolean(options && options.force);
+    const allowShrink = options && typeof options.allowShrink === "boolean"
+      ? options.allowShrink
+      : this.isAutoShrinkEnabled();
+    if (!canvas || canvas._ceApplyingHistory || canvas.readonly || canvas.isDragging || this.isExpanding) return 0;
+    if (!force && !this.isAutoExpandEnabled()) return 0;
+    if (!canvas.nodes || typeof canvas.nodes.values !== "function") return 0;
+
+    const padding = this.getPadding();
+    const allNodes = [...canvas.nodes.values()];
+    const dataMap = new Map();
+    const rectMap = new Map();
+    const origAreaMap = new Map();
+
+    for (const node of allNodes) {
+      if (!node || typeof node.getData !== "function") continue;
+      const data = node.getData();
+      if (!data) continue;
+      const rect = this.getNodeRect(node, data);
+      if (!rect) continue;
+      dataMap.set(node.id, data);
+      rectMap.set(node.id, rect);
+      origAreaMap.set(node.id, rect.width * rect.height);
+    }
+
+    const eligibleGroups = [];
+    for (const node of allNodes) {
+      const data = dataMap.get(node.id);
+      if (!data || data.type !== "group" || data.collapsed === true) continue;
+      if (this.isTimelineSlot(node, data)) continue;
+      const rect = rectMap.get(node.id);
+      if (!rect) continue;
+      eligibleGroups.push({ node, data, origArea: origAreaMap.get(node.id) });
+    }
+
+    if (eligibleGroups.length === 0) {
+      this.membershipByCanvas.set(canvas, new Map());
+      return 0;
+    }
+
+    // Innermost (smallest area) groups expand first so outer groups wrap their updated bounds.
+    eligibleGroups.sort((a, b) => a.origArea - b.origArea);
+
+    const prevMembership = this.membershipByCanvas.get(canvas) || new Map();
+    const nextMembership = new Map();
+    let expandedCount = 0;
+
+    this.isExpanding = true;
+    try {
+      for (const entry of eligibleGroups) {
+        const group = entry.node;
+        const groupData = dataMap.get(group.id);
+        const groupRect = rectMap.get(group.id);
+        const groupOrigArea = entry.origArea;
+        const prevMembers = prevMembership.get(group.id) || null;
+        const currentMembers = new Set();
+        const childRects = [];
+
+        for (const candidate of allNodes) {
+          if (!candidate || candidate.id === group.id) continue;
+          const candData = dataMap.get(candidate.id);
+          const candRect = rectMap.get(candidate.id);
+          if (!candData || !candRect) continue;
+          if (this.isTimelineAxis(candidate, candData) || this.isTimelineSlot(candidate, candData)) continue;
+
+          const wasMember = Boolean(prevMembers && prevMembers.has(candidate.id));
+
+          if (candData.type === "group") {
+            const candMembers = nextMembership.get(candidate.id);
+            if (candMembers && candMembers.has(group.id)) continue;
+            const candOrigArea = origAreaMap.get(candidate.id);
+            if (!wasMember && candOrigArea >= groupOrigArea) continue;
+          }
+
+          if (isNodeInsideGroupForAutoExpand(candRect, groupRect, wasMember)) {
+            currentMembers.add(candidate.id);
+            childRects.push(candRect);
+          }
+        }
+
+        nextMembership.set(group.id, currentMembers);
+
+        if (childRects.length > 0) {
+          const nextBounds = computeGroupAutoExpandBounds(groupRect, childRects, padding, { allowShrink });
+          if (nextBounds.changed) {
+            const updatedData = {
+              ...groupData,
+              x: nextBounds.x,
+              y: nextBounds.y,
+              width: nextBounds.width,
+              height: nextBounds.height
+            };
+            group.setData(updatedData);
+            dataMap.set(group.id, updatedData);
+            rectMap.set(group.id, {
+              x: nextBounds.x,
+              y: nextBounds.y,
+              width: nextBounds.width,
+              height: nextBounds.height
+            });
+            expandedCount++;
+          }
+        }
+      }
+    } finally {
+      this.isExpanding = false;
+    }
+
+    this.membershipByCanvas.set(canvas, nextMembership);
+    if (expandedCount > 0 && typeof canvas.requestSave === "function") {
+      canvas.requestSave();
+    }
+    return expandedCount;
+  }
+
+  init() {
+    const workspace = this.plugin.app.workspace;
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:data-loaded:after",
+      (canvas) => {
+        if (canvas && canvas._ceApplyingHistory) {
+          this.clearDebounce(canvas);
+          this.snapshotMembership(canvas, false);
+          return;
+        }
+        this.snapshotMembership(canvas, false);
+        this.scheduleExpand(canvas, { allowShrink: false });
+      }
+    ));
+
+    const onHistoryRestored = (canvas) => {
+      if (!canvas) return;
+      this.clearDebounce(canvas);
+      this.dragStateByCanvas.delete(canvas);
+      this.snapshotMembership(canvas, false);
+    };
+    this.plugin.registerEvent(workspace.on("canvas-enhance:undo", onHistoryRestored));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:redo", onHistoryRestored));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-resized",
+      (canvas, node) => {
+        if (this.isExpanding || !canvas || canvas._ceApplyingHistory || !node || typeof node.getData !== "function") return;
+        const data = node.getData();
+        if (!data) return;
+        if (data.type === "group") {
+          this.snapshotMembership(canvas, false);
+          return;
+        }
+        if (this.isTimelineAxis(node, data)) return;
+        this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-text-content-changed",
+      (canvas, node) => {
+        if (this.isExpanding || !canvas || canvas._ceApplyingHistory || !node || typeof node.getData !== "function") return;
+        const data = node.getData();
+        if (!data || data.type === "group" || this.isTimelineAxis(node, data)) return;
+        this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-editing-state-changed",
+      (canvas, node, editing) => {
+        if (editing || this.isExpanding || !canvas || canvas._ceApplyingHistory || !node || typeof node.getData !== "function") return;
+        const data = node.getData();
+        if (!data || data.type === "group" || this.isTimelineAxis(node, data)) return;
+        this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-changed",
+      (canvas, node) => {
+        if (this.isExpanding || !canvas || canvas._ceApplyingHistory || !node || typeof node.getData !== "function") return;
+        const data = node.getData();
+        if (!data || data.type === "group" || this.isTimelineAxis(node, data)) return;
+        this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-removed",
+      (canvas, node) => {
+        if (this.isExpanding || !canvas || canvas._ceApplyingHistory || !node || typeof node.getData !== "function") return;
+        const data = node.getData();
+        if (!data || this.isTimelineAxis(node, data) || this.isTimelineSlot(node, data)) return;
+        this.scheduleExpand(canvas, { allowShrink: this.isAutoShrinkEnabled() });
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-moved",
+      (canvas, node, ended) => {
+        if (this.isExpanding || ended) return;
+        this.recordNodeMoved(canvas, node);
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:dragging-state-changed",
+      (canvas, active) => {
+        if (this.isExpanding) return;
+        if (active) {
+          this.clearDebounce(canvas);
+          this.recordDragStart(canvas);
+        } else {
+          this.onDragEnd(canvas);
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:settings-changed",
+      () => {
+        if (!this.isAutoExpandEnabled()) {
+          for (const canvas of this.debounceTimers.keys()) this.clearDebounce(canvas);
+          return;
+        }
+        if (typeof this.plugin.getCanvases === "function") {
+          for (const canvas of this.plugin.getCanvases()) {
+            this.snapshotMembership(canvas, true);
+          }
+        }
+      }
+    ));
+
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:canvas-view-unloaded:before",
+      (view) => {
+        if (view && view.canvas) {
+          this.clearDebounce(view.canvas);
+          this.dragStateByCanvas.delete(view.canvas);
+        }
+      }
+    ));
+
+    this.plugin.register(() => {
+      for (const entry of this.debounceTimers.values()) clearTimeout(entry.timer);
+      this.debounceTimers.clear();
+    });
+
+    if (typeof this.plugin.addCommand === "function") {
+      const commandName = () => {
+        if (typeof t === "function") return t("cmd.groupAutoExpandAll");
+        return "Group: Auto-fit all groups to content";
+      };
+      const checkCallback = typeof CanvasHelper !== "undefined" && typeof CanvasHelper.canvasCommand === "function"
+        ? CanvasHelper.canvasCommand(
+          this.plugin,
+          (canvas) => !canvas.readonly,
+          (canvas) => {
+            this.clearDebounce(canvas);
+            this.expandCanvas(canvas, { force: true, allowShrink: this.isAutoShrinkEnabled() });
+          }
+        )
+        : (checking) => {
+          const canvas = typeof this.plugin.getCurrentCanvas === "function" ? this.plugin.getCurrentCanvas() : null;
+          if (!canvas || canvas.readonly) return false;
+          if (!checking) {
+            this.clearDebounce(canvas);
+            this.expandCanvas(canvas, { force: true, allowShrink: this.isAutoShrinkEnabled() });
+          }
+          return true;
+        };
+      this.plugin.addCommand({
+        id: "group-auto-expand-all",
+        name: commandName,
+        checkCallback
+      });
+    }
+
+    if (typeof this.plugin.getCanvases === "function") {
+      for (const canvas of this.plugin.getCanvases()) {
+        this.snapshotMembership(canvas, false);
+      }
+    }
+  }
+};
+
 var CANVAS_EXTENSIONS = [
   // Advanced JSON Canvas Extensions
   MetadataCanvasExtension,
@@ -35186,7 +40830,9 @@ var CANVAS_EXTENSIONS = [
   ZoomBadgeCanvasExtension,
   DragMergeCardCanvasExtension,
   ParagraphAnnotationCanvasExtension,
-  EdgeOrderTooltipCanvasExtension
+  EdgeOrderTooltipCanvasExtension,
+  TimelineCanvasExtension,
+  GroupAutoExpandCanvasExtension
 ];
 var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
   constructor() {

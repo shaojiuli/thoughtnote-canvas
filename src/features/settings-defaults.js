@@ -54,9 +54,22 @@ var OVERVIEW_FILE_NODE_TITLE_OPTIONS = {
     return t("settings.overviewModeFeatureEnabled.overviewModeFileNodeTitle.option.first-line");
   }
 };
+var CARD_TYPOGRAPHY_PRESET_OPTIONS = {
+  get default() {
+    return t("settings.general.cardTypographyPreset.option.default");
+  },
+  get compact() {
+    return t("settings.general.cardTypographyPreset.option.compact");
+  },
+  get tight() {
+    return t("settings.general.cardTypographyPreset.option.tight");
+  }
+};
 var TABLE_BORDER_ZOOM_RANGE = { min: 100, max: 200, step: 1 };
 var DEFAULT_SETTINGS_VALUES = {
   language: "auto",
+  cardTypographyPreset: "default",
+  defaultCardFirstLineIndent: true,
   defaultCardChineseFont: DEFAULT_CARD_CHINESE_FONT,
   defaultCardLatinFont: DEFAULT_CARD_LATIN_FONT,
   canvasLoom: {
@@ -172,6 +185,7 @@ var DEFAULT_SETTINGS_VALUES = {
   cardCodeMirrorPendingMode: "html",
   previewTableBorderZoomPercent: TABLE_BORDER_ZOOM_RANGE.max,
   cardHoverEditingEnabled: true,
+  altDragDuplicateCardEnabled: true,
   growCardWhileEditingEnabled: true,
   fitCardHeightOnGripClick: true,
   zoomWhileEditingEnabled: true,
@@ -186,6 +200,9 @@ var DEFAULT_SETTINGS_VALUES = {
   protectScrollableCardHeight: false,
   collapsibleGroupsFeatureEnabled: true,
   collapsedGroupPreviewOnDrag: true,
+  groupAutoExpandEnabled: true,
+  groupAutoShrinkEnabled: true,
+  groupAutoExpandPadding: 24,
   focusModeFeatureEnabled: false,
   smoothZoomDeferReflowEnabled: true,
   canvasEncapsulationEnabled: false,
@@ -224,5 +241,19 @@ var DEFAULT_SETTINGS_VALUES = {
   mindmapUseNavigationHotkeys: true,
   mindmapIThoughtsMovementEnabled: true,
   mindmapPropagateColorToEdges: true,
-  mindmapUseFloatingNodeHotkeys: true
+  mindmapUseFloatingNodeHotkeys: true,
+  timelineFeatureEnabled: true,
+  timelineDefaultOrientation: "vertical",
+  timelineDefaultMinGapPx: 36,
+  timelineDefaultSlotWidth: 360,
+  timelineDefaultSlotHeight: 140,
+  timelineCardPadding: 16,
+  timelineSlotGapFromAxis: 6,
+  timelineDefaultStartDate: "2026-01-01",
+  timelineDefaultStepCount: 1,
+  timelineDefaultStepUnit: "day",
+  timelineFocusOnSelect: true,
+  timelineDeleteRemovesCards: false,
+  timelineAutoReflow: true,
+  timelineAccentColor: "#10b981"
 };

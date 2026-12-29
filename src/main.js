@@ -438,6 +438,13 @@ var en = {
   "notice.reloadToApply": "Reload Obsidian to apply changes.",
   "settings.general.label": "General",
   "settings.general.description": "General settings for the Canvas Enhance plugin.",
+  "settings.general.cardTypographyPreset.label": "Default card line layout",
+  "settings.general.cardTypographyPreset.description": "Switch line height, paragraph gap, and blank-line spacing for normal text cards (keeps font size unchanged; synced between editor and preview; does not affect diagram layout).",
+  "settings.general.cardTypographyPreset.option.default": "Standard default (line-height 1.50 / gap 0.45lh)",
+  "settings.general.cardTypographyPreset.option.compact": "Balanced compact (line-height 1.35 / gap 0.35lh)",
+  "settings.general.cardTypographyPreset.option.tight": "Diagram-density compact (line-height 1.28 / gap 0.25lh)",
+  "settings.defaultCardFirstLineIndent.label": "First-line indent (2 chars) for new cards",
+  "settings.defaultCardFirstLineIndent.description": "Enable a 2-character first-line indent on body paragraphs for newly created text cards (tables and diagram-layout cards are excluded; synced between editor and preview). Existing cards can be toggled from the right-click menu.",
   "settings.general.defaultCardChineseFont.label": "Default Chinese font for cards",
   "settings.general.defaultCardChineseFont.description": "Enter an installed font family. Defaults to Microsoft YaHei for glyphs missing from the Western font.",
   "settings.general.defaultCardLatinFont.label": "Default Western font for cards",
@@ -592,6 +599,12 @@ var en = {
   "settings.collapsibleGroupsFeatureEnabled.description": "Group nodes can be expanded and collapsed to keep the canvas tidy.",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.label": "Show collapsed group preview on drag",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.description": "When enabled, collapsed groups show their boundaries while you drag nodes.",
+  "settings.groupAutoExpandEnabled.label": "Auto-fit groups to content (expand & shrink)",
+  "settings.groupAutoExpandEnabled.description": "Automatically expand and shrink regular group boundaries to fit inner cards as they grow, shrink, move, or get removed (empty groups keep their size; never chases cards dragged outside).",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label": "Auto-shrink group bounds",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description": "Automatically shrink group boundaries to fit remaining content when inner cards shrink, move inward, move out, or are deleted (empty groups keep their size).",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.label": "Group auto-fit padding (px)",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.description": "Inner margin (8–80 px) kept around cards when auto-fitting a group.",
   "settings.combineCustomStylesInDropdown.label": "Combine custom styles",
   "settings.combineCustomStylesInDropdown.description": "Combine all custom style attributes into a single dropdown.",
   "settings.nodeStylingFeatureEnabled.label": "Node styles",
@@ -677,6 +690,8 @@ var en = {
   "canvas.imageCopyFailed": "Could not copy this image.",
   "settings.cardHoverEditingEnabled.label": "Select on hover and edit on click",
   "settings.cardHoverEditingEnabled.description": "Hover to select a text or Markdown card, then click its body to edit at the pointer. Dragging, modifier selection, links and table handles keep their normal behavior.",
+  "settings.altDragDuplicateCardEnabled.label": "Alt + drag to duplicate selected cards",
+  "settings.altDragDuplicateCardEnabled.description": "Card shortcut: hold Alt and drag a selected card (or its drag grip) to duplicate it and drag the copy directly.",
   "settings.stableCardSpacingEnabled.label": "Match preview and editor spacing",
   "settings.cardCodeMirrorPreviewEnabled.label": "Read-only CodeMirror preview (experimental)",
   "settings.cardCodeMirrorPreviewEnabled.description": "At editable zoom, load read-only CodeMirror directly, show the text once the layout stabilizes, and reuse the editor when editing. Zooming out releases read-only editors and restores the overview.",
@@ -797,6 +812,7 @@ var en = {
   "settings.tabs.basic": "Basic",
   "settings.tabs.canvas": "Canvas",
   "settings.tabs.mindmap": "Mindmap",
+  "settings.tabs.timeline": "Timeline",
   "settings.tabs.nodeEdge": "Cards",
   "settings.tabs.edgeMenu": "Edges",
   "settings.tabs.advanced": "Advanced",
@@ -804,8 +820,8 @@ var en = {
   "settings.canvasBadgeHud.description": "Display zoom percentage, word count, and card size in a corner of the canvas.",
   "settings.canvasToolbarAndZoom.label": "Canvas toolbars & zoom display",
   "settings.canvasToolbarAndZoom.description": "Configure canvas-level toolbars and zoom label scaling.",
-  "settings.general.anchorPastedCardTopLeft.label": "Align pasted card top-left to pointer",
-  "settings.general.anchorPastedCardTopLeft.description": "Enabled by default. Align the top-left corner of newly pasted cards to the mouse pointer instead of centering on it.",
+  "settings.general.anchorPastedCardTopLeft.label": "Align pasted card top-right handle to pointer",
+  "settings.general.anchorPastedCardTopLeft.description": "Enabled by default. Align the top-right drag handle of newly pasted cards to the mouse pointer instead of pasting at the viewport center.",
   "settings.general.highlightUpwardEdgesGreen.label": "Highlight upward guide edges in green",
   "settings.general.highlightUpwardEdgesGreen.description": "Enabled by default. When selecting a node or edge, trace all upward parent edges and highlight them dynamically in green.",
   "settings.cardToolbarSettings.label": "Card creation & formatting",
@@ -947,6 +963,7 @@ var en = {
   "portal.close": "Close portal",
   "portal.open": "Open portal",
   "cmd.toggleGroupCollapse": "Collapse/expand group",
+  "cmd.groupAutoExpandAll": "Group: Auto-fit all groups to content (expand & shrink)",
   "cmd.createChildNode": "Create child node",
   "cmd.createSiblingNode": "Create sibling node",
   "cmd.editSelectedNode": "Edit selected node",
@@ -983,6 +1000,13 @@ var zhCn = {
   "notice.reloadToApply": "\u91CD\u65B0\u52A0\u8F7D Obsidian \u4EE5\u5E94\u7528\u66F4\u6539\u3002",
   "settings.general.label": "\u901A\u7528",
   "settings.general.description": "Canvas Enhance \u63D2\u4EF6\u7684\u901A\u7528\u8BBE\u7F6E\u3002",
+  "settings.general.cardTypographyPreset.label": "\u5361\u7247\u9ED8\u8BA4\u884C\u6392\u7248",
+  "settings.general.cardTypographyPreset.description": "\u4EC5\u5207\u6362\u666E\u901A\u6587\u672C\u5361\u7247\u7684\u884C\u8DDD\u3001\u6BB5\u8DDD\u4E0E\u7A7A\u884C\u95F4\u8DDD\uFF08\u4E0D\u6539\u53D8\u5B57\u53F7\uFF0C\u7F16\u8F91\u4E0E\u9884\u89C8\u540C\u6B65\uFF0C\u4E0D\u5F71\u54CD\u7ED3\u6784\u56FE\u6392\u7248\uFF09\u3002",
+  "settings.general.cardTypographyPreset.option.default": "\u6807\u51C6\u9ED8\u8BA4\uFF08\u884C\u8DDD 1.50 / \u6BB5\u8DDD 0.45lh\uFF09",
+  "settings.general.cardTypographyPreset.option.compact": "\u5747\u8861\u7D27\u51D1\uFF08\u884C\u8DDD 1.35 / \u6BB5\u8DDD 0.35lh\uFF09",
+  "settings.general.cardTypographyPreset.option.tight": "\u9AD8\u5BC6\u7D27\u51D1\uFF08\u884C\u8DDD 1.28 / \u6BB5\u8DDD 0.25lh\uFF0C\u5BF9\u9F50\u7ED3\u6784\u56FE\u884C\u9AD8\uFF09",
+  "settings.defaultCardFirstLineIndent.label": "\u65B0\u5EFA\u5361\u7247\u9ED8\u8BA4\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09",
+  "settings.defaultCardFirstLineIndent.description": "\u65B0\u5EFA\u6587\u672C\u5361\u7247\u9ED8\u8BA4\u542F\u7528\u6B63\u6587\u9996\u884C\u7F29\u8FDB 2 \u5B57\u7B26\uFF08\u8868\u683C\u3001\u6807\u9898\u3001\u5217\u8868\u3001\u5F15\u7528\u3001\u4EE3\u7801\u5757\u53CA\u7ED3\u6784\u56FE\u6392\u7248\u5361\u7247\u4E0D\u9002\u7528\uFF0C\u7F16\u8F91\u4E0E\u9884\u89C8\u540C\u6B65\uFF09\u3002\u5DF2\u6709\u5361\u7247\u53EF\u5728\u53F3\u952E\u83DC\u5355\u4E2D\u5355\u9009\u6216\u591A\u9009\u5207\u6362\u3002",
   "settings.general.defaultCardChineseFont.label": "\u5361\u7247\u9ED8\u8BA4\u4E2D\u6587\u5B57\u4F53",
   "settings.general.defaultCardChineseFont.description": "\u8F93\u5165\u7CFB\u7EDF\u5B57\u4F53\u540D\u79F0\u3002\u9ED8\u8BA4\u5FAE\u8F6F\u96C5\u9ED1\uFF0C\u7528\u4E8E\u897F\u6587\u5B57\u4F53\u672A\u8986\u76D6\u7684\u5B57\u5F62\u3002",
   "settings.general.defaultCardLatinFont.label": "\u5361\u7247\u9ED8\u8BA4\u897F\u6587\u5B57\u4F53",
@@ -1137,6 +1161,12 @@ var zhCn = {
   "settings.collapsibleGroupsFeatureEnabled.description": "\u5206\u7EC4\u8282\u70B9\u53EF\u4EE5\u5C55\u5F00\u548C\u6298\u53E0\uFF0C\u4FDD\u6301\u753B\u5E03\u6574\u6D01\u3002",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.label": "\u62D6\u62FD\u65F6\u663E\u793A\u6298\u53E0\u5206\u7EC4\u9884\u89C8",
   "settings.collapsibleGroupsFeatureEnabled.collapsedGroupPreviewOnDrag.description": "\u542F\u7528\u540E\uFF0C\u62D6\u62FD\u8282\u70B9\u65F6\u6298\u53E0\u5206\u7EC4\u4F1A\u663E\u793A\u5176\u8FB9\u754C\u3002",
+  "settings.groupAutoExpandEnabled.label": "\u5206\u7EC4\u81EA\u52A8\u9002\u914D\u5185\u5BB9\uFF08\u6491\u5927\u4E0E\u6536\u7F29\uFF09",
+  "settings.groupAutoExpandEnabled.description": "\u5F53\u5206\u7EC4\u5185\u5361\u7247\u589E\u957F\u3001\u7F29\u5C0F\u3001\u79FB\u52A8\u6216\u5220\u9664\u65F6\uFF0C\u81EA\u52A8\u6491\u5927\u6216\u6536\u7F29\u666E\u901A\u5206\u7EC4\u8FB9\u754C\u4EE5\u8D34\u5408\u5185\u5BB9\uFF08\u7A7A\u5206\u7EC4\u4FDD\u6301\u539F\u5C3A\u5BF8\uFF0C\u4E0D\u4F1A\u8FFD\u968F\u5DF2\u62D6\u51FA\u5206\u7EC4\u7684\u5361\u7247\uFF09\u3002",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label": "\u5206\u7EC4\u8FB9\u754C\u81EA\u52A8\u7F29\u5C0F",
+  "settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description": "\u5185\u90E8\u5361\u7247\u7F29\u5C0F\u3001\u79FB\u8FD1\u3001\u79FB\u51FA\u6216\u5220\u9664\u65F6\uFF0C\u81EA\u52A8\u6536\u7F29\u5206\u7EC4\u8FB9\u754C\u4EE5\u8D34\u5408\u5269\u4F59\u5185\u5BB9\uFF08\u7A7A\u5206\u7EC4\u4FDD\u6301\u539F\u5C3A\u5BF8\uFF09\u3002",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.label": "\u5206\u7EC4\u81EA\u52A8\u9002\u914D\u5185\u8FB9\u8DDD (px)",
+  "settings.groupAutoExpandEnabled.groupAutoExpandPadding.description": "\u81EA\u52A8\u8C03\u6574\u5206\u7EC4\u8FB9\u754C\u65F6\u4E3A\u5185\u90E8\u5361\u7247\u4FDD\u7559\u7684\u8FB9\u8DDD\uFF088\u201380 px\uFF09\u3002",
   "settings.combineCustomStylesInDropdown.label": "\u5408\u5E76\u81EA\u5B9A\u4E49\u6837\u5F0F",
   "settings.combineCustomStylesInDropdown.description": "\u5C06\u6240\u6709\u81EA\u5B9A\u4E49\u6837\u5F0F\u5C5E\u6027\u5408\u5E76\u5230\u4E00\u4E2A\u4E0B\u62C9\u83DC\u5355\u4E2D\u3002",
   "settings.nodeStylingFeatureEnabled.label": "\u8282\u70B9\u6837\u5F0F",
@@ -1222,6 +1252,8 @@ var zhCn = {
   "canvas.imageCopyFailed": "\u65E0\u6CD5\u590D\u5236\u8FD9\u5F20\u56FE\u7247\u3002",
   "settings.cardHoverEditingEnabled.label": "\u60AC\u505C\u9009\u4E2D\uFF0C\u5355\u51FB\u7F16\u8F91",
   "settings.cardHoverEditingEnabled.description": "\u9F20\u6807\u60AC\u505C\u9009\u4E2D\u6587\u672C\u6216 Markdown \u5361\u7247\uFF0C\u5355\u51FB\u6B63\u6587\u4ECE\u70B9\u51FB\u4F4D\u7F6E\u5F00\u59CB\u7F16\u8F91\u3002\u62D6\u52A8\u3001\u4FEE\u9970\u952E\u591A\u9009\u3001\u94FE\u63A5\u548C\u8868\u683C\u624B\u67C4\u7EE7\u7EED\u4F7F\u7528\u539F\u64CD\u4F5C\u3002",
+  "settings.altDragDuplicateCardEnabled.label": "\u6309\u4F4F Alt \u62D6\u52A8\u590D\u5236\u9009\u4E2D\u5361\u7247",
+  "settings.altDragDuplicateCardEnabled.description": "\u5361\u7247\u5FEB\u6377\u952E\uFF1A\u5728\u9009\u4E2D\u5361\u7247\u72B6\u6001\u4E0B\uFF0C\u6309\u4F4F Alt \u952E\u62D6\u52A8\u5361\u7247\u6216\u53F3\u4E0A\u89D2\u62D6\u52A8\u624B\u67C4\u53EF\u76F4\u63A5\u590D\u5236\u5E76\u62D6\u52A8\u526F\u672C\u3002",
   "settings.stableCardSpacingEnabled.label": "\u7EDF\u4E00\u9884\u89C8\u4E0E\u7F16\u8F91\u6392\u7248",
   "settings.smoothZoomDeferReflowEnabled.label": "缩放冻结防偏移（实验）",
   "settings.smoothZoomDeferReflowEnabled.description": "参考 OneNote 缩放体验：缩放过程中锁定卡片 GPU 合成纹理（略微模糊但抑制文字上下偏移）并延后概览模式、只读 CodeMirror 与表格等重排，待缩放停稳（约 180ms）后逐步恢复清晰渲染。",
@@ -1342,6 +1374,7 @@ var zhCn = {
   "settings.tabs.basic": "\u57FA\u7840\u8BBE\u7F6E",
   "settings.tabs.canvas": "\u753B\u5E03\u8BBE\u7F6E",
   "settings.tabs.mindmap": "\u601D\u7EF4\u5BFC\u56FE",
+  "settings.tabs.timeline": "\u65F6\u95F4\u8F74",
   "settings.tabs.nodeEdge": "\u5361\u7247",
   "settings.tabs.edgeMenu": "\u8FB9",
   "settings.tabs.advanced": "\u8FDB\u9636\u529F\u80FD",
@@ -1349,8 +1382,8 @@ var zhCn = {
   "settings.canvasBadgeHud.description": "\u5728\u753B\u5E03\u89D2\u843D\u663E\u793A\u7F29\u653E\u767E\u5206\u6BD4\u3001\u5B57\u6570\u7EDF\u8BA1\u4E0E\u5361\u7247\u5BBD\u9AD8\u3002",
   "settings.canvasToolbarAndZoom.label": "\u753B\u5E03\u5DE5\u5177\u680F\u4E0E\u7F29\u653E\u663E\u793A",
   "settings.canvasToolbarAndZoom.description": "\u63A7\u5236\u753B\u5E03\u5E95\u90E8\u5DE5\u5177\u680F\u4EE5\u53CA\u7F29\u653E\u65F6\u7684\u6807\u7B7E\u5B57\u4F53\u884C\u4E3A\u3002",
-  "settings.general.anchorPastedCardTopLeft.label": "\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u5DE6\u4E0A\u89D2\u5BF9\u9F50\u9F20\u6807",
-  "settings.general.anchorPastedCardTopLeft.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u5728\u753B\u5E03\u7A7A\u767D\u5904\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u65F6\uFF0C\u5C06\u5361\u7247\u5DE6\u4E0A\u89D2\u5BF9\u9F50\u5F53\u524D\u9F20\u6807\u4F4D\u7F6E\uFF08\u800C\u975E\u4EE5\u9F20\u6807\u4E3A\u4E2D\u5FC3\uFF09\u3002",
+  "settings.general.anchorPastedCardTopLeft.label": "\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u53F3\u4E0A\u89D2\u5BF9\u9F50\u9F20\u6807",
+  "settings.general.anchorPastedCardTopLeft.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u5728\u753B\u5E03\u7A7A\u767D\u5904\u7C98\u8D34\u65B0\u5EFA\u5361\u7247\u65F6\uFF0C\u5C06\u5361\u7247\u53F3\u4E0A\u89D2\u62D6\u62FD\u624B\u67C4\u4F4D\u7F6E\u5BF9\u9F50\u5F53\u524D\u9F20\u6807\u4F4D\u7F6E\uFF08\u800C\u975E\u7C98\u8D34\u5728\u753B\u9762\u6B63\u4E2D\uFF09\u3002",
   "settings.general.highlightUpwardEdgesGreen.label": "\u9009\u4E2D\u65F6\u7EFF\u8272\u52A8\u6001\u9AD8\u4EAE\u5411\u4E0A\u6307\u5F15\u8FB9",
   "settings.general.highlightUpwardEdgesGreen.description": "\u9ED8\u8BA4\u5F00\u542F\u3002\u9009\u4E2D\u8282\u70B9\u6216\u8FB9\u65F6\uFF0C\u6CBF\u6240\u6709\u5165\u8FB9\u5411\u4E0A\u8FFD\u6EAF\u5E76\u7528\u7EFF\u8272\u52A8\u6001\u9AD8\u4EAE\u663E\u793A\u6307\u5F15\u8FB9\u3002",
   "settings.cardToolbarSettings.label": "\u5361\u7247\u521B\u5EFA\u4E0E\u683C\u5F0F\u9ED8\u8BA4\u9879",
@@ -1492,6 +1525,7 @@ var zhCn = {
   "portal.close": "\u5173\u95ED\u4F20\u9001\u95E8",
   "portal.open": "\u6253\u5F00\u4F20\u9001\u95E8",
   "cmd.toggleGroupCollapse": "\u6298\u53E0/\u5C55\u5F00\u5206\u7EC4",
+  "cmd.groupAutoExpandAll": "\u5206\u7EC4\uFF1A\u81EA\u9002\u5E94\u8C03\u6574\u6240\u6709\u5206\u7EC4\u8FB9\u754C\uFF08\u6491\u5927\u4E0E\u6536\u7F29\uFF09",
   "cmd.createChildNode": "\u521B\u5EFA\u4E0B\u7EA7\u8282\u70B9",
   "cmd.createSiblingNode": "\u521B\u5EFA\u540C\u7EA7\u8282\u70B9",
   "cmd.editSelectedNode": "\u7F16\u8F91\u9009\u4E2D\u8282\u70B9",
@@ -4385,8 +4419,31 @@ var VaultAdapter = class {
 var import_obsidian8 = require("obsidian");
 
 // vendor/canvas-loom/src/utils/canvasNodeUtils.ts
+// Timeline managed node guards (axis = text node, slot = group node)
+function isTimelineAxisData(nodeData) {
+  var _a;
+  return ((_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role) === "axis";
+}
+function isTimelineSlotData(nodeData) {
+  var _a;
+  return ((_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role) === "slot";
+}
+function isTimelineManagedData(nodeData) {
+  var _a;
+  const role = (_a = nodeData == null ? void 0 : nodeData.ceTimeline) == null ? void 0 : _a.role;
+  return role === "axis" || role === "slot";
+}
+function isTimelineAxisNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineAxisData(node.getData()));
+}
+function isTimelineSlotNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineSlotData(node.getData()));
+}
+function isTimelineManagedNode(node) {
+  return Boolean(node && typeof node.getData === "function" && isTimelineManagedData(node.getData()));
+}
 function isTextNodeData(nodeData) {
-  return (nodeData == null ? void 0 : nodeData.type) === "text";
+  return (nodeData == null ? void 0 : nodeData.type) === "text" && !isTimelineAxisData(nodeData);
 }
 function hasTextNodeContent(nodeData) {
   return isTextNodeData(nodeData) && typeof nodeData.text === "string" && nodeData.text.trim().length > 0;
@@ -13689,6 +13746,7 @@ var CanvasLoomPlugin = class extends import_obsidian26.Component {
   }
   addNodeMenuCommands(menu3, node) {
     var _a, _b, _c, _d, _e;
+    if (isTimelineManagedNode(node)) return;
     if (this.badgeService && this.badgeService.isValidBadgeNode(node)) {
       const badgeCommand = new OpenBadgeModalCommand(
         async (targetNode) => {
@@ -16971,6 +17029,16 @@ var SETTINGS = {
           return getLanguageOptions();
         }
       },
+      cardTypographyPreset: {
+        get label() {
+          return t("settings.general.cardTypographyPreset.label");
+        },
+        get description() {
+          return t("settings.general.cardTypographyPreset.description");
+        },
+        type: "dropdown",
+        options: CARD_TYPOGRAPHY_PRESET_OPTIONS
+      },
       squareCanvasGrid: {
         get label() {
           return t("settings.general.squareCanvasGrid.label");
@@ -17354,6 +17422,39 @@ var SETTINGS = {
       }
     }
   },
+  groupAutoExpandEnabled: {
+    get label() {
+      return t("settings.groupAutoExpandEnabled.label");
+    },
+    get description() {
+      return t("settings.groupAutoExpandEnabled.description");
+    },
+    infoSection: "\u4EA4\u4E92\u4E0E\u5DE5\u4F5C\u6D41",
+    applyToggleImmediately: true,
+    children: {
+      groupAutoShrinkEnabled: {
+        get label() {
+          return t("settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.label");
+        },
+        get description() {
+          return t("settings.groupAutoExpandEnabled.groupAutoShrinkEnabled.description");
+        },
+        type: "boolean"
+      },
+      groupAutoExpandPadding: {
+        get label() {
+          return t("settings.groupAutoExpandEnabled.groupAutoExpandPadding.label");
+        },
+        get description() {
+          return t("settings.groupAutoExpandEnabled.groupAutoExpandPadding.description");
+        },
+        type: "slider",
+        min: 8,
+        max: 80,
+        step: 4
+      }
+    }
+  },
   combineCustomStylesInDropdown: {
     get label() {
       return t("settings.combineCustomStylesInDropdown.label");
@@ -17612,12 +17713,32 @@ var SETTINGS = {
     applyToggleImmediately: true,
     children: {}
   },
+  altDragDuplicateCardEnabled: {
+    get label() {
+      return t("settings.altDragDuplicateCardEnabled.label");
+    },
+    get description() {
+      return t("settings.altDragDuplicateCardEnabled.description");
+    },
+    applyToggleImmediately: true,
+    children: {}
+  },
   zoomWhileEditingEnabled: {
     get label() {
       return t("settings.zoomWhileEditingEnabled.label");
     },
     get description() {
       return t("settings.zoomWhileEditingEnabled.description");
+    },
+    applyToggleImmediately: true,
+    children: {}
+  },
+  defaultCardFirstLineIndent: {
+    get label() {
+      return t("settings.defaultCardFirstLineIndent.label");
+    },
+    get description() {
+      return t("settings.defaultCardFirstLineIndent.description");
     },
     applyToggleImmediately: true,
     children: {}
@@ -18454,6 +18575,7 @@ var SETTINGS = {
     }
   }
 };
+// @include ./features/timeline-settings.js
 var SETTINGS_TABS = {
   basic: {
     get label() {
@@ -18483,6 +18605,7 @@ var SETTINGS_TABS = {
       return t("settings.tabs.nodeEdge");
     },
     groups: [
+      "defaultCardFirstLineIndent",
       "cardCodeMirrorPreviewEnabled",
       "cardToolbarSettings",
       "cardFloatingToolbarSettings",
@@ -18491,6 +18614,7 @@ var SETTINGS_TABS = {
       "cardAutoSizing",
       "textCardDimensions",
       "cardHoverEditingEnabled",
+      "altDragDuplicateCardEnabled",
       "zoomWhileEditingEnabled",
       "stableCardSpacingEnabled",
       "oneNoteCardTypographyEnabled",
@@ -18501,6 +18625,7 @@ var SETTINGS_TABS = {
       "aspectRatioControlFeatureEnabled",
       "zOrderingControlFeatureEnabled",
       "collapsibleGroupsFeatureEnabled",
+      "groupAutoExpandEnabled",
       "autoFileNodeEdgesFeatureEnabled"
     ]
   },
@@ -18526,6 +18651,13 @@ var SETTINGS_TABS = {
       "mindmapFeatureEnabled",
       "dragMergeCardEnabled"
     ]
+  },
+  timeline: {
+    get label() {
+      return t("settings.tabs.timeline");
+    },
+    groups: [],
+    customRender: renderTimelineSettingsTab
   },
   advanced: {
     get label() {
@@ -18569,6 +18701,10 @@ var CanvasEnhancePluginSettingTab = class extends import_obsidian33.PluginSettin
       contentEl.empty();
       const tab = SETTINGS_TABS[tabId];
       if (!tab) return;
+      if (typeof tab.customRender === "function") {
+        tab.customRender(contentEl, this.canvasPlugin, this.settingsManager);
+        return;
+      }
       const conditionalRows = [];
       for (const headingId of tab.groups) {
         const heading = SETTINGS[headingId];
@@ -18921,6 +19057,8 @@ var SettingsManager = class {
     ];
     for (const key of retiredSettings) delete this.settings[key];
     this.normalizeCardDimensions();
+    if (this.settings.cardTypographyPreset !== "compact" && this.settings.cardTypographyPreset !== "tight" && this.settings.cardTypographyPreset !== "default")
+      this.settings.cardTypographyPreset = DEFAULT_SETTINGS_VALUES.cardTypographyPreset;
     this.settings.defaultCardChineseFont = (_a = parseCardFontName(this.settings.defaultCardChineseFont)) != null ? _a : DEFAULT_SETTINGS_VALUES.defaultCardChineseFont;
     this.settings.defaultCardLatinFont = (_b = parseCardFontName(this.settings.defaultCardLatinFont)) != null ? _b : DEFAULT_SETTINGS_VALUES.defaultCardLatinFont;
     this.settings.defaultTextNodeColor = normalizeSavedCanvasColor(this.settings.defaultTextNodeColor);
@@ -19992,7 +20130,7 @@ var NodeRatioCanvasExtension = class extends CanvasExtension {
     ));
   }
   onNodeMenu(menu3, node) {
-    if (!this.plugin.settings.getSetting("aspectRatioControlFeatureEnabled")) return;
+    if (!this.plugin.settings.getSetting("aspectRatioControlFeatureEnabled") || isTimelineManagedNode(node)) return;
     menu3.addItem((item) => {
       item.setTitle(t("menu.setAspectRatio")).setIcon("aspect-ratio").onClick(async () => {
         const NO_RATIO = t("aspectRatio.none");
@@ -20021,7 +20159,7 @@ var NodeRatioCanvasExtension = class extends CanvasExtension {
   }
   onNodeResized(_canvas, node) {
     const nodeData = node.getData();
-    if (!nodeData.ratio) return;
+    if (!nodeData.ratio || isTimelineManagedData(nodeData)) return;
     const nodeSize = {
       width: node.width,
       height: node.height
@@ -20458,7 +20596,8 @@ var CommandsCanvasExtension = class extends CanvasExtension {
           this.plugin,
           (canvas) => {
             var _a;
-            return !canvas.readonly && canvas.selection.size === 1 && ((_a = CanvasHelper.getSelectedNode(canvas)) == null ? void 0 : _a.getData().type) === "text";
+            const selected = CanvasHelper.getSelectedNode(canvas);
+            return !canvas.readonly && canvas.selection.size === 1 && ((_a = selected) == null ? void 0 : _a.getData().type) === "text" && !isTimelineManagedNode(selected);
           },
           (canvas) => this.cloneNode(canvas, direction2)
         )
@@ -20468,7 +20607,10 @@ var CommandsCanvasExtension = class extends CanvasExtension {
         name: () => t("cmd.expandNode", { direction: NAV_DIRECTION_LABELS[direction2] }),
         checkCallback: CanvasHelper.canvasCommand(
           this.plugin,
-          (canvas) => !canvas.readonly && canvas.selection.size === 1 && CanvasHelper.getSelectedNode(canvas) !== void 0,
+          (canvas) => {
+            const selected = CanvasHelper.getSelectedNode(canvas);
+            return !canvas.readonly && canvas.selection.size === 1 && selected !== void 0 && !isTimelineManagedNode(selected);
+          },
           (canvas) => this.expandNode(canvas, direction2)
         )
       });
@@ -20634,6 +20776,7 @@ var CommandsCanvasExtension = class extends CanvasExtension {
     const popupMenuEl = (_a = canvas == null ? void 0 : canvas.menu) == null ? void 0 : _a.menuEl;
     if (!popupMenuEl) return;
     const selectionNodeData = canvas.getSelectionData().nodes;
+    if (selectionNodeData.length === 1 && isTimelineAxisData(selectionNodeData[0])) return;
     if (this.plugin.settings.getSetting("edgeSelectionEnabled") && !canvas.readonly && selectionNodeData.length > 0) {
       const selectEdgeByDirection = this.plugin.settings.getSetting("selectEdgeByDirection");
       const menuDirectionSet = /* @__PURE__ */ new Set(["connected"]);
@@ -21251,6 +21394,7 @@ var BetterDefaultSettingsCanvasExtension = class extends CanvasExtension {
   enforceNodeGridAlignment(_canvas, node) {
     if (!this.plugin.settings.getSetting("alignNewNodesToGrid")) return;
     const nodeData = node.getData();
+    if (isTimelineManagedData(nodeData)) return;
     node.setData({
       ...nodeData,
       x: CanvasHelper.alignToGrid(nodeData.x),
@@ -21259,7 +21403,7 @@ var BetterDefaultSettingsCanvasExtension = class extends CanvasExtension {
   }
   applyDefaultNodeStyles(_canvas, node) {
     const nodeData = node.getData();
-    if (nodeData.type !== "text") return;
+    if (nodeData.type !== "text" || isTimelineAxisData(nodeData)) return;
     node.setData({
       ...nodeData,
       color: this.plugin.settings.getSetting("defaultTextNodeColor"),
@@ -21520,17 +21664,18 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
       checkCallback: CanvasHelper.canvasCommand(
         this.plugin,
         (canvas) => {
-          var _a;
-          return canvas.selection.size === 1 && ((_a = CanvasHelper.getSelectedNode(canvas)) == null ? void 0 : _a.getData().type) === "group";
+          const selected = CanvasHelper.getSelectedNode(canvas);
+          return canvas.selection.size === 1 && (selected == null ? void 0 : selected.getData().type) === "group" && !isTimelineSlotNode(selected);
         },
         (canvas) => {
           const node = CanvasHelper.getSelectedNode(canvas);
-          if (node) this.toggleCollapseGroup(canvas, node);
+          if (node && !isTimelineSlotNode(node)) this.toggleCollapseGroup(canvas, node);
         }
       )
     });
   }
   toggleCollapseGroup(canvas, node) {
+    if (isTimelineSlotNode(node)) return;
     const data = node.getData();
     this.setCollapsed(node.canvas, node, data.collapsed ? void 0 : true);
     canvas.markMoved(node);
@@ -21540,6 +21685,10 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     const groupNodeData = groupNode.getData();
     if (groupNodeData.type !== "group") return;
     (_a = groupNode.collapseEl) == null ? void 0 : _a.remove();
+    if (isTimelineSlotData(groupNodeData)) {
+      groupNode.collapseEl = void 0;
+      return;
+    }
     const collapseEl = activeDocument.createElement("div");
     collapseEl.className = "collapse-button";
     (0, import_obsidian47.setIcon)(collapseEl, groupNodeData.collapsed ? "plus-circle" : "minus-circle");
@@ -21560,6 +21709,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     }
   }
   setCollapsed(canvas, groupNode, collapsed) {
+    if (isTimelineSlotNode(groupNode)) return;
     groupNode.setData({ ...groupNode.getData(), collapsed });
     canvas.setData(canvas.getData());
     canvas.history.current--;
@@ -21569,7 +21719,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
   onNodeBBoxRequested(canvas, node, bbox) {
     var _a, _b;
     const nodeData = node.getData();
-    if (nodeData.type !== "group" || !nodeData.collapsed) return;
+    if (nodeData.type !== "group" || !nodeData.collapsed || isTimelineSlotData(nodeData)) return;
     const collapseElBBox = (_a = node.collapseEl) == null ? void 0 : _a.getBoundingClientRect();
     if (!collapseElBBox) return;
     const labelElBBox = (_b = node.labelEl) == null ? void 0 : _b.getBoundingClientRect();
@@ -21602,7 +21752,7 @@ var CollapsibleGroupsCanvasExtension = class extends CanvasExtension {
     if (!((_a = data == null ? void 0 : data.nodes) == null ? void 0 : _a.some((nodeData) => nodeData.collapsed))) return;
     (_b = data == null ? void 0 : data.nodes) == null ? void 0 : _b.forEach((groupNodeData) => {
       var _a2, _b2, _c, _d;
-      if (!groupNodeData.collapsed) return;
+      if (!groupNodeData.collapsed || isTimelineSlotData(groupNodeData)) return;
       const groupNodeBBox = CanvasHelper.getBBox([groupNodeData]);
       const containedNodesData = data.nodes.filter(
         (nodeData) => nodeData.id !== groupNodeData.id && BBoxHelper.insideBBox(CanvasHelper.getBBox([nodeData]), groupNodeBBox, false)
@@ -22736,7 +22886,7 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         return editableZoom() && (!overviewOn || 2 ** canvas.zoom >= cmThreshold);
       };
       const visibleCanvas = () => canvas.canvasEl.isConnected && canvas.wrapperEl.getClientRects().length > 0;
-      const hasTextCard = (node) => canvas.nodes.get(node.id) === node && node.getData().type === "text";
+      const hasTextCard = (node) => canvas.nodes.get(node.id) === node && node.getData().type === "text" && !isTimelineManagedNode(node);
       const isMountable = (node) => {
         const card = node;
         return typeof card.alwaysKeepLoaded === "boolean" && typeof card.mountContent === "function" && typeof card.detach === "function";
@@ -22744,6 +22894,11 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       const syncPlaceholder = (node) => {
         var _a2;
         if (!node || !node.nodeEl) return;
+        if (isTimelineManagedNode(node)) {
+          node.nodeEl.classList.remove("ce-has-text-placeholder", directCardClass);
+          node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          return;
+        }
         const text = (_a2 = node.getData().text) != null ? _a2 : "";
         if (!text.trim()) {
           node.nodeEl.classList.remove("ce-has-text-placeholder");
@@ -22751,12 +22906,17 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
           return;
         }
         const availW = Math.max(80, (Number.isFinite(node.width) ? node.width : 300) - 32);
+        const isTight = node.nodeEl.classList.contains("ce-card-tight");
+        const isCompact = !isTight && node.nodeEl.classList.contains("ce-card-compact");
+        const blankMult = isTight ? 1.25 : isCompact ? 1.35 : 1.45;
+        const paraGap = isTight ? 0.25 : isCompact ? 0.35 : 0.45;
+        const unitPx = isTight ? 18.8 : isCompact ? 19.8 : 22;
         const lines = text.split(/\r\n?|\n/);
         let totalUnits = 0;
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i];
           if (!line.trim()) {
-            totalUnits += 1.45;
+            totalUnits += blankMult;
             continue;
           }
           let linePx = 0;
@@ -22764,14 +22924,21 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
             linePx += line.charCodeAt(c) > 255 ? 14.7 : 7.8;
           }
           const wrapped = Math.max(1, Math.ceil(linePx / availW));
-          totalUnits += wrapped + (i < lines.length - 1 ? 0.45 : 0);
+          totalUnits += wrapped + (i < lines.length - 1 ? paraGap : 0);
         }
         const maxH = Math.max(22, (Number.isFinite(node.height) ? node.height : 300) - 32);
-        const estH = Math.min(maxH, Math.max(22, Math.round(totalUnits * 22)));
+        const estH = Math.min(maxH, Math.max(22, Math.round(totalUnits * unitPx)));
         node.nodeEl.classList.add("ce-has-text-placeholder");
         node.nodeEl.style.setProperty("--ce-placeholder-h", `${estH}px`);
       };
       const markDirectCard = (node) => {
+        if (isTimelineManagedNode(node)) {
+          if (node.nodeEl) {
+            node.nodeEl.classList.remove(directCardClass, "ce-has-text-placeholder");
+            node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          }
+          return;
+        }
         if (isMountable(node) && hasTextCard(node) && (!node.child || unsupportedHosts.get(node) !== node.child)) {
           node.nodeEl.classList.add(directCardClass);
           if (placeholderEnabled()) syncPlaceholder(node);
@@ -22818,6 +22985,13 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
         previewObserver.unobserve(node.nodeEl);
         session == null ? void 0 : session.dispose();
         unpin(node);
+        if (isTimelineManagedNode(node)) {
+          if (node.nodeEl) {
+            node.nodeEl.classList.remove(directCardClass, "ce-has-text-placeholder");
+            node.nodeEl.style.removeProperty("--ce-placeholder-h");
+          }
+          return;
+        }
         if (placeholderEnabled() && hasTextCard(node)) syncPlaceholder(node);
       };
       const mount = (node, keepLoaded) => {
@@ -23078,6 +23252,10 @@ var CardCodeMirrorPreviewCanvasExtension = class extends CanvasExtension {
       var _a;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.rendered(node);
     }));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", (canvas, node) => {
+      var _a;
+      if (isTimelineManagedNode(node)) (_a = canvases.get(canvas)) == null ? void 0 : _a.remove(node);
+    }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:viewport-changed:after", (canvas) => {
       var _a;
       return (_a = canvases.get(canvas)) == null ? void 0 : _a.noteViewportActivity();
@@ -23139,6 +23317,7 @@ function isUnmodified(event) {
   return !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
 }
 function isTextCard(node) {
+  if (isTimelineManagedNode(node)) return false;
   const data = node.getData();
   return data.type === "text" || data.type === "file" && /\.md$/i.test(data.file);
 }
@@ -23159,7 +23338,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     const rememberNode = (node, refreshCorner = false) => {
       if (!node.nodeEl) return;
       nodesByElement.set(node.nodeEl, node);
-      if (node.getData().type === "group" || !node.onPointerdown) return;
+      if (node.getData().type === "group" || isTimelineManagedNode(node) || !node.onPointerdown) {
+        node.nodeEl.classList.remove("ce-has-move-handle");
+        const existingGrip = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
+        if (existingGrip) existingGrip.remove();
+        return;
+      }
       let grip = node.nodeEl.querySelector(":scope > .ce-card-move-handle");
       if (!grip) {
         grip = node.nodeEl.createSpan({ cls: "ce-card-move-handle", attr: { title: t("canvas.cardMoveHandle") } });
@@ -23205,6 +23389,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       "canvas-enhance:node-rendered",
       (_canvas, node) => rememberNode(node)
     ));
+    this.plugin.registerEvent(workspace.on(
+      "canvas-enhance:node-changed",
+      (_canvas, node) => {
+        if (isTimelineManagedNode(node)) rememberNode(node);
+      }
+    ));
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:settings-changed", sync));
     this.plugin.registerEvent(workspace.on("layout-change", sync));
@@ -23225,7 +23415,21 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     let press;
     let gripPress;
     let lastGripClick;
+    let lastGripClickTime = 0;
     let doubleGripClick;
+    let lastGripFitNode;
+    let lastGripFitTime = 0;
+    const fitCardOnGrip = (node) => {
+      if (!this.plugin.settings.getSetting("fitCardHeightOnGripClick")) return;
+      const now = Date.now();
+      if (lastGripFitNode === node && now - lastGripFitTime < 400) return;
+      lastGripFitNode = node;
+      lastGripFitTime = now;
+      void fitTextCardHeight(node, {
+        preserveScrolling: this.plugin.settings.getSetting("protectScrollableCardHeight"),
+        allowEditing: true
+      }).catch((error) => console.warn("Could not fit card height", error));
+    };
     let blockedDrag;
     let marquee;
     let locked = false;
@@ -23252,12 +23456,18 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       if (node && node.canvas === canvas && canvas.nodes.get(node.id) === node) return node;
     };
     const gripAt = (event, target) => {
-      var _a;
       const grip = target == null ? void 0 : target.closest(".ce-card-move-handle");
       if (grip) return grip;
-      if (!(target == null ? void 0 : target.closest(".canvas-node-resizer"))) return;
-      const surface = wrapper.ownerDocument.elementsFromPoint(event.clientX, event.clientY).find((element) => element.closest(".canvas-node"));
-      return (_a = surface == null ? void 0 : surface.closest(".ce-card-move-handle")) != null ? _a : void 0;
+      const docAt = wrapper.ownerDocument;
+      if (typeof docAt.elementsFromPoint === "function" && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
+        const stack = docAt.elementsFromPoint(event.clientX, event.clientY);
+        for (const el of stack) {
+          const hitGrip = el == null ? void 0 : el.closest(".ce-card-move-handle");
+          if (hitGrip) return hitGrip;
+          if (el && el.closest(".canvas-node") && !el.closest(".canvas-node-resizer")) break;
+        }
+      }
+      return void 0;
     };
     let hoveredResizer;
     let coveredGrip;
@@ -23323,9 +23533,18 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       const boxes = nodes.map((node) => node.getBBox());
       return x >= Math.min(...boxes.map((box) => box.minX)) && x <= Math.max(...boxes.map((box) => box.maxX)) && y >= Math.min(...boxes.map((box) => box.minY)) && y <= Math.max(...boxes.map((box) => box.maxY));
     };
-    const onSelectionBackground = (target) => target === wrapper || (target == null ? void 0 : target.closest(".canvas-selection")) != null;
+    const onSelectionBackground = (target) => target === wrapper || (target == null ? void 0 : target.closest(".canvas-selection, .canvas-background")) != null;
     const doc = wrapper.ownerDocument;
     let ctrlSelectPending = false;
+    let altDrag;
+    let altDragBlockClick = false;
+    const createAltDuplicateId = () => {
+      let id = "";
+      do {
+        id = Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+      } while (canvas.nodes.has(id));
+      return id;
+    };
     doc.addEventListener("pointerdown", (event) => {
       if (locked && !wrapper.contains(event.target)) moveMode(false);
     }, { signal, capture: true });
@@ -23337,14 +23556,71 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
         event.stopPropagation();
       }
     }, { signal, capture: true });
+    doc.addEventListener("pointermove", (event) => {
+      if (!altDrag || altDrag.pointer !== event.pointerId) return;
+      if (!altDrag.cloned) {
+        if (!moved(event, altDrag)) return;
+        const clonedData = [];
+        const origins = [];
+        for (const srcNode of altDrag.sourceNodes) {
+          if (srcNode.isEditing) srcNode.setIsEditing(false);
+          const copy = JSON.parse(JSON.stringify(srcNode.getData()));
+          copy.id = createAltDuplicateId();
+          clonedData.push(copy);
+          origins.push({ id: copy.id, x: copy.x, y: copy.y });
+        }
+        if (!clonedData.length) {
+          altDrag = void 0;
+          return;
+        }
+        canvas.importData({ nodes: clonedData, edges: [] }, false, false);
+        const createdNodes = origins.map((o) => ({ node: canvas.nodes.get(o.id), x: o.x, y: o.y })).filter((item) => item.node);
+        if (!createdNodes.length) {
+          altDrag = void 0;
+          return;
+        }
+        canvas.updateSelection(() => {
+          canvas.selection.clear();
+          for (const item of createdNodes) canvas.selection.add(item.node);
+        });
+        altDrag.cloned = createdNodes;
+      }
+      const curPos = canvas.posFromEvt(event);
+      const dx = curPos.x - altDrag.startCanvasPos.x;
+      const dy = curPos.y - altDrag.startCanvasPos.y;
+      for (const item of altDrag.cloned) {
+        item.node.setData({ ...item.node.getData(), x: Math.round((item.x + dx) * 100) / 100, y: Math.round((item.y + dy) * 100) / 100 });
+      }
+    }, { signal, capture: true });
     doc.addEventListener("pointerup", (event) => {
+      if (altDrag && altDrag.pointer === event.pointerId) {
+        if (altDrag.cloned) {
+          canvas.requestSave();
+          moveMode(altDrag.cloned.length > 1);
+          altDragBlockClick = true;
+        }
+        altDrag = void 0;
+      }
       if ((marquee == null ? void 0 : marquee.pointer) === event.pointerId && !marquee.dragging) marquee = void 0;
       const down = gripPress;
-      const clicked = (down == null ? void 0 : down.pointer) === event.pointerId && !down.dragged && !moved(event, down) && isUnmodified(event) && nodeAt(gripAt(event, elementAt(event))) === down.node ? down.node : void 0;
+      const hitEl = elementAt(event);
+      const upGrip = gripAt(event, hitEl) || (typeof doc.elementFromPoint === "function" ? gripAt(event, doc.elementFromPoint(event.clientX, event.clientY) || void 0) : void 0);
+      const nodeStationary = Boolean(down && (!down.dragged || (Math.abs(down.node.x - down.nodeX) <= 1 && Math.abs(down.node.y - down.nodeY) <= 1)));
+      const clicked = (down == null ? void 0 : down.pointer) === event.pointerId && nodeStationary && !moved(event, down) && isUnmodified(event) && nodeAt(upGrip) === down.node ? down.node : void 0;
       gripPress = void 0;
-      doubleGripClick = clicked === lastGripClick ? clicked : void 0;
+      const now = event.timeStamp || Date.now();
+      doubleGripClick = clicked && clicked === lastGripClick && now - lastGripClickTime <= 600 ? clicked : void 0;
       lastGripClick = clicked;
-      if (clicked) selectGripCard(clicked);
+      lastGripClickTime = clicked ? now : 0;
+      if (doubleGripClick) {
+        const fitTarget = doubleGripClick;
+        lastGripClick = void 0;
+        lastGripClickTime = 0;
+        selectGripCard(fitTarget);
+        fitCardOnGrip(fitTarget);
+      } else if (clicked) {
+        selectGripCard(clicked);
+      }
     }, { signal, capture: true });
     wrapper.addEventListener("pointermove", (event) => {
       var _a;
@@ -23381,11 +23657,35 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       gripPress = void 0;
       blockedDrag = void 0;
       ctrlSelectPending = false;
+      altDrag = void 0;
+      altDragBlockClick = false;
       if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
       marquee = void 0;
       const target = elementAt(event);
       const grip = gripAt(event, target);
       const node = nodeAt(grip != null ? grip : target);
+      if (this.plugin.settings.getSetting("altDragDuplicateCardEnabled") && !canvas.readonly && !canvas.isDragging && event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !(target && target.closest("a, button, input, textarea, select, .mindmap-collapse-toggle, .collapse-button"))) {
+        const selected = selectedCards().filter((item) => !isTimelineManagedNode(item));
+        let sourceNodes = [];
+        if (node && !node.isEditing && !isTimelineManagedNode(node) && canvas.selection.has(node)) {
+          sourceNodes = selected.length > 1 && selected.includes(node) ? selected : node.getData().type !== "group" ? [node] : [];
+        } else if (locked && onSelectionBackground(target) && selected.length && inSelectionBounds(event, selected)) {
+          sourceNodes = selected;
+        }
+        if (sourceNodes.length) {
+          altDrag = {
+            pointer: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            startCanvasPos: canvas.posFromEvt(event),
+            sourceNodes,
+            cloned: void 0
+          };
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+      }
       if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && node && !node.isEditing && (grip || !(target && target.closest("a, button, input, textarea, select, .mindmap-collapse-toggle, .collapse-button")))) {
         event.preventDefault();
         event.stopPropagation();
@@ -23403,27 +23703,31 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       if (canvas.readonly) return;
       if ((node == null ? void 0 : node.onPointerdown) && grip && isUnmodified(event)) {
         event.stopPropagation();
-        gripPress = { node, pointer: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
+        gripPress = { node, pointer: event.pointerId, x: event.clientX, y: event.clientY, nodeX: node.x, nodeY: node.y, dragged: false };
         if (node.isEditing) node.setIsEditing(false);
         if (!locked || !canvas.selection.has(node)) selectGripCard(node);
         node.onPointerdown(event);
         return;
       }
+      const currentSelected = selectedCards();
+      if (!locked && currentSelected.length > 1) moveMode(true);
       if (locked) {
         if (node && canvas.selection.has(node)) return;
         if (onSelectionBackground(target) && isUnmodified(event)) {
-          const cards = selectedCards();
-          if (inSelectionBounds(event, cards)) {
-            if (target === wrapper && cards[0].onPointerdown) {
-              event.stopPropagation();
-              cards[0].onPointerdown(event);
+          if (currentSelected.length > 1 && inSelectionBounds(event, currentSelected)) {
+            if ((target === wrapper || (target == null ? void 0 : target.closest(".canvas-background")) != null)) {
+              const dragTarget = currentSelected.find((c) => !isTimelineManagedNode(c) && typeof c.onPointerdown === "function");
+              if (dragTarget) {
+                event.stopPropagation();
+                dragTarget.onPointerdown(event);
+              }
             }
             return;
           }
         }
         moveMode(false);
       }
-      if (target === wrapper && !event.ctrlKey && !event.metaKey && !event.altKey)
+      if ((target === wrapper || (target == null ? void 0 : target.closest(".canvas-background")) != null) && !event.ctrlKey && !event.metaKey && !event.altKey)
         marquee = { pointer: event.pointerId, dragging: false };
       const inOverviewDrag = this.plugin.settings.getSetting("overviewModeFeatureEnabled") && this.plugin.settings.getSetting("overviewModeDirectLeftDrag") && wrapper.classList.contains("ce-overview-active");
       if (!inOverviewDrag && isUnmodified(event) && available()) {
@@ -23431,12 +23735,14 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
         if (body && !body.isEditing && ((_a = body.isEditable) == null ? void 0 : _a.call(body)))
           press = { node: body, pointer: event.pointerId, x: event.clientX, y: event.clientY };
       }
-      if (!inOverviewDrag && target && !target.closest(excludedTargets) && (node && !node.isEditing && node.getData().type !== "group" || !node && target.closest(".canvas-selection.mod-group-selection"))) {
+      if (!inOverviewDrag && target && !target.closest(excludedTargets) && (node && !node.isEditing && node.getData().type !== "group" && !isTimelineManagedNode(node) || !node && target.closest(".canvas-selection.mod-group-selection"))) {
         blockedDrag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
         event.stopPropagation();
       }
     }, { signal, capture: true });
     doc.addEventListener("pointercancel", () => {
+      altDrag = void 0;
+      altDragBlockClick = false;
       ctrlSelectPending = false;
       press = void 0;
       gripPress = void 0;
@@ -23452,6 +23758,12 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
       updateResizeHover();
     }, { signal });
     const blockBodyClick = (event) => {
+      if (altDragBlockClick) {
+        altDragBlockClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+      }
       if (ctrlSelectPending) {
         ctrlSelectPending = false;
         event.preventDefault();
@@ -23477,18 +23789,41 @@ var CardHoverEditingCanvasExtension = class extends CanvasExtension {
     }, { signal, capture: true });
     wrapper.addEventListener("dblclick", (event) => {
       var _a, _b;
-      const node = doubleGripClick;
+      const prevDouble = doubleGripClick;
       lastGripClick = doubleGripClick = void 0;
+      lastGripClickTime = 0;
       const target = elementAt(event);
       const grip = (_b = gripAt(event, target)) != null ? _b : gripAt(event, (_a = doc.elementFromPoint(event.clientX, event.clientY)) != null ? _a : void 0);
-      if (node && event.button === 0 && isUnmodified(event) && nodeAt(grip) === node) {
+      const gripNode = nodeAt(grip);
+      const node = prevDouble && (!gripNode || gripNode === prevDouble) ? prevDouble : gripNode;
+      if (node && event.button === 0 && isUnmodified(event)) {
         event.preventDefault();
         event.stopPropagation();
-        if (this.plugin.settings.getSetting("fitCardHeightOnGripClick"))
-          void fitTextCardHeight(node, {
-            preserveScrolling: this.plugin.settings.getSetting("protectScrollableCardHeight")
-          }).catch((error) => console.warn("Could not fit card height", error));
+        fitCardOnGrip(node);
         return;
+      }
+      const resizer = target && !target.closest(".canvas-node-connection-point") && target.closest(".canvas-node-resizer");
+      if (resizer && event.button === 0 && isUnmodified(event) && !canvas.readonly) {
+        const win = doc.defaultView;
+        const targetCursor = win && target ? win.getComputedStyle(target).cursor : "";
+        const resizerCursor = win ? win.getComputedStyle(resizer).cursor : "";
+        const isVerticalCursor = (c) => c === "ns-resize" || c === "n-resize" || c === "s-resize";
+        const isVerticalEdge = isVerticalCursor(targetCursor) || isVerticalCursor(resizerCursor) || resizer.classList.contains("mod-top") || resizer.classList.contains("mod-bottom") || resizer.dataset.side === "top" || resizer.dataset.side === "bottom";
+        const layerTarget = canvas.nodeInteractionLayer && canvas.nodeInteractionLayer.target;
+        const candidate = layerTarget && canvas.nodes.get(layerTarget.id) === layerTarget ? layerTarget : canvas.selection.size === 1 ? [...canvas.selection][0] : void 0;
+        const resizerNode = candidate && canvas.nodes.get(candidate.id) === candidate ? candidate : void 0;
+        if (isVerticalEdge && resizerNode && resizerNode.getData().type === "text" && !(typeof isTimelineAxisNode === "function" && isTimelineAxisNode(resizerNode))) {
+          const rect = resizerNode.nodeEl && resizerNode.nodeEl.getBoundingClientRect();
+          const nearTopOrBottom = !rect || Math.abs(event.clientY - rect.top) <= 24 || Math.abs(event.clientY - rect.bottom) <= 24;
+          if (nearTopOrBottom) {
+            event.preventDefault();
+            event.stopPropagation();
+            const scrolling = this.plugin.settings.getSetting("protectScrollableCardHeight") && cardHasVerticalOverflow(resizerNode);
+            if (scrolling) enforceCardMinimumHeight(resizerNode);
+            else void fitTextCardHeight(resizerNode, { preserveScrolling: false, allowEditing: true }).catch((error) => console.warn("Could not fit card height", error));
+            return;
+          }
+        }
       }
       blockBodyClick(event);
     }, { signal, capture: true });
@@ -23756,7 +24091,7 @@ var CardTableWidthsCanvasExtension = class extends CanvasExtension {
       const child = node.child;
       const editor = (_b = persistentCardEditors.get(node)) != null ? _b : (_a = child == null ? void 0 : child.editMode) == null ? void 0 : _a.cm;
       const source = (_c = editor == null ? void 0 : editor.state.doc.toString()) != null ? _c : data.text;
-      if (!enabled() || data.type !== "text" || !node.contentEl || !(source == null ? void 0 : source.includes("|"))) {
+      if (!enabled() || data.type !== "text" || isTimelineAxisData(data) || !node.contentEl || !(source == null ? void 0 : source.includes("|"))) {
         release(node);
         return;
       }
@@ -23808,7 +24143,7 @@ var CardTableWidthsCanvasExtension = class extends CanvasExtension {
         const node = canvas.nodes.get(candidate.id);
         if (!node || node !== candidate) return false;
         const data = node.getData();
-        if (data.type !== "text" || !Object.keys((_a = data.ceTableWidths) != null ? _a : {}).length) return false;
+        if (data.type !== "text" || isTimelineAxisData(data) || !Object.keys((_a = data.ceTableWidths) != null ? _a : {}).length) return false;
         if (!checking) {
           delete data.ceTableWidths;
           node.setData(data, true);
@@ -24534,7 +24869,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // ── Mindmap order ──
   // DFS emission order of the mindmap forest (children sorted by y)
   layoutOrder(canvas) {
-    const nodes = [...canvas.nodes.values()].filter((n) => n.getData().type !== "group");
+    const nodes = [...canvas.nodes.values()].filter((n) => n.getData().type !== "group" && !isTimelineManagedNode(n));
     const byId = new Map(nodes.map((n) => [n.getData().id, n]));
     const childrenOf = /* @__PURE__ */ new Map();
     const incoming = /* @__PURE__ */ new Set();
@@ -24589,7 +24924,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // Move intersecting subtrees along the sibling axis, cascading as needed.
   makeSpace(canvas, rect, exclude, axis = "y") {
     const hit = [...canvas.nodes.values()].find(
-      (n) => !exclude.has(n.getData().id) && this.intersects(rect, n, axis)
+      (n) => !exclude.has(n.getData().id) && !isTimelineManagedNode(n) && this.intersects(rect, n, axis)
     );
     if (!hit) return;
     const extent = axis === "x" ? rect.width : rect.height;
@@ -24626,7 +24961,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       const canvas = this.plugin.getCurrentCanvas();
       if (!canvas || canvas.readonly || !this.plugin.settings.getSetting("mindmapFeatureEnabled")) return false;
       const node = this.getSelectedNode(canvas);
-      if (!node || canvas.nodes.get(node.getData().id) !== node || (canRun == null ? void 0 : canRun(node)) === false) return false;
+      if (!node || canvas.nodes.get(node.getData().id) !== node || isTimelineManagedNode(node) || (canRun == null ? void 0 : canRun(node)) === false) return false;
       if (node.isEditing && (!allowEditing || !this.getFocusedNodeEditor(node))) return false;
       if (!checking) {
         if (node.isEditing) node.setIsEditing(false);
@@ -24777,12 +25112,12 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   // ── Node Creation ──
   createChildNode(canvas, force, side = "right") {
     const parent = this.getSelectedNode(canvas);
-    if (!parent || parent.isEditing && !force) return null;
+    if (!parent || isTimelineManagedNode(parent) || parent.isEditing && !force) return null;
     return this.createBranchFrom(parent, side, this.plugin.settings.getSetting("mindmapIThoughtsMovementEnabled"));
   }
   createBranchFrom(parent, side, appendRight = false) {
     const canvas = parent.canvas;
-    if (canvas.readonly || canvas.nodes.get(parent.id) !== parent) return null;
+    if (canvas.readonly || canvas.nodes.get(parent.id) !== parent || isTimelineManagedNode(parent)) return null;
     if (side !== "right") return this.createDirectionalChild(canvas, parent, side);
     const pos = appendRight ? this.rightAppendPosition(canvas, parent) : this.rightChildPosition(canvas, parent);
     if (!appendRight) {
@@ -24847,7 +25182,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   async splitBranch(parent, side, split) {
     var _a, _b;
     const canvas = parent.canvas;
-    if (canvas.readonly || !parent.isEditing || canvas.nodes.get(parent.id) !== parent) return;
+    if (canvas.readonly || !parent.isEditing || canvas.nodes.get(parent.id) !== parent || isTimelineManagedNode(parent)) return;
     const child = canvas.createTextNode({
       pos: { x: parent.x, y: parent.y },
       skipGridAlignment: true,
@@ -24935,7 +25270,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   createSiblingNode(canvas, force) {
     var _a;
     const selected = this.getSelectedNode(canvas);
-    if (!selected || selected.isEditing && !force) return null;
+    if (!selected || isTimelineManagedNode(selected) || selected.isEditing && !force) return null;
     if (this.plugin.settings.getSetting("mindmapIThoughtsMovementEnabled")) {
       const edge = this.structuralParentEdge(selected);
       if (!edge) return null;
@@ -25017,7 +25352,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   moveWithIThoughtsKey(canvas, direction2) {
     var _a;
     const node = this.getSelectedNode(canvas);
-    if (!node || canvas.readonly || canvas.isDragging || node.isEditing || canvas.nodes.get(node.id) !== node) return false;
+    if (!node || isTimelineManagedNode(node) || canvas.readonly || canvas.isDragging || node.isEditing || canvas.nodes.get(node.id) !== node) return false;
     const edge = this.structuralParentEdge(node);
     if (!edge) return false;
     const parent = edge.from.node;
@@ -25136,6 +25471,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(workspace.on("canvas-enhance:canvas-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:readonly-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", sync));
+    this.plugin.registerEvent(workspace.on("canvas-enhance:node-changed", sync));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-removed", sync));
     this.plugin.registerEvent(workspace.on(
       "canvas-enhance:canvas-view-unloaded:before",
@@ -25164,7 +25500,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
     var _a, _b;
     const node = !canvas.readonly && this.plugin.settings.getSetting("mindmapFeatureEnabled") && this.plugin.settings.getSetting("mindmapBranchButtons") ? this.getSelectedNode(canvas) : null;
     const type = node == null ? void 0 : node.getData().type;
-    const visible = node && !node.isEditing && canvas.nodes.get(node.id) === node && (type === "text" || type === "file");
+    const visible = node && !node.isEditing && canvas.nodes.get(node.id) === node && !isTimelineManagedNode(node) && (type === "text" || type === "file");
     if (visible && ((_a = this.branchControls.get(canvas)) == null ? void 0 : _a.element.parentElement) === node.nodeEl) return;
     this.removeBranchControls(canvas);
     if (!visible) return;
@@ -25255,7 +25591,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
       (menu3, canvas) => {
         const multiItems = this.plugin.settings.getSetting("multiCardContextMenuItems");
         if (canvas.readonly || !this.plugin.settings.getSetting("mindmapFeatureEnabled") || Array.isArray(multiItems) && !multiItems.includes("rearrange")) return;
-        const selectedNodes = CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id));
+        const selectedNodes = CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id) && !isTimelineManagedNode(node));
         if (selectedNodes.length < 2) return;
         menu3.addItem((item) => {
           if (Array.isArray(menu3.sections) && menu3.sections.includes("canvas")) item.setSection("canvas");
@@ -25268,23 +25604,33 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   }
   // ── Auto-layout ──
   resolveRearrangeScope(nodes, edges, targetIds) {
-    if (!targetIds) return { scopeIds: null, layoutNodes: nodes, layoutEdges: edges };
-    const scopeIds = new Set(targetIds);
+    if (!targetIds) {
+      const timelineIds = new Set(nodes.filter((node) => isTimelineManagedData(node)).map((node) => node.id));
+      if (timelineIds.size === 0) return { scopeIds: null, layoutNodes: nodes, layoutEdges: edges };
+      const layoutNodes2 = nodes.filter((node) => !timelineIds.has(node.id));
+      const layoutEdges2 = edges.filter((edge) => !timelineIds.has(edge.fromNode) && !timelineIds.has(edge.toNode));
+      return { scopeIds: new Set(layoutNodes2.map((node) => node.id)), layoutNodes: layoutNodes2, layoutEdges: layoutEdges2 };
+    }
+    const nodeById = new Map(nodes.map((node) => [node.id, node]));
+    const scopeIds = new Set([...targetIds].filter((id) => {
+      const node = nodeById.get(id);
+      return !node || !isTimelineManagedData(node);
+    }));
     for (const group of nodes) {
-      if (group.type !== "group" || !scopeIds.has(group.id)) continue;
+      if (group.type !== "group" || isTimelineManagedData(group) || !scopeIds.has(group.id)) continue;
       for (const node of nodes) {
-        if (node.id === group.id) continue;
+        if (node.id === group.id || isTimelineManagedData(node)) continue;
         if (node.x >= group.x && node.y >= group.y && node.x + node.width <= group.x + group.width && node.y + node.height <= group.y + group.height) {
           scopeIds.add(node.id);
         }
       }
     }
-    const layoutNodes = nodes.filter((node) => scopeIds.has(node.id));
+    const layoutNodes = nodes.filter((node) => scopeIds.has(node.id) && !isTimelineManagedData(node));
     const layoutEdges = edges.filter((edge) => scopeIds.has(edge.fromNode) && scopeIds.has(edge.toNode));
     return { scopeIds, layoutNodes, layoutEdges };
   }
   async rearrangeSelectedMindmap(canvas) {
-    const selectedIds = new Set(CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id)).map((node) => node.getData().id));
+    const selectedIds = new Set(CanvasHelper.getSelectedNodes(canvas).filter((node) => canvas.nodes.has(node.id) && !isTimelineManagedNode(node)).map((node) => node.getData().id));
     if (selectedIds.size < 2) return;
     return this.rearrangeMindmap(canvas, void 0, selectedIds);
   }
@@ -25390,7 +25736,7 @@ var MindmapCanvasExtension = class extends CanvasExtension {
   }
   async measureLayoutHeights(canvas, data, rigidNodeIds, canContinue) {
     const heights = /* @__PURE__ */ new Map();
-    const candidates = data.nodes.filter((node) => !rigidNodeIds.has(node.id) && !node.ratio && (node.type === "text" || node.type === "file" && node.file.endsWith(".md")));
+    const candidates = data.nodes.filter((node) => !rigidNodeIds.has(node.id) && !node.ratio && !isTimelineManagedData(node) && (node.type === "text" || node.type === "file" && node.file.endsWith(".md")));
     await sleep(10);
     const start = performance.now();
     while (canContinue() && performance.now() - start < 1e3 && candidates.some((data2) => {
@@ -25680,6 +26026,13 @@ var MindmapCollapseCanvasExtension = class extends CanvasExtension {
   }
   updateToggle(canvas, node) {
     var _a;
+    if (isTimelineManagedNode(node)) {
+      for (const elementKey of ["mindmapCollapseEl", "mindmapBottomCollapseEl"]) {
+        (_a = node[elementKey]) == null ? void 0 : _a.remove();
+        node[elementKey] = void 0;
+      }
+      return;
+    }
     const outgoing = canvas.getEdgesForNode(node).filter((edge) => edge.from.node === node && edge.to.node !== node);
     for (const branch of ["side", "bottom"]) {
       const elementKey = branch === "bottom" ? "mindmapBottomCollapseEl" : "mindmapCollapseEl";
@@ -25889,7 +26242,7 @@ var ZoomBadgeCanvasExtension = class extends CanvasExtension {
   }
   getNodeTextInfo(node, doc) {
     var _a, _b, _c, _d, _e, _f;
-    if (!node || typeof node.getData !== "function") return { selected: 0, total: 0 };
+    if (!node || typeof node.getData !== "function" || isTimelineManagedNode(node)) return { selected: 0, total: 0 };
     try {
       const data = node.getData() || {};
       const editor = (_b = (_a = node.child) == null ? void 0 : _a.editor) != null ? _b : null;
@@ -26055,7 +26408,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
       if (this.pendingMerge && this.pendingMerge.canvas === canvas) this.clearZone();
       return;
     }
-    if (!draggedNode || draggedNode.getData().type !== "text" || (canvas.selection && canvas.selection.size > 1)) {
+    if (!draggedNode || draggedNode.getData().type !== "text" || isTimelineManagedNode(draggedNode) || (canvas.selection && canvas.selection.size > 1)) {
       this.clearZone();
       return;
     }
@@ -26065,7 +26418,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
     let bestTarget = null;
     let bestDist = Infinity;
     for (const node of canvas.nodes.values()) {
-      if (node === draggedNode || node.getData().type !== "text") continue;
+      if (node === draggedNode || node.getData().type !== "text" || isTimelineManagedNode(node)) continue;
       if (dragRight <= node.x || dragLeft >= node.x + node.width) continue;
       const bottom = node.y + node.height;
       if (dragTop >= bottom - 40 && dragTop <= bottom) {
@@ -26111,7 +26464,7 @@ var DragMergeCardCanvasExtension = class extends CanvasExtension {
     this.clearZone();
     if (!pending || pending.canvas !== canvas) return;
     const { draggedNode, targetNode } = pending;
-    if (!canvas.nodes.has(draggedNode.id) || !canvas.nodes.has(targetNode.id) || draggedNode === targetNode) return;
+    if (!canvas.nodes.has(draggedNode.id) || !canvas.nodes.has(targetNode.id) || draggedNode === targetNode || isTimelineManagedNode(draggedNode) || isTimelineManagedNode(targetNode)) return;
     const targetData = targetNode.getData();
     const draggedData = draggedNode.getData();
     const targetText = typeof targetData.text === "string" ? targetData.text : "";
@@ -26275,7 +26628,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(this.plugin.app.workspace.on("editor-menu", (menu3, editor, info) => {
       if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled")) return;
       const node = info == null ? void 0 : info.node;
-      if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text") return;
+      if (!(node == null ? void 0 : node.isEditing) || node.canvas.readonly || node.getData().type !== "text" || isTimelineAxisNode(node)) return;
       const fromOffset = editor.posToOffset(editor.getCursor("from"));
       const toOffset = editor.posToOffset(editor.getCursor("to"));
       const liveText = editor.getValue();
@@ -26298,7 +26651,7 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
     this.plugin.registerEvent(this.plugin.app.workspace.on("canvas:node-menu", (menu3, node) => {
       const singleItems = this.plugin.settings.getSetting("singleCardContextMenuItems");
       if (!this.plugin.settings.getSetting("mindmapParagraphAnnotationEnabled") || Array.isArray(singleItems) && !singleItems.includes("annotationLink")) return;
-      if (!node || !node.canvas || node.canvas.readonly || node.getData().type !== "text") return;
+      if (!node || !node.canvas || node.canvas.readonly || node.getData().type !== "text" || isTimelineAxisNode(node)) return;
       menu3.addItem((item) => item.setTitle(t3("\u94FE\u63A5\u5361\u7247\u6807\u6CE8", "Link card as annotation")).setIcon("link").onClick(() => {
         this.startSegmentPickAndLink(node);
       }));
@@ -26745,11 +27098,11 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const cardEl = targetEl == null ? void 0 : targetEl.closest(".canvas-node");
       if (cardEl) {
         for (const n of canvas.nodes.values()) {
-          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text") return n;
+          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text" && !isTimelineAxisNode(n)) return n;
         }
       }
       for (const n of canvas.nodes.values()) {
-        if (n === parent || n.getData().type !== "text" || !n.nodeEl) continue;
+        if (n === parent || n.getData().type !== "text" || isTimelineAxisNode(n) || !n.nodeEl) continue;
         const r = n.nodeEl.getBoundingClientRect();
         if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) {
           return n;
@@ -26862,11 +27215,11 @@ var ParagraphAnnotationCanvasExtension = class extends CanvasExtension {
       const cardEl = targetEl == null ? void 0 : targetEl.closest(".canvas-node");
       if (cardEl) {
         for (const n of canvas.nodes.values()) {
-          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text") return n;
+          if (n.nodeEl === cardEl && n !== parent && n.getData().type === "text" && !isTimelineAxisNode(n)) return n;
         }
       }
       for (const n of canvas.nodes.values()) {
-        if (n === parent || n.getData().type !== "text" || !n.nodeEl) continue;
+        if (n === parent || n.getData().type !== "text" || isTimelineAxisNode(n) || !n.nodeEl) continue;
         const r = n.nodeEl.getBoundingClientRect();
         if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) {
           return n;
@@ -27297,7 +27650,7 @@ var NodeStylesExtension = class extends CanvasExtension {
   onPopupMenuCreated(canvas) {
     var _a;
     const selectionNodeData = canvas.getSelectionData().nodes;
-    if (canvas.readonly || selectionNodeData.length === 0 || selectionNodeData.length !== canvas.selection.size)
+    if (canvas.readonly || selectionNodeData.length === 0 || selectionNodeData.length !== canvas.selection.size || selectionNodeData.every((node) => isTimelineAxisData(node)))
       return;
     const selectedNodeTypes = new Set(selectionNodeData.map((node) => node.type));
     const availableNodeStyles = [
@@ -27317,6 +27670,7 @@ var NodeStylesExtension = class extends CanvasExtension {
   setStyleAttributeForSelection(canvas, attribute, value) {
     const selectionNodeData = canvas.getSelectionData().nodes;
     for (const nodeData of selectionNodeData) {
+      if (isTimelineAxisData(nodeData)) continue;
       const node = canvas.nodes.get(nodeData.id);
       if (!node) continue;
       if (attribute.nodeTypes && !attribute.nodeTypes.includes(nodeData.type)) continue;
@@ -28598,6 +28952,8 @@ var PATCHERS = [
   EmbedPatcher,
   SearchPatcher
 ];
+// @include ./features/timeline-extension.js
+// @include ./features/group-auto-expand.js
 var CANVAS_EXTENSIONS = [
   // Advanced JSON Canvas Extensions
   MetadataCanvasExtension,
@@ -28638,7 +28994,9 @@ var CANVAS_EXTENSIONS = [
   ZoomBadgeCanvasExtension,
   DragMergeCardCanvasExtension,
   ParagraphAnnotationCanvasExtension,
-  EdgeOrderTooltipCanvasExtension
+  EdgeOrderTooltipCanvasExtension,
+  TimelineCanvasExtension,
+  GroupAutoExpandCanvasExtension
 ];
 var CanvasEnhancePlugin = class extends import_obsidian53.Plugin {
   constructor() {

@@ -1,6 +1,7 @@
 # ThoughtNote Canvas — Code Map & Modular Build Guide
 
 > 本文件用于快速定位功能源码与样式，避免每次修改都在 3 万行 `main.js` 中全量检索。
+> 功能最终版状态与回归护栏见 [FEATURE_STATUS.md](./FEATURE_STATUS.md)。
 
 ## 构建方式（重要）
 
@@ -34,6 +35,9 @@ node --check main.js
 | `src/features/card-editing-and-preview.js` | ~1436 | 卡片编辑与 HTML 预览同步：`cardMarkdownToPlainText`、`matchPreviewTableGaps`（段落+表格紧凑间距）、`card-preview-table-borders`、`CardEditingCanvasExtension`（含右键「切换为结构图排版」`toggleDiagramLayout` 与 `.ce-card-diagram-layout`、长卡片高度校准触发） |
 | `src/features/overview-excerpt.js` | ~78 | 缩放概览摘要提取（`overviewExcerptStructured`，优先提取与分级渲染 H1–H3 标题） |
 | `src/features/overview-mode-extension.js` | ~406 | 缩放概览模式渲染（`OverviewModeCanvasExtension`、`applyNodeOverlay`、`fitSummary`） |
+| `src/features/timeline-settings.js` | ~225 | 时间轴独立设置面板模块（`TIMELINE_DEFAULT_SETTINGS`、`renderTimelineSettingsTab`，在设置页单独开设「时间轴」标签页） |
+| `src/features/timeline-extension.js` | ~780 | 时间轴画布对象引擎（`TimelineCanvasExtension`、箭头轴线与尾端拖拽、日期生成弹窗、双击等距追加、选中聚焦/双击编辑/键盘删除/右键菜单、容器自适应与级联挤开重排） |
+| `src/features/group-auto-expand.js` | ~546 | 普通分组自适应撑大包裹内容（`isNodeInsideGroupForAutoExpand`、`computeGroupAutoExpandBounds`、`GroupAutoExpandCanvasExtension`，支持嵌套分组、成员追踪与拖出释放、`group-auto-expand-all` 命令） |
 
 ---
 

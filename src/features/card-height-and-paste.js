@@ -49,15 +49,71 @@ function countTrailingBlankLines(text) {
 
 // src/utils/node-content-measurement.ts
 var MIN_CONTENT_HEIGHT = "min-content";
-function measureEditorScroller(scroller) {
+function measureEditorScroller(scroller, { fullDocument = true } = {}) {
   if (!scroller.isConnected || !scroller.clientWidth) return null;
-  const previousHeight = scroller.style.getPropertyValue("height");
-  const priority = scroller.style.getPropertyPriority("height");
+  const sizer = scroller.querySelector(".cm-sizer");
+  const contentContainer = scroller.querySelector(".cm-contentContainer");
+  const content = (contentContainer || sizer || scroller).querySelector(".cm-content");
+  const savedStyles = [];
+  const setTempStyle = (el, prop, value, prio = "important") => {
+    if (!el) return;
+    savedStyles.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
+    el.style.setProperty(prop, value, prio);
+  };
   try {
-    scroller.style.height = MIN_CONTENT_HEIGHT;
-    return scroller.scrollHeight || null;
+    setTempStyle(scroller, "height", "1px");
+    setTempStyle(scroller, "overflow-y", "hidden");
+    if (sizer) {
+      setTempStyle(sizer, "flex", "0 0 auto");
+      setTempStyle(sizer, "min-height", "0");
+      setTempStyle(sizer, "height", "auto");
+    }
+    // Keep flex untouched on contentContainer and content: .cm-contentContainer is a row
+    // flex container, so overriding flex to 0 0 auto collapses .cm-content horizontally.
+    for (const el of [contentContainer, content]) {
+      setTempStyle(el, "min-height", "0");
+      setTempStyle(el, "height", "auto");
+    }
+    let measured = scroller.scrollHeight || 0;
+    if (fullDocument && content && !content.querySelector(".cm-gap")) {
+      const win = scroller.ownerDocument.defaultView;
+      let lastEl = content.lastElementChild;
+      while (lastEl && win) {
+        const cs = win.getComputedStyle(lastEl);
+        if (cs.display === "none" || cs.position === "absolute" || cs.position === "fixed") {
+          lastEl = lastEl.previousElementSibling;
+          continue;
+        }
+        break;
+      }
+      if (lastEl) {
+        const scrollerRect = scroller.getBoundingClientRect();
+        const contentRect = content.getBoundingClientRect();
+        const lastRect = lastEl.getBoundingClientRect();
+        const scale = scroller.clientWidth > 0 ? scrollerRect.width / scroller.clientWidth : 1;
+        if (scale > 0 && Number.isFinite(scale) && lastRect.bottom >= contentRect.top) {
+          const contentTopInScroller = Math.max(0, (contentRect.top - scrollerRect.top) / scale + (scroller.scrollTop || 0));
+          let bottomPad = 0;
+          if (win) {
+            const scrollerCs = win.getComputedStyle(scroller);
+            const afterCs = win.getComputedStyle(scroller, "::after");
+            bottomPad = (parseFloat(scrollerCs.paddingBottom) || 0)
+              + (afterCs && afterCs.content && afterCs.content !== "none" ? (parseFloat(afterCs.minHeight) || parseFloat(afterCs.height) || 0) : 0);
+          }
+          const intrinsicH = Math.ceil(contentTopInScroller + (lastRect.bottom - contentRect.top) / scale + bottomPad);
+          if (intrinsicH > 0 && (measured === 0 || measured - intrinsicH > 24)) {
+            measured = intrinsicH;
+          }
+        }
+      }
+    }
+    return measured || null;
   } finally {
-    scroller.style.setProperty("height", previousHeight, priority);
+    for (let i = savedStyles.length - 1; i >= 0; i--) {
+      const [el, prop, value, prio] = savedStyles[i];
+      if (value) el.style.setProperty(prop, value, prio);
+      else el.style.removeProperty(prop);
+    }
   }
 }
 function cardEditor(node) {
@@ -113,7 +169,8 @@ function fitCardEditorHeight(node, editor, heightLimit = Infinity, save = true, 
     if (measureFullDocument) layout.printing = true;
     (_b = editor.measure) == null ? void 0 : _b.call(editor, false);
     for (let pass = 0; pass < 4; pass++) {
-      const innerHeight = measureEditorScroller(scroller);
+      const fullDocument = measureFullDocument || !(editor.viewport.from > 0 || editor.viewport.to < editor.state.doc.length);
+      const innerHeight = measureEditorScroller(scroller, { fullDocument });
       if (innerHeight === null) break;
       measured = true;
       const outerPadding = Math.max(0, node.height - scroller.clientHeight);
@@ -171,27 +228,48 @@ function joinOneNoteLines(html) {
   return joined ? body.innerHTML : html;
 }
 function measureTextCardWidth(canvas, text, node) {
-  var _a, _b, _c, _d;
+  var _a, _b, _c, _d, _e, _f;
   const rules = getCardSizeRules(canvas);
   const container = canvas.wrapperEl;
   const doc = container.ownerDocument;
   const probe = doc.createElement("div");
   probe.className = "ce-pasted-text-measure markdown-preview-view markdown-rendered";
-  probe.style.fontFamily = "var(--ce-default-card-font, var(--font-text))";
-  const styled = node == null ? void 0 : node.nodeEl.classList.contains("ce-card-onenote");
-  if (styled) {
-    probe.style.fontSize = "11pt";
+  const isDiagram = Boolean(((_e = node == null ? void 0 : node.getData()) == null ? void 0 : _e.diagramLayout) === true || ((_f = node == null ? void 0 : node.nodeEl) == null ? void 0 : _f.classList.contains("ce-card-diagram-layout")));
+  if (isDiagram) {
+    const sampleEl = node == null ? void 0 : node.contentEl.querySelector('.cm-line span[style*="font-family"], .markdown-preview-section p span[style*="font-family"], .cm-line, .markdown-preview-section p, pre');
+    const sampleStyle = sampleEl ? (_b = doc.defaultView) == null ? void 0 : _b.getComputedStyle(sampleEl) : void 0;
+    probe.style.fontFamily = (sampleStyle == null ? void 0 : sampleStyle.fontFamily) || "var(--ce-diagram-font, 'Sarasa Mono SC', 'Maple Mono CN', 'CE-Diagram-Mono', monospace)";
+    probe.style.fontSize = (sampleStyle == null ? void 0 : sampleStyle.fontSize) || "14px";
+    probe.style.whiteSpace = "pre";
+    probe.style.tabSize = "4";
+    probe.style.width = "max-content";
+    probe.style.maxWidth = "none";
+  } else {
+    probe.style.fontFamily = "var(--ce-default-card-font, var(--font-text))";
+    const wrapperEl = canvas == null ? void 0 : canvas.wrapperEl;
+    const isOneNote = Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-onenote")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-onenote-active"))));
+    const isTight = Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-tight")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-tight-active"))));
+    const isCompact = !isTight && Boolean((node == null ? void 0 : node.nodeEl.classList.contains("ce-card-compact")) || (!node && (wrapperEl == null ? void 0 : wrapperEl.classList.contains("ce-compact-active"))));
+    if (isOneNote) {
+      probe.style.fontSize = "11pt";
+    }
+    if (isTight) {
+      probe.style.lineHeight = "1.28";
+    } else if (isCompact) {
+      probe.style.lineHeight = "1.35";
+    }
   }
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
-  const tables = findCardMarkdownTables(text);
+  const tables = isDiagram ? [] : findCardMarkdownTables(text);
   const tableLines = /* @__PURE__ */ new Set();
   for (const table of tables)
     for (let line = table.start; line <= table.end; line++) tableLines.add(line);
-  const displayText = (value) => value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/<(?:\/?[a-z][^>]*?)>/gi, "").replace(/\*\*|__|~~|`/g, "");
+  const displayText = isDiagram ? (value) => value.replace(/<(?:\/?[a-z][^>]*?)>/gi, "") : (value) => value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/<(?:\/?[a-z][^>]*?)>/gi, "").replace(/\*\*|__|~~|`/g, "");
   probe.textContent = lines.filter((_line, index) => !tableLines.has(index)).map(displayText).join("\n");
   container.appendChild(probe);
   try {
-    const textWidth = Math.min(rules.defaultWidth, probe.offsetWidth + 2);
+    const maxWidth = isDiagram ? Math.max(rules.tableMaxWidth, rules.defaultWidth) : rules.defaultWidth;
+    const textWidth = Math.min(maxWidth, probe.offsetWidth + (isDiagram ? 12 : 2));
     let tableWidth = 0;
     const widths = (_a = node == null ? void 0 : node.getData()) == null ? void 0 : _a.ceTableWidths;
     const style = (_b = doc.defaultView) == null ? void 0 : _b.getComputedStyle(probe);
@@ -309,24 +387,30 @@ function measureCardHeightForDrag(node) {
   const editor = cardEditor(node);
   if (editor == null ? void 0 : editor.scrollDOM.clientHeight) {
     const scroller = editor.scrollDOM;
-    const previousHeight = scroller.style.height;
-    try {
-      const outer = Math.max(0, node.height - scroller.clientHeight);
-      scroller.style.height = "min-content";
-      return constrainCardHeight(node.canvas, scroller.scrollHeight + outer);
-    } finally {
-      scroller.style.height = previousHeight;
-    }
+    const outer = Math.max(0, node.height - scroller.clientHeight);
+    const fullDocument = !(editor.viewport.from > 0 || editor.viewport.to < editor.state.doc.length);
+    const measured = measureEditorScroller(scroller, { fullDocument });
+    if (measured !== null) return constrainCardHeight(node.canvas, measured + outer);
   }
   const renderer = (_a = child == null ? void 0 : child.previewMode) == null ? void 0 : _a.renderer;
   const measured = renderer && measurePreviewHeight(node, renderer, (_b = data.text) != null ? _b : "");
   return measured === void 0 ? void 0 : constrainCardHeight(node.canvas, measured);
 }
-async function fitTextCardHeight(node, { save = true, preserveScrolling = false, limit = Infinity } = {}) {
+async function fitTextCardHeight(node, { save = true, preserveScrolling = false, limit = Infinity, allowEditing = false } = {}) {
   var _a, _b, _c;
   const canvas = node.canvas;
   const initial = node.getData();
   if (initial.type !== "text" || canvas.readonly || !((_a = node.nodeEl) == null ? void 0 : _a.isConnected) || pastedTextCardsBeingFitted.has(node)) return;
+  if (allowEditing && node.isEditing) {
+    const liveEditor = cardEditor(node);
+    if (liveEditor && fitCardEditorHeight(node, liveEditor, limit, save)) return;
+  }
+  if ((allowEditing || !node.isEditing) && (!preserveScrolling || !cardHasVerticalOverflow(node))) {
+    const persistentEditor = persistentCardEditors.get(node);
+    if (persistentEditor && persistentEditor.dom.isConnected && persistentEditor.scrollDOM.clientWidth > 0 && !persistentEditor.contentDOM.querySelector(".cm-table-widget.is-loading")) {
+      if (fitCardEditorHeight(node, persistentEditor, limit, save)) return;
+    }
+  }
   const child = node.child;
   const renderer = (_b = child == null ? void 0 : child.previewMode) == null ? void 0 : _b.renderer;
   const win = node.nodeEl.ownerDocument.defaultView;
@@ -340,13 +424,13 @@ async function fitTextCardHeight(node, { save = true, preserveScrolling = false,
   }
   const stillCurrent = () => {
     const data = node.getData();
-    return !canvas.readonly && !node.isEditing && node.nodeEl.isConnected && canvas.nodes.get(node.id) === node && node.child === child && data.text === initial.text && node.width === initial.width && node.height === initial.height;
+    return !canvas.readonly && (allowEditing || !node.isEditing) && node.nodeEl.isConnected && canvas.nodes.get(node.id) === node && node.child === child && data.text === initial.text && node.width === initial.width && node.height === initial.height;
   };
   pastedTextCardsBeingFitted.add(node);
   try {
     if ((_c = initial.text) == null ? void 0 : _c.length) {
       if (!await waitForCardLayout(node, renderer, win, stillCurrent, false, true) || !stillCurrent()) return;
-      const editor = persistentCardEditors.get(node);
+      const editor = persistentCardEditors.get(node) || (allowEditing ? cardEditor(node) : void 0);
       if (editor && fitCardEditorHeight(node, editor, limit, save)) return;
       const floor = annotationCardHeightFloor(node);
       for (let pass = 0; pass < 4; pass++) {

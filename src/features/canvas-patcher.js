@@ -1,6 +1,99 @@
 // src/patchers/canvas-patcher.ts
 var lastPlainPasteTimestamp = 0;
 var lastCanvasPointerPos = /* @__PURE__ */ new WeakMap();
+var lastClientPointerPos = null;
+var pendingPasteAnchors = /* @__PURE__ */ new WeakMap();
+var PASTE_HANDLE_RIGHT_INSET = 22;
+var PASTE_HANDLE_TOP_OFFSET = 7.5;
+function getCanvasPointerPos(canvas) {
+  if (!canvas) return void 0;
+  let ptr = lastCanvasPointerPos.get(canvas);
+  if ((!ptr || !Number.isFinite(ptr.x) || !Number.isFinite(ptr.y)) && lastClientPointerPos && typeof canvas.posFromEvt === "function") {
+    try {
+      const computed = canvas.posFromEvt(lastClientPointerPos);
+      if (computed && Number.isFinite(computed.x) && Number.isFinite(computed.y)) {
+        ptr = computed;
+        lastCanvasPointerPos.set(canvas, ptr);
+      }
+    } catch (err) {
+    }
+  }
+  return ptr && Number.isFinite(ptr.x) && Number.isFinite(ptr.y) ? ptr : void 0;
+}
+function computeTopRightAnchor(ptr, width, snapToGrid) {
+  const safeW = Number.isFinite(width) && width > 0 ? width : 400;
+  const rawX = ptr.x - (safeW - PASTE_HANDLE_RIGHT_INSET);
+  const rawY = ptr.y + PASTE_HANDLE_TOP_OFFSET;
+  return {
+    x: snapToGrid ? CanvasHelper.alignToGrid(rawX) : rawX,
+    y: snapToGrid ? CanvasHelper.alignToGrid(rawY) : rawY
+  };
+}
+function finalizePasteAnchor(canvas, pending, plugin) {
+  if (!canvas || !pending || pending.aligned) return false;
+  if (!plugin.settings.getSetting("anchorPastedCardTopLeft")) {
+    pending.aligned = true;
+    return true;
+  }
+  const newNodes = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const node of pending.createdNodes) {
+    if (node && canvas.nodes.get(node.id) === node && !seen.has(node.id)) {
+      seen.add(node.id);
+      newNodes.push(node);
+    }
+  }
+  for (const node of canvas.nodes.values()) {
+    if (node && !pending.beforeIds.has(node.id) && !seen.has(node.id)) {
+      seen.add(node.id);
+      newNodes.push(node);
+    }
+  }
+  const eligible = newNodes.filter((n) => {
+    const d = typeof n.getData === "function" ? n.getData() : null;
+    return d && !isTimelineManagedData(d);
+  });
+  if (!eligible.length) return false;
+  const ptr = pending.ptr;
+  if (!ptr || !Number.isFinite(ptr.x) || !Number.isFinite(ptr.y)) {
+    pending.aligned = true;
+    return true;
+  }
+  const snapToGrid = plugin.settings.getSetting("alignNewNodesToGrid");
+  if (eligible.length === 1) {
+    const node = eligible[0];
+    const d = node.getData();
+    const target = computeTopRightAnchor(ptr, d.width, snapToGrid);
+    if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+      node.setData({ ...d, x: target.x, y: target.y });
+      if (typeof node.render === "function") node.render();
+    }
+  } else {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    for (const node of eligible) {
+      const d = node.getData();
+      minX = Math.min(minX, d.x);
+      minY = Math.min(minY, d.y);
+      maxX = Math.max(maxX, d.x + (Number.isFinite(d.width) ? d.width : 0));
+    }
+    const target = computeTopRightAnchor(ptr, maxX - minX, snapToGrid);
+    const dx = target.x - minX;
+    const dy = target.y - minY;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+      for (const node of eligible) {
+        const d = node.getData();
+        node.setData({ ...d, x: d.x + dx, y: d.y + dy });
+        if (typeof node.render === "function") node.render();
+      }
+    }
+  }
+  if (typeof canvas.requestSave === "function") canvas.requestSave();
+  pending.aligned = true;
+  if (pendingPasteAnchors.get(canvas) === pending) pendingPasteAnchors.delete(canvas);
+  return true;
+}
 if (typeof document !== "undefined") {
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "v") {
@@ -283,6 +376,64 @@ var CanvasPatcher = class extends Patcher {
       for (const uninstall of this.pendingInitUninstallers.values()) uninstall();
       this.pendingInitUninstallers.clear();
     });
+    const recordGlobalPointer = (e) => {
+      if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
+        lastClientPointerPos = { clientX: e.clientX, clientY: e.clientY };
+      }
+      for (const canvas of this.plugin.getCanvases()) {
+        if (canvas && canvas.wrapperEl && canvas.wrapperEl.contains(e.target) && typeof canvas.posFromEvt === "function") {
+          try {
+            const pos = canvas.posFromEvt(e);
+            if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) {
+              lastCanvasPointerPos.set(canvas, pos);
+            }
+          } catch (err) {
+          }
+        }
+      }
+    };
+    this.plugin.registerDomEvent(document, "pointermove", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "mousemove", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "pointerdown", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "contextmenu", recordGlobalPointer, { capture: true, passive: true });
+    this.plugin.registerDomEvent(document, "paste", (e) => {
+      if (!this.plugin.settings.getSetting("anchorPastedCardTopLeft")) return;
+      const doc = e.target && e.target.ownerDocument ? e.target.ownerDocument : document;
+      const active = doc.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable || (typeof active.closest === "function" && active.closest(".cm-editor, .markdown-source-view")))) return;
+      if (e.target && typeof e.target.closest === "function" && e.target.closest(".cm-editor, .markdown-source-view, input, textarea")) return;
+      let targetCanvas = null;
+      for (const canvas of this.plugin.getCanvases()) {
+        if (!canvas || !canvas.wrapperEl) continue;
+        if (canvas.wrapperEl === active || canvas.wrapperEl.contains(active) || canvas.wrapperEl.contains(e.target)) {
+          targetCanvas = canvas;
+          break;
+        }
+      }
+      if (!targetCanvas || targetCanvas.readonly) return;
+      if (targetCanvas.selection && [...targetCanvas.selection].some((n) => n && n.isEditing)) return;
+      const ptr = getCanvasPointerPos(targetCanvas);
+      if (!ptr) return;
+      const pending = {
+        canvas: targetCanvas,
+        ptr: { x: ptr.x, y: ptr.y },
+        beforeIds: new Set(targetCanvas.nodes.keys()),
+        createdNodes: [],
+        time: Date.now(),
+        aligned: false
+      };
+      pendingPasteAnchors.set(targetCanvas, pending);
+      const tryFinalize = (attemptsLeft) => {
+        if (pending.aligned || pendingPasteAnchors.get(targetCanvas) !== pending) return;
+        if (finalizePasteAnchor(targetCanvas, pending, this.plugin)) return;
+        if (attemptsLeft > 0 && Date.now() - pending.time < 1500) {
+          window.setTimeout(() => tryFinalize(attemptsLeft - 1), 30);
+        } else if (pendingPasteAnchors.get(targetCanvas) === pending) {
+          pendingPasteAnchors.delete(targetCanvas);
+        }
+      };
+      window.setTimeout(() => tryFinalize(25), 0);
+    }, { capture: true });
     const loadedCanvasViewLeafs = this.plugin.app.workspace.getLeavesOfType("canvas").filter((leaf) => !leaf.isDeferred);
     if (loadedCanvasViewLeafs.length > 0) {
       console.debug(`Patching and reloading loaded canvas views (Count: ${loadedCanvasViewLeafs.length})`);
@@ -295,15 +446,19 @@ var CanvasPatcher = class extends Patcher {
   }
   patchCanvas(view) {
     const textPaste = /* @__PURE__ */ new WeakMap();
+    const pasteAnchorNodes = /* @__PURE__ */ new WeakMap();
     const that = this;
     if (view.canvas && view.canvas.wrapperEl) {
-      view.canvas.wrapperEl.addEventListener("pointermove", (e) => {
+      const recordPointerPos = (e) => {
         try {
           lastCanvasPointerPos.set(view.canvas, view.canvas.posFromEvt(e));
         } catch (err) {
         }
-      }, { passive: true });
+      };
+      view.canvas.wrapperEl.addEventListener("pointermove", recordPointerPos, { passive: true });
+      view.canvas.wrapperEl.addEventListener("contextmenu", recordPointerPos, { capture: true, passive: true });
       view.canvas.wrapperEl.addEventListener("pointerdown", (e) => {
+        recordPointerPos(e);
         if (e.button === 0) {
           view.canvas._ceLastClickClientPos = { x: e.clientX, y: e.clientY, time: Date.now() };
         }
@@ -453,10 +608,32 @@ var CanvasPatcher = class extends Patcher {
           headingPrefix = "#".repeat(Number(that.plugin.settings.getSetting("textCardHeadingLevel"))) + " ";
           args[0] = { ...options, text: headingPrefix };
         }
+        const activePending = pendingPasteAnchors.get(this);
+        const isAnchorPaste = Boolean(that.plugin.settings.getSetting("anchorPastedCardTopLeft") && (this.isPasting || (activePending && !activePending.aligned && Date.now() - activePending.time < 1500)));
+        const anchorPtr = isAnchorPaste ? ((activePending && activePending.ptr) || getCanvasPointerPos(this)) : void 0;
+        if (anchorPtr && args[0] && typeof args[0] === "object") {
+          var _w, _cfg;
+          const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+          const estW = (_w = args[0].size && args[0].size.width) != null ? _w : (_cfg = this.config && this.config.defaultTextNodeDimensions) == null ? void 0 : _cfg.width;
+          const target = computeTopRightAnchor(anchorPtr, estW, snapToGrid);
+          args[0] = { ...args[0], pos: target, position: "top-left" };
+        }
         const node = next.call(this, ...args);
-        if (this.isPasting && that.plugin.settings.getSetting("anchorPastedCardTopLeft")) {
-          const ptr = lastCanvasPointerPos.get(this);
-          if (ptr) node.setData({ ...node.getData(), x: ptr.x, y: ptr.y });
+        if (anchorPtr && node && typeof node.getData === "function") {
+          const d = node.getData();
+          const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+          const target = computeTopRightAnchor(anchorPtr, d.width, snapToGrid);
+          if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+            node.setData({ ...d, x: target.x, y: target.y });
+            if (typeof node.render === "function") node.render();
+          }
+          if (activePending) activePending.createdNodes.push(node);
+          const tracked = pasteAnchorNodes.get(this);
+          if (tracked) tracked.push({ node, ptr: anchorPtr });
+        }
+        const createdData = node && typeof node.getData === "function" ? node.getData() : null;
+        if (createdData && createdData.type === "text" && createdData.diagramLayout !== true && typeof createdData.firstLineIndent !== "boolean" && (options == null ? void 0 : options.firstLineIndent) === void 0) {
+          node.setData({ ...createdData, firstLineIndent: Boolean(that.plugin.settings.getSetting("defaultCardFirstLineIndent")) });
         }
         if (headingPrefix) that.placeCaretAt(node, headingPrefix.length);
         if (paste) void fitPastedTextCard(this, node, paste).catch((error) => console.warn("Canvas Enhance: Could not fit pasted text card", error));
@@ -553,15 +730,43 @@ var CanvasPatcher = class extends Patcher {
         }
         if (!plainPaste && !this.readonly && !event.defaultPrevented && clipboard && this.wrapperEl.ownerDocument.activeElement === this.wrapperEl && !clipboard.getData("obsidian/canvas") && (that.plugin.settings.getSetting("pastedTextFeatureEnabled") || that.plugin.settings.getSetting("pastedTextConvertRichText"))) textPaste.set(this, clipboard);
         else textPaste.delete(this);
+        const trackedAnchors = [];
+        const previousTracked = pasteAnchorNodes.get(this);
+        pasteAnchorNodes.set(this, trackedAnchors);
         this.isPasting = true;
+        const restore = () => {
+          const pending = pendingPasteAnchors.get(this);
+          if (pending && !pending.aligned) {
+            finalizePasteAnchor(this, pending, that.plugin);
+          } else if (trackedAnchors.length && that.plugin.settings.getSetting("anchorPastedCardTopLeft")) {
+            const snapToGrid = that.plugin.settings.getSetting("alignNewNodesToGrid");
+            for (const { node, ptr } of trackedAnchors) {
+              if (!node || typeof node.getData !== "function") continue;
+              const d = node.getData();
+              const target = computeTopRightAnchor(ptr, d.width, snapToGrid);
+              if (Math.abs(d.x - target.x) > 0.5 || Math.abs(d.y - target.y) > 0.5) {
+                node.setData({ ...d, x: target.x, y: target.y });
+                if (typeof node.render === "function") node.render();
+              }
+            }
+          }
+          this.isPasting = wasPasting != null ? wasPasting : false;
+          if (previousTracked) pasteAnchorNodes.set(this, previousTracked);
+          else pasteAnchorNodes.delete(this);
+          if (previousPaste) textPaste.set(this, previousPaste);
+          else textPaste.delete(this);
+        };
+        let isAsync = false;
         try {
           const pasteResult = next.call(this, event);
+          if (pasteResult && typeof pasteResult.then === "function") {
+            isAsync = true;
+            return pasteResult.finally(restore);
+          }
           if (plainPaste) return pasteResult;
           return pasteResult;
         } finally {
-          this.isPasting = wasPasting != null ? wasPasting : false;
-          if (previousPaste) textPaste.set(this, previousPaste);
-          else textPaste.delete(this);
+          if (!isAsync) restore();
         }
       }),
       getSelectionData: Patcher.OverrideExisting((next) => function(...args) {
@@ -595,16 +800,28 @@ var CanvasPatcher = class extends Patcher {
         return result;
       }),
       undo: Patcher.OverrideExisting((next) => function(...args) {
-        const result = next.call(this, ...args);
-        this.importData(this.getData(), true);
-        that.plugin.app.workspace.trigger("canvas-enhance:undo", this);
-        return result;
+        const prevApplying = Boolean(this._ceApplyingHistory);
+        this._ceApplyingHistory = true;
+        try {
+          const result = next.call(this, ...args);
+          this.importData(this.getData(), true);
+          that.plugin.app.workspace.trigger("canvas-enhance:undo", this);
+          return result;
+        } finally {
+          this._ceApplyingHistory = prevApplying;
+        }
       }),
       redo: Patcher.OverrideExisting((next) => function(...args) {
-        const result = next.call(this, ...args);
-        this.importData(this.getData(), true);
-        that.plugin.app.workspace.trigger("canvas-enhance:redo", this);
-        return result;
+        const prevApplying = Boolean(this._ceApplyingHistory);
+        this._ceApplyingHistory = true;
+        try {
+          const result = next.call(this, ...args);
+          this.importData(this.getData(), true);
+          that.plugin.app.workspace.trigger("canvas-enhance:redo", this);
+          return result;
+        } finally {
+          this._ceApplyingHistory = prevApplying;
+        }
       }),
       clear: Patcher.OverrideExisting((next) => function(...args) {
         this.isClearing = true;
@@ -932,6 +1149,11 @@ var CanvasPatcher = class extends Patcher {
       ...typeof node.onResizePointerdown === "function" ? {
         onResizePointerdown: Patcher.OverrideExisting((next) => function(event, side) {
           var _a;
+          if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+            event && typeof event.preventDefault === "function" && event.preventDefault();
+            event && typeof event.stopPropagation === "function" && event.stopPropagation();
+            return;
+          }
           if (this.getData().type === "text" && !this.canvas.readonly && event.button === 0) {
             const scrolling = that.plugin.settings.getSetting("protectScrollableCardHeight") && cardHasVerticalOverflow(this);
             const minHeight = getCardSizeRules(this.canvas).minHeight;
@@ -972,6 +1194,11 @@ var CanvasPatcher = class extends Patcher {
       } : {},
       ...typeof node.onResizeDblclick === "function" ? {
         onResizeDblclick: Patcher.OverrideExisting((next) => function(event, side) {
+          if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+            event && typeof event.preventDefault === "function" && event.preventDefault();
+            event && typeof event.stopPropagation === "function" && event.stopPropagation();
+            return;
+          }
           const data = this.getData();
           if (data.type !== "text") return next.call(this, event, side);
           event.preventDefault();
@@ -986,7 +1213,7 @@ var CanvasPatcher = class extends Patcher {
             }
           } else if (side !== "bottom" && side !== "top") return;
           if (scrolling) enforceCardMinimumHeight(this);
-          else void fitTextCardHeight(this, { preserveScrolling: false }).catch((error) => console.warn("Could not fit card size", error));
+          else void fitTextCardHeight(this, { preserveScrolling: false, allowEditing: true }).catch((error) => console.warn("Could not fit card size", error));
         })
       } : {},
       setData: Patcher.OverrideExisting((next) => function(data, addHistory) {
@@ -1053,6 +1280,11 @@ var CanvasPatcher = class extends Patcher {
         return result;
       }),
       onConnectionPointerdown: Patcher.OverrideExisting((next) => function(e, side) {
+        if (typeof isTimelineAxisNode === "function" && isTimelineAxisNode(this)) {
+          e && typeof e.preventDefault === "function" && e.preventDefault();
+          e && typeof e.stopPropagation === "function" && e.stopPropagation();
+          return;
+        }
         let edgeAdded = false;
         const addEdgeEventRef = that.plugin.app.workspace.on("canvas-enhance:edge-added", (_canvas, edge) => {
           edgeAdded = true;

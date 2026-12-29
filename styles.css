@@ -589,6 +589,38 @@
   letter-spacing: inherit;
   white-space: inherit !important;
 }
+.canvas-node.ce-card-compact:not(.ce-card-diagram-layout) .canvas-node-content {
+  --line-height-normal: 1.35;
+  --ce-card-gap: 0.35lh;
+  --ce-card-blank-mult: 1.35;
+}
+.canvas-node.ce-card-tight:not(.ce-card-diagram-layout) .canvas-node-content {
+  --line-height-normal: 1.28;
+  --ce-card-gap: 0.25lh;
+  --ce-card-blank-mult: 1.25;
+}
+.canvas-node:is(.ce-card-compact, .ce-card-tight):not(.ce-card-diagram-layout) .canvas-node-content > .markdown-embed-content > .markdown-preview-view,
+.canvas-node:is(.ce-card-compact, .ce-card-tight):not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view,
+.canvas-node:is(.ce-card-compact, .ce-card-tight):not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view .cm-content,
+.canvas-node:is(.ce-card-compact, .ce-card-tight):not(.ce-card-diagram-layout) .canvas-node-content > .ce-card-persistent-editor-inline {
+  line-height: var(--line-height-normal);
+}
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section > .el-p > p:not(:has(> img:only-child, > .internal-embed:only-child)),
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section > :is(.el-ul, .el-ol) > p.ce-card-continuation:not(:has(> img:only-child, > .internal-embed:only-child)) {
+  text-indent: 2em;
+}
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section > .el-p > p[data-ce-no-indent="true"],
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section > :is(.el-ul, .el-ol) > p.ce-card-continuation[data-ce-no-indent="true"] {
+  text-indent: 0 !important;
+}
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock, .HyperMD-hr, .HyperMD-table-row) {
+  text-indent: 2em;
+}
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-line-no-indent,
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
+.canvas-node.ce-card-first-line-indent:not(.ce-card-diagram-layout) .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)) {
+  text-indent: 0 !important;
+}
 .canvas-node.ce-card-onenote .canvas-node-content {
   --font-text-size: 11pt;
 }
@@ -648,7 +680,7 @@
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-blockquote, .el-pre, .el-hr) > :is(p, h1, h2, h3, h4, h5, h6, blockquote, pre, hr),
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :is(.el-ul, .el-ol) > p.ce-card-continuation {
-  margin-block-end: 0.45lh;
+  margin-block-end: var(--ce-card-gap, 0.45lh);
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > :last-child > :last-child {
   margin-block-end: 0;
@@ -659,6 +691,16 @@
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section li > :is(ul, ol) {
   margin-block: 0;
   padding-block-start: 1.1px;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section li:has(> :is(ul, ol):last-child) {
+  padding-block-end: 0;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section :is(ul, ol) > li[data-ce-li-indent="true"] {
+  margin-inline-start: var(--ce-li-indent) !important;
+}
+.canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section li .ce-card-list-br {
+  display: block;
+  height: 1.1px;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table,
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table :is(th, td) {
@@ -675,7 +717,7 @@
   margin-block-start: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section [data-ce-has-gap="true"] {
-  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-gap-lines, 1) * 1.45) !important;
+  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-gap-lines, 1) * var(--ce-card-blank-mult, 1.45)) !important;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table:has(+ :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-ul, .el-ol, .el-blockquote, .el-pre, .el-hr, .el-table)) {
   padding-block-end: 1lh;
@@ -696,7 +738,7 @@
   padding-block-end: 0;
 }
 .canvas-wrapper:not([data-reading-mode-fix-enabled=true]) .canvas-node.ce-card-stable-spacing .markdown-preview-section > .el-table > table[data-ce-table-gap-lines] {
-  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-table-gap-lines, 1) * 1.45);
+  margin-block-start: calc(var(--ce-preview-body-line-height) * var(--ce-table-gap-lines, 1) * var(--ce-card-blank-mult, 1.45));
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view > .cm-editor > .cm-scroller {
   font-family: var(--ce-card-font, var(--font-text));
@@ -709,7 +751,7 @@
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child),
 .canvas-node-iframe-body .mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
-  padding-bottom: 0.45lh;
+  padding-bottom: var(--ce-card-gap, 0.45lh);
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view > .cm-editor > .cm-scroller::before,
 .canvas-node-iframe-body .mod-inside-iframe > .cm-editor > .cm-scroller::before {
@@ -743,6 +785,7 @@
   --ce-table-add-row-gutter: var(--table-drag-handle-size, 16px);
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row:has(+ .cm-table-widget:not(.is-loading)),
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)),
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-hr, .HyperMD-codeblock, .HyperMD-list-line) + .cm-line:not(.cm-active, .HyperMD-table-row):has(> br:only-child):has(+ .cm-table-widget:not(.is-loading)) {
   height: 0 !important;
@@ -754,12 +797,12 @@
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading),
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading),
-.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) {
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget:not(.is-loading) {
   padding-block-start: 0;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading) .table-col-drag-handle,
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading) .table-col-drag-handle,
-.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) .table-col-drag-handle {
+.canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget:not(.is-loading) .table-col-drag-handle {
   inset-block: 0 auto;
 }
 .canvas-node.ce-card-stable-spacing .canvas-node-content .markdown-source-view .cm-content > .cm-table-widget .table-col-drag-handle {
@@ -1233,6 +1276,9 @@ button.ce-branch-button[data-side=bottom] {
   white-space: pre-wrap;
   word-break: normal;
   overflow-wrap: anywhere;
+}
+.ce-overview-overlay.ce-overview-first-line-indent .ce-overview-line.ce-overview-body:not(.ce-overview-no-indent) {
+  text-indent: 2em;
 }
 .ce-overview-line.ce-overview-blank {
   display: block;
@@ -4140,13 +4186,25 @@ button.ce-multiselect-chip.is-selected .ce-multiselect-check {
   color: var(--interactive-accent);
   opacity: 1;
 }
+@font-face {
+  font-family: "CE-Diagram-Mono";
+  src: local("Consolas"), local("Cascadia Mono"), local("Courier New");
+  size-adjust: 90.94%;
+  unicode-range: U+0000-27BF;
+}
+@font-face {
+  font-family: "CE-Diagram-Mono";
+  src: local("Microsoft YaHei"), local("PingFang SC"), local("NSimSun"), local("SimSun");
+  size-adjust: 100%;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
 .canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-scroller,
 .canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content,
 .canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content.cm-lineWrapping,
 .canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content > .cm-line,
 .canvas-node.ce-card-stable-spacing.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock) {
-  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
-  font-size: 13.5px !important;
+  font-family: var(--ce-diagram-font, 'Sarasa Mono SC', 'Maple Mono CN', 'CE-Diagram-Mono', monospace) !important;
+  font-size: 14px !important;
   line-height: 1.35 !important;
   white-space: pre !important;
   word-break: normal !important;
@@ -4171,14 +4229,14 @@ button.ce-multiselect-chip.is-selected .ce-multiselect-check {
 }
 .canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view,
 .canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section {
-  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
-  font-size: 13.5px !important;
+  font-family: var(--ce-diagram-font, 'Sarasa Mono SC', 'Maple Mono CN', 'CE-Diagram-Mono', monospace) !important;
+  font-size: 14px !important;
   line-height: 1.35 !important;
   tab-size: 4 !important;
 }
 .canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section :is(p, pre, code) {
-  font-family: var(--ce-diagram-font, 'Cascadia Mono', 'Consolas', var(--font-monospace), 'Microsoft YaHei', monospace) !important;
-  font-size: 13.5px !important;
+  font-family: var(--ce-diagram-font, 'Sarasa Mono SC', 'Maple Mono CN', 'CE-Diagram-Mono', monospace) !important;
+  font-size: 14px !important;
   line-height: 1.35 !important;
   margin-block: 0 !important;
   padding: 0 !important;
@@ -4196,4 +4254,654 @@ button.ce-multiselect-chip.is-selected .ce-multiselect-check {
 }
 .canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view {
   overflow-x: auto !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content .markdown-source-view .cm-content > .cm-line *,
+.canvas-node.ce-card-diagram-layout .canvas-node-content > .markdown-embed-content > .markdown-preview-view .markdown-preview-section :is(p, pre, code) * {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  tab-size: 4 !important;
+}
+.canvas-node.ce-card-diagram-layout .canvas-node-content :is(.cm-line, p, pre, code) span[style*="font-family"] {
+  font-family: inherit !important;
+}
+
+
+/* ==========================================================================
+   Timeline Canvas Extension (.ce-timeline-*)
+   ========================================================================== */
+
+/* Axis node: transparent click-through shell, suppress native box borders / selection rings / resizers */
+.canvas-node.ce-timeline-axis,
+.canvas-node.ce-timeline-axis.is-focused,
+.canvas-node.ce-timeline-axis.is-selected,
+.canvas-node.ce-timeline-axis.is-editing,
+.canvas-node.ce-timeline-axis:hover {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.canvas-node.ce-timeline-axis .canvas-node-container,
+.canvas-node.ce-timeline-axis.is-focused .canvas-node-container,
+.canvas-node.ce-timeline-axis.is-selected .canvas-node-container,
+.canvas-node.ce-timeline-axis.is-editing .canvas-node-container {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+/* Suppress sibling native interaction layer (4 edge resizers & purple connection dots) for timeline axes */
+.canvas-node-interaction-layer[data-ce-timeline-axis="true"],
+.canvas-node-interaction-layer[data-ce-timeline-axis="true"] .canvas-node-resizer,
+.canvas-node-interaction-layer[data-ce-timeline-axis="true"] .canvas-node-connection-point {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.canvas-node.ce-timeline-axis::before,
+.canvas-node.ce-timeline-axis::after,
+.canvas-node.ce-timeline-axis:not([data-shape]):is(.is-focused, .is-editing, .is-selected)::after,
+.canvas-node.ce-timeline-axis:not([data-shape]):is(.is-focused, .is-editing, .is-selected):not(.canvas-loom-find-matched-card):not(.canvas-loom-find-active-card)::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.canvas-node.ce-timeline-axis .canvas-node-content,
+.canvas-node.ce-timeline-axis .ce-overview-overlay,
+.canvas-node.ce-timeline-axis .canvas-node-resizer,
+.canvas-node.ce-timeline-axis .canvas-node-connection-point,
+.canvas-node.ce-timeline-axis > .ce-card-move-handle,
+.canvas-node.ce-timeline-axis .ce-card-move-handle,
+.canvas-node.ce-timeline-axis .canvas-node-label {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Defensively hide mindmap branch controls & collapse toggles on timeline axis & slots */
+.canvas-node.ce-timeline-axis .ce-branch-controls,
+.canvas-node.ce-timeline-axis button.ce-branch-button,
+.canvas-node.ce-timeline-axis button.mindmap-collapse-toggle,
+.canvas-node.ce-timeline-slot .ce-branch-controls,
+.canvas-node.ce-timeline-slot button.ce-branch-button,
+.canvas-node.ce-timeline-slot button.mindmap-collapse-toggle {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Axis overlay container */
+.canvas-node.ce-timeline-axis .ce-timeline-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-track {
+  position: absolute;
+  pointer-events: auto !important;
+  cursor: grab;
+}
+
+.canvas-node.ce-timeline-axis.is-dragging .ce-timeline-track,
+.canvas-node.ce-timeline-axis .ce-timeline-track.is-dragging {
+  cursor: grabbing;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-track {
+  top: 0;
+  bottom: 24px;
+  right: 0;
+  width: 28px;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-track {
+  left: 0;
+  right: 24px;
+  bottom: 0;
+  height: 28px;
+}
+
+/* Main arrow shaft line */
+.canvas-node.ce-timeline-axis .ce-timeline-line {
+  position: absolute;
+  background: color-mix(in srgb, var(--ce-timeline-accent, #10b981) 46%, var(--background-modifier-border));
+  border-radius: 999px;
+  pointer-events: none;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-line {
+  top: 12px;
+  bottom: 18px;
+  right: 11px;
+  width: 2px;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-line {
+  left: 12px;
+  right: 18px;
+  bottom: 11px;
+  height: 2px;
+}
+
+/* Clean focused/selected/dragging glow on the line & drag grip instead of an outer purple box */
+.canvas-node.ce-timeline-axis:is(.is-focused, .is-selected, .is-dragging) .ce-timeline-line {
+  background: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 24%, transparent),
+              0 0 12px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 42%, transparent);
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical:is(.is-focused, .is-selected, .is-dragging) .ce-timeline-line {
+  width: 3px;
+  right: 10.5px;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal:is(.is-focused, .is-selected, .is-dragging) .ce-timeline-line {
+  height: 3px;
+  bottom: 10.5px;
+}
+
+/* Start-of-axis drag grip handle */
+.canvas-node.ce-timeline-axis .ce-timeline-drag-grip {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--ce-timeline-accent, #10b981) 80%, var(--text-muted));
+  background: var(--background-primary);
+  border: 1.5px solid color-mix(in srgb, var(--ce-timeline-accent, #10b981) 42%, var(--background-modifier-border));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+  pointer-events: auto !important;
+  cursor: grab;
+  z-index: 3;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-drag-grip svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-drag-grip {
+  top: 0;
+  right: 0;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-drag-grip {
+  left: 0;
+  bottom: 0;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-drag-grip:hover {
+  transform: scale(1.1);
+  color: var(--ce-timeline-accent, #10b981);
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 20%, transparent);
+}
+
+.canvas-node.ce-timeline-axis:is(.is-focused, .is-selected) .ce-timeline-drag-grip {
+  color: #ffffff;
+  background: var(--ce-timeline-accent, #10b981);
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 28%, transparent),
+              0 3px 10px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 30%, transparent);
+}
+
+.canvas-node.ce-timeline-axis.is-dragging .ce-timeline-drag-grip,
+.canvas-node.ce-timeline-axis .ce-timeline-drag-grip.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.08);
+  color: #ffffff;
+  background: var(--ce-timeline-accent, #10b981);
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 28%, transparent),
+              0 3px 10px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 30%, transparent);
+}
+
+/* Circular quick-append '+' button near the arrow tail */
+.canvas-node.ce-timeline-axis button.ce-timeline-add-btn,
+.canvas-node.ce-timeline-axis .ce-timeline-add-btn {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--ce-timeline-accent, #10b981);
+  background: var(--background-primary);
+  border: 1.5px solid color-mix(in srgb, var(--ce-timeline-accent, #10b981) 55%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto !important;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-add-btn svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-add-btn {
+  bottom: 32px;
+  right: 1px;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-add-btn {
+  right: 32px;
+  bottom: 1px;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-add-btn:hover,
+.canvas-node.ce-timeline-axis .ce-timeline-add-btn:focus-visible {
+  transform: scale(1.14);
+  background: var(--ce-timeline-accent, #10b981);
+  color: #ffffff;
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 24%, transparent);
+}
+
+/* Arrow tail drag handle */
+.canvas-node.ce-timeline-axis .ce-timeline-tail-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--ce-timeline-accent, #10b981);
+  background: var(--background-primary);
+  border: 1.5px solid color-mix(in srgb, var(--ce-timeline-accent, #10b981) 55%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  pointer-events: auto !important;
+  z-index: 3;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-tail-handle {
+  bottom: 0;
+  right: 0;
+  cursor: ns-resize;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-tail-handle {
+  right: 0;
+  bottom: 0;
+  cursor: ew-resize;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-tail-handle:hover,
+.canvas-node.ce-timeline-axis .ce-timeline-tail-handle.is-dragging {
+  transform: scale(1.14);
+  background: var(--ce-timeline-accent, #10b981);
+  color: #ffffff;
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 25%, transparent);
+}
+
+/* Timeline date entries & label pills */
+.canvas-node.ce-timeline-axis .ce-timeline-entry {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: auto !important;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-entry {
+  right: 4px;
+  left: 0;
+  transform: translateY(-50%);
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-entry {
+  bottom: 4px;
+  top: auto;
+  transform: translateX(-50%);
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-entry-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--background-primary) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 75%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+  max-width: 112px;
+}
+
+.theme-dark .canvas-node.ce-timeline-axis .ce-timeline-entry-meta {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-vertical .ce-timeline-entry-meta {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.canvas-node.ce-timeline-axis.ce-timeline-horizontal .ce-timeline-entry-meta {
+  align-items: center;
+  text-align: center;
+  max-width: 144px;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-entry:hover .ce-timeline-entry-meta {
+  background: var(--background-primary);
+  border-color: color-mix(in srgb, var(--ce-timeline-accent, #10b981) 52%, var(--background-modifier-border));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-entry.is-selected .ce-timeline-entry-meta {
+  background: color-mix(in srgb, var(--ce-timeline-accent, #10b981) 12%, var(--background-primary));
+  border-color: var(--ce-timeline-accent, #10b981);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 20%, transparent),
+              0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-dot {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border-radius: 999px;
+  background: var(--ce-timeline-accent, #10b981);
+  border: 3px solid var(--background-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 35%, transparent);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-entry:hover .ce-timeline-dot,
+.canvas-node.ce-timeline-axis .ce-timeline-entry.is-selected .ce-timeline-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 35%, transparent);
+}
+
+.canvas-node.ce-timeline-axis .ce-timeline-inline-input {
+  width: 104px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ce-timeline-accent, #10b981);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  outline: none;
+  pointer-events: auto !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 20%, transparent);
+}
+
+/* Slot container styling: inherit native Obsidian Canvas group appearance; hide duplicate native label & collapse button */
+.canvas-node.ce-timeline-slot {
+  overflow: visible !important;
+}
+
+.canvas-node.ce-timeline-slot .canvas-node-label,
+.canvas-node.ce-timeline-slot .canvas-group-label,
+.canvas-node.ce-timeline-slot .collapse-button {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.canvas-node.ce-timeline-slot .canvas-node-container {
+  transition: box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-slot-selected .canvas-node-container {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 55%, transparent);
+}
+
+/* Slot quick-add card hover button (outside top-right for vertical, outside bottom-left for horizontal) */
+.canvas-node.ce-timeline-slot button.ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot .ce-timeline-slot-add-btn {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 6px);
+  right: auto;
+  bottom: auto;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto;
+  min-width: 0;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: color-mix(in srgb, var(--background-primary) 92%, transparent);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-vertical button.ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot.ce-timeline-vertical .ce-timeline-slot-add-btn {
+  top: 0;
+  left: calc(100% + 6px);
+  right: auto;
+  bottom: auto;
+}
+
+.canvas-node.ce-timeline-slot .ce-timeline-slot-add-btn::before,
+.canvas-node.ce-timeline-slot.ce-timeline-vertical .ce-timeline-slot-add-btn::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -10px;
+  width: 12px;
+  background: transparent;
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-horizontal button.ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot.ce-timeline-horizontal .ce-timeline-slot-add-btn {
+  top: calc(100% + 6px);
+  left: 0;
+  right: auto;
+  bottom: auto;
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-horizontal .ce-timeline-slot-add-btn::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  bottom: auto;
+  left: -4px;
+  right: -4px;
+  width: auto;
+  height: 12px;
+  background: transparent;
+}
+
+.canvas-wrapper.mod-readonly .ce-timeline-add-btn,
+.canvas-wrapper.mod-readonly .ce-timeline-slot-add-btn,
+.canvas-wrapper.mod-readonly .ce-timeline-tail-handle,
+.canvas-wrapper.mod-readonly .ce-timeline-drag-grip,
+.canvas.is-exporting .ce-timeline-add-btn,
+.canvas.is-exporting .ce-timeline-slot-add-btn,
+.canvas.is-exporting .ce-timeline-drop-hint {
+  display: none !important;
+}
+
+.canvas-node.ce-timeline-slot:hover .ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot.ce-timeline-slot-card-hovered .ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot.ce-timeline-slot-selected .ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot:is(.is-focused, .is-selected) .ce-timeline-slot-add-btn,
+.canvas-node.ce-timeline-slot .ce-timeline-slot-add-btn:hover,
+.canvas-node.ce-timeline-slot .ce-timeline-slot-add-btn:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.canvas-node.ce-timeline-slot .ce-timeline-slot-add-btn:hover {
+  background: var(--ce-timeline-accent, #10b981);
+  border-color: var(--ce-timeline-accent, #10b981);
+  color: #ffffff;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ce-timeline-accent, #10b981) 32%, transparent);
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-slot-drop-target .ce-timeline-slot-add-btn {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Drop-in target highlight & floating green pill hint */
+.canvas-node.ce-timeline-slot.ce-timeline-slot-drop-target .canvas-node-container {
+  border: 2px dashed #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.10) !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 10px 26px rgba(16, 185, 129, 0.16) !important;
+}
+
+.theme-dark .canvas-node.ce-timeline-slot.ce-timeline-slot-drop-target .canvas-node-container {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 12px 28px rgba(16, 185, 129, 0.20) !important;
+}
+
+.canvas-node.ce-timeline-slot.ce-timeline-slot-drop-target::after {
+  display: none !important;
+}
+
+@keyframes ce-timeline-drop-hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.canvas-node.ce-timeline-slot .ce-timeline-drop-hint,
+.ce-timeline-drop-hint {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36), 0 2px 6px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  user-select: none;
+  animation: ce-timeline-drop-hint-in 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+/* Settings tab & modal */
+.ce-timeline-settings-disabled {
+  opacity: 0.45;
+}
+
+.ce-timeline-settings-guide {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.ce-timeline-settings-guide h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+}
+
+.ce-timeline-settings-guide ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.ce-timeline-modal-preview {
+  margin: 8px 0 14px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  font-size: 12.5px;
+  color: var(--text-normal);
+  word-break: break-word;
 }

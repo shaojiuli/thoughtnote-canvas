@@ -140,7 +140,7 @@ function includeMarkdownWrappers(text, from, to) {
   }
 }
 var MDC_TABLE_DELIM_RE = /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)+\|?\s*$|^\s*\|\s*:?-{1,}:?\s*\|\s*$/;
-var MDC_BLOCK_PREFIX_RE = /^[ \t]*(?:>[ \t]*)*(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)?/;
+var MDC_BLOCK_PREFIX_RE = /^[ \t]*(?:(?:>[ \t]*)+(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+)?|(?:#{1,6}[ \t]+|[-+*][ \t]+\[[ xX]\][ \t]+|[-+*][ \t]+|\d+[.)][ \t]+))/;
 var MDC_FENCE_OR_HR_RE = /^\s*(?:`{3,}|~{3,}|(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\s*$/;
 function isTableDelimiterLine(lineText) {
   return MDC_TABLE_DELIM_RE.test(lineText);
@@ -1389,10 +1389,23 @@ var commonFonts = [
   ["Times New Roman", "Times New Roman"],
   ["Consolas", "Consolas"]
 ];
+var diagramFonts = [
+  ["CE-Diagram-Mono", t3("\u7ED3\u6784\u56FE\u7B49\u5BBD (\u63A8\u8350)", "Diagram Mono")],
+  ["Sarasa Mono SC", t3("\u66F4\u7EB1\u9ED1\u4F53\u7B49\u5BBD", "Sarasa Mono SC")],
+  ["Maple Mono CN", "Maple Mono CN"],
+  ["Consolas", "Consolas"],
+  ["Courier New", "Courier New"],
+  ["NSimSun", t3("\u65B0\u5B8B\u4F53", "NSimSun")]
+];
+var allKnownFonts = [...commonFonts, ...diagramFonts];
+function isDiagramLayoutView(view) {
+  var _a;
+  return Boolean((_a = view == null ? void 0 : view.dom) == null ? void 0 : _a.closest(".canvas-node.ce-card-diagram-layout"));
+}
 function fontName(value) {
   var _a, _b;
   const first = value.split(",")[0].trim().replace(/^(['"])(.*)\1$/, "$2");
-  return (_b = (_a = commonFonts.find(
+  return (_b = (_a = allKnownFonts.find(
     ([family, label]) => [family, label].some((candidate) => candidate.toLowerCase() === first.toLowerCase())
   )) == null ? void 0 : _a[0]) != null ? _b : first;
 }
@@ -1634,6 +1647,7 @@ var SelectionToolbar = class {
     });
   }
   applyTypography(kind, input) {
+    if (kind === "font" && isDiagramLayoutView(this.active)) return false;
     const property = kind === "font" ? "font-family" : "font-size";
     const raw = input.trim();
     const value = kind === "font" ? formatFontFamily(fontName(raw)) : formatPointSize(raw);
@@ -1642,10 +1656,12 @@ var SelectionToolbar = class {
     return true;
   }
   openTypographyList(kind, anchor) {
+    if (kind === "font" && isDiagramLayoutView(this.active)) return;
     const field = this.typographyFields.get(kind);
     if (!field) return;
     const { current, trigger } = field;
-    const options = kind === "font" ? commonFonts.map(([value, label]) => [value, label]) : sizes.map((value) => [String(value), String(value)]);
+    const fontList = isDiagramLayoutView(this.active) ? diagramFonts : commonFonts;
+    const options = kind === "font" ? fontList.map(([value, label]) => [value, label]) : sizes.map((value) => [String(value), String(value)]);
     if (current && !options.some(([value]) => value === current)) options.unshift([current, current]);
     options.unshift(["", t3("\u6062\u590D\u9ED8\u8BA4", "Restore default")]);
     const popup = this.openPopup(anchor, "is-list is-typography");
@@ -1678,12 +1694,13 @@ var SelectionToolbar = class {
     for (const [kind, field] of this.typographyFields) {
       field.current = values[kind];
       if (this.doc.activeElement === field.input) continue;
-      field.input.value = kind === "font" ? (_g = (_f = commonFonts.find(([value]) => value === field.current)) == null ? void 0 : _f[1]) != null ? _g : field.current : field.current;
+      field.input.value = kind === "font" ? (_g = (_f = allKnownFonts.find(([value]) => value === field.current)) == null ? void 0 : _f[1]) != null ? _g : field.current : field.current;
       field.input.setCustomValidity("");
     }
   }
   setVisibility(visibility) {
     var _a;
+    this.baseVisibility = visibility;
     for (const [id, button2] of this.buttons) button2.hidden = visibility[id] === false;
     for (const row of [this.typographyRow, this.formatRow]) {
       let seenButton = false;
@@ -1729,6 +1746,25 @@ var SelectionToolbar = class {
     }
     const nestedCell = !!view.dom.closest(".cm-table-widget") || !!tableSel;
     for (const b of this.blockButtons) b.disabled = nestedCell;
+    const fontBtn = this.buttons.get("font");
+    if (fontBtn) {
+      const inDiagram = isDiagramLayoutView(view);
+      const baseHidden = (this.baseVisibility && this.baseVisibility.font === false);
+      fontBtn.hidden = inDiagram || baseHidden;
+      let seenBtn = false;
+      let sep;
+      for (const child of Array.from(this.typographyRow.children)) {
+        if (child.classList.contains("mdc-fb-sep")) {
+          child.hidden = true;
+          sep = child;
+        } else if (!child.hidden) {
+          if (seenBtn && sep) sep.hidden = false;
+          seenBtn = true;
+          sep = void 0;
+        }
+      }
+      this.typographyRow.hidden = !seenBtn;
+    }
     this.styleLabel.textContent = (_b = toolbarNames[currentHeading(view)]) != null ? _b : toolbarNames.paragraph;
     const styles = selectedStyles(view);
     for (const [kind, button2] of this.quickColourButtons) {

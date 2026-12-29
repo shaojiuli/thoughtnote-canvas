@@ -175,10 +175,13 @@ function splitListLazyContinuations(html, doc) {
     container.innerHTML = parts[0];
     ensureList().appendChild(child);
     curList = null;
+    const baseAttr = child.getAttribute("data-line");
+    const baseRel = baseAttr !== null ? parseInt(baseAttr, 10) : NaN;
     for (let k = 1; k < parts.length; k++) {
       const p = doc.createElement("p");
       p.className = "ce-card-continuation";
       p.setAttribute("dir", "auto");
+      if (Number.isInteger(baseRel)) p.setAttribute("data-ce-rel-line", String(baseRel + k));
       p.innerHTML = parts[k] || "<br>";
       outNodes.push(p);
     }
@@ -188,6 +191,85 @@ function splitListLazyContinuations(html, doc) {
   for (const n of outNodes) wrap.appendChild(n);
   return wrap.innerHTML;
 }
+function computeCmListIndentPx(rawLine) {
+  if (typeof rawLine !== "string") return null;
+  const m = rawLine.match(/^([ \t]*)([-+*]|\d+[.)])[ \t]+/);
+  if (!m) return null;
+  const ws = m[1];
+  const marker = m[2];
+  let spaces = 0;
+  let tabs = 0;
+  for (let i = 0; i < ws.length; i++) {
+    if (ws[i] === "\t") tabs += 1;
+    else spaces += 1;
+  }
+  tabs += Math.floor(spaces / 4);
+  const remSpaces = spaces % 4;
+  const baseMarker = /^[-+*]$/.test(marker) ? 13 : 13 + Math.max(0, marker.length - 1) * 5;
+  return baseMarker + tabs * 26 + remSpaces * 2.5;
+}
+function syncListPreviewLayout(html, doc, sourceLines, baseLine) {
+  if (!doc) return html;
+  const tpl = doc.createElement("template");
+  tpl.innerHTML = html;
+  let modified = false;
+  const walkList = (listEl, parentIndent) => {
+    for (const child of Array.from(listEl.children)) {
+      if (child.tagName !== "LI") continue;
+      let nextParentIndent = parentIndent;
+      if (sourceLines && !child.classList.contains("task-list-item")) {
+        const lineAttr = child.getAttribute("data-line");
+        if (lineAttr !== null) {
+          const relLine = parseInt(lineAttr, 10);
+          if (Number.isInteger(relLine)) {
+            const target = computeCmListIndentPx(sourceLines[baseLine + relLine]);
+            if (target !== null) {
+              const delta = Math.max(0, target - parentIndent);
+              child.style.setProperty("--ce-li-indent", `${delta}px`);
+              child.setAttribute("data-ce-li-indent", "true");
+              nextParentIndent = parentIndent + delta;
+              modified = true;
+            }
+          }
+        }
+      }
+      for (const node of Array.from(child.childNodes)) {
+        if (node.nodeType !== 1) continue;
+        const tag = node.tagName;
+        if (tag === "UL" || tag === "OL") {
+          walkList(node, nextParentIndent);
+        } else if (tag === "BR") {
+          const hasAfter = Array.from(child.childNodes).slice(Array.from(child.childNodes).indexOf(node) + 1).some((n) => n.nodeType === 1 || (n.nodeType === 3 && n.data.trim().length > 0));
+          if (hasAfter) {
+            const spacer = doc.createElement("span");
+            spacer.className = "ce-card-list-br";
+            node.replaceWith(spacer);
+            modified = true;
+          }
+        } else if (tag === "P") {
+          const brs = Array.from(node.querySelectorAll("br"));
+          for (const br of brs) {
+            if (br.closest("pre, code")) continue;
+            const nextSib = br.nextSibling;
+            const hasAfter = nextSib && (nextSib.nodeType === 1 || (nextSib.nodeType === 3 && nextSib.data.trim().length > 0));
+            if (hasAfter) {
+              const spacer = doc.createElement("span");
+              spacer.className = "ce-card-list-br";
+              br.replaceWith(spacer);
+              modified = true;
+            }
+          }
+        }
+      }
+    }
+  };
+  for (const el of Array.from(tpl.content.children)) {
+    if (el.tagName === "UL" || el.tagName === "OL") {
+      walkList(el, 0);
+    }
+  }
+  return modified ? tpl.innerHTML : html;
+}
 function matchPreviewTableGaps(result, source, doc) {
   let changed = false;
   const sourceLines = typeof source === "string" ? source.split(/\r\n?|\n/) : null;
@@ -195,13 +277,14 @@ function matchPreviewTableGaps(result, source, doc) {
     let nextHtml = splitParagraphBrLines(section.html);
     if (doc && /^<(?:ul|ol)(?:\s|>)/i.test(nextHtml)) {
       nextHtml = splitListLazyContinuations(nextHtml, doc);
+      nextHtml = syncListPreviewLayout(nextHtml, doc, sourceLines, section.pos.start.line);
     }
     const previous = result.sections[index - 1];
     if (previous) {
       const blankLines = section.pos.start.line - previous.pos.end.line - 1;
       if (Number.isInteger(blankLines) && blankLines >= 1) {
         if (/^<table(?:\s|>)/.test(nextHtml) && /^<(?:p|table|h[1-6])(?:\s|>)/.test(previous.html)) {
-          const effectiveBlankLines = /^<p(?:\s|>)/.test(previous.html) ? blankLines - 1 : blankLines;
+          const effectiveBlankLines = /^<p(?:\s|>)/.test(previous.html) || blankLines >= 2 ? blankLines - 1 : blankLines;
           if (effectiveBlankLines >= 1) {
             nextHtml = nextHtml.replace("<table", `<table data-ce-table-gap-lines="${effectiveBlankLines}" style="--ce-table-gap-lines:${effectiveBlankLines};"`);
           }
@@ -480,12 +563,48 @@ function transformPreviewHtmlResult(result, doc, options) {
   });
   return changed ? { ...result, sections } : result;
 }
-function patchCardPreview(renderer, doc, stableSpacing) {
+function applyPreviewNoIndentLines(result, noIndentSet) {
+  if (!noIndentSet || !noIndentSet.size || !Array.isArray(result == null ? void 0 : result.sections)) return result;
+  let changed = false;
+  const sections = result.sections.map((section) => {
+    var _a;
+    if (!section || typeof section.html !== "string") return section;
+    const startLine = Number.isInteger((_a = section.pos) == null ? void 0 : _a.start && section.pos.start.line) ? section.pos.start.line : -1;
+    if (startLine < 0) return section;
+    let nextHtml = section.html;
+    let sectionChanged = false;
+    if (/^<p(\b|>)/i.test(nextHtml)) {
+      let idx = 0;
+      nextHtml = nextHtml.replace(/<p(\b[^>]*)>/gi, (match, attrs) => {
+        const lineNo = startLine + 1 + idx;
+        idx++;
+        if (!noIndentSet.has(lineNo) || /data-ce-no-indent=/i.test(attrs)) return match;
+        sectionChanged = true;
+        return "<p" + attrs + ' data-ce-no-indent="true">';
+      });
+    } else if (nextHtml.includes("ce-card-continuation")) {
+      nextHtml = nextHtml.replace(/<p(\b[^>]*\bce-card-continuation\b[^>]*)>/gi, (match, attrs) => {
+        const relMatch = attrs.match(/\bdata-ce-rel-line="(\d+)"/i);
+        if (!relMatch || /data-ce-no-indent=/i.test(attrs)) return match;
+        const lineNo = startLine + 1 + parseInt(relMatch[1], 10);
+        if (!noIndentSet.has(lineNo)) return match;
+        sectionChanged = true;
+        return "<p" + attrs + ' data-ce-no-indent="true">';
+      });
+    }
+    if (!sectionChanged) return section;
+    changed = true;
+    return { ...section, html: nextHtml };
+  });
+  return changed ? { ...result, sections } : result;
+}
+function patchCardPreview(renderer, doc, stableSpacing, noIndentSet) {
   var _a;
   let changed = false;
   const unpatch = around(renderer, {
     parseFinish: (next) => function(source, result) {
-      const layout = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
+      const base = stableSpacing ? matchPreviewTableGaps(preserveCardPreviewIndent(source, result), source, doc) : result;
+      const layout = applyPreviewNoIndentLines(base, noIndentSet);
       const preview = transformPreviewHtmlResult(layout, doc, {
         normalizeLinks: stableSpacing,
         punctuationBreaks: stableSpacing,
@@ -495,7 +614,7 @@ function patchCardPreview(renderer, doc, stableSpacing) {
       next.call(this, source, preview);
     }
   });
-  if (((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|") || /[*_\x60~\]]/.test(renderer.text)))
+  if ((noIndentSet == null ? void 0 : noIndentSet.size) || ((_a = renderer.text) == null ? void 0 : _a.includes("\u2605")) || stableSpacing && renderer.text && (renderer.text.includes("\n") || layoutWhitespace.test(renderer.text) || renderer.text.includes("|") || /[*_\x60~\]]/.test(renderer.text)))
     renderer.rerender(false);
   return (rerender) => {
     unpatch();
@@ -757,6 +876,126 @@ var defaultCardEditor = [cardSelectionCopy];
 var stableCardEditor = [cardSelectionCopy, preserveCardStartSpacing];
 var inactiveCardEditor = [];
 var editorSpacing = new import_state4.Compartment();
+var editorFirstLineIndent = new import_state4.Compartment();
+var indentNodeByView = /* @__PURE__ */ new WeakMap();
+var setFirstLineIndentConfig = import_state4.StateEffect.define();
+function normalizeNoIndentLines(value, maxLines) {
+  if (!Array.isArray(value) || !value.length) return [];
+  const set = /* @__PURE__ */ new Set();
+  for (const item of value) {
+    if (Number.isInteger(item) && item >= 1 && (maxLines === void 0 || item <= maxLines)) set.add(item);
+  }
+  return [...set].sort((a, b) => a - b);
+}
+function sameNumberList(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+function sameLineSet(set, list) {
+  if (set.size !== list.length) return false;
+  for (const n of list) if (!set.has(n)) return false;
+  return true;
+}
+function persistNodeNoIndentLines(node, lines) {
+  if (!node || !node.canvas || node.canvas.readonly) return;
+  const data = node.getData();
+  if (!data || data.type !== "text") return;
+  const normalized = normalizeNoIndentLines(lines);
+  const current = normalizeNoIndentLines(data.noIndentLines);
+  if (sameNumberList(normalized, current)) return;
+  const nextData = { ...data };
+  if (normalized.length) nextData.noIndentLines = normalized;
+  else delete nextData.noIndentLines;
+  node.setData(nextData);
+  node.canvas.requestSave();
+}
+function remapNoIndentLines(oldSet, tr) {
+  if (!oldSet.size) return oldSet;
+  const ranges = [];
+  tr.changes.iterChangedRanges((fromA, toA) => {
+    ranges.push([fromA, toA]);
+  });
+  if (!ranges.length) return oldSet;
+  const next = /* @__PURE__ */ new Set();
+  const oldDoc = tr.startState.doc;
+  const newDoc = tr.newDoc;
+  for (const ln of oldSet) {
+    if (ln < 1 || ln > oldDoc.lines) continue;
+    const line = oldDoc.line(ln);
+    let dropped = false;
+    for (const [fromA, toA] of ranges) {
+      if ((fromA < line.from && toA >= line.from) || toA > line.to && fromA <= line.to) {
+        dropped = true;
+        break;
+      }
+    }
+    if (dropped) continue;
+    const assoc = line.from === line.to ? -1 : 1;
+    const mapped = tr.changes.mapPos(line.from, assoc);
+    const newLineNo = newDoc.lineAt(Math.min(mapped, newDoc.length)).number;
+    if (newLineNo >= 1 && newLineNo <= newDoc.lines) next.add(newLineNo);
+  }
+  return next;
+}
+function noIndentDecorations(doc, state) {
+  if (!state.enabled || !state.noIndentLines.size) return import_view5.Decoration.none;
+  const valid = [...state.noIndentLines].filter((n) => n >= 1 && n <= doc.lines).sort((a, b) => a - b);
+  if (!valid.length) return import_view5.Decoration.none;
+  return import_view5.Decoration.set(valid.map((n) => import_view5.Decoration.line({ class: "ce-line-no-indent" }).range(doc.line(n).from)));
+}
+var firstLineIndentField = import_state4.StateField.define({
+  create: () => ({ enabled: false, noIndentLines: /* @__PURE__ */ new Set() }),
+  update(value, tr) {
+    let next = value;
+    for (const effect of tr.effects) {
+      if (effect.is(setFirstLineIndentConfig)) {
+        next = { enabled: Boolean(effect.value.enabled), noIndentLines: new Set(effect.value.noIndentLines) };
+      }
+    }
+    if (tr.docChanged && next.noIndentLines.size > 0) {
+      const remapped = remapNoIndentLines(next.noIndentLines, tr);
+      if (remapped !== next.noIndentLines) next = { enabled: next.enabled, noIndentLines: remapped };
+    }
+    return next;
+  }
+});
+var firstLineIndentDecorations = import_view5.EditorView.decorations.compute([firstLineIndentField, "doc"], (state) => {
+  return noIndentDecorations(state.doc, state.field(firstLineIndentField));
+});
+function isLineExcludedFromIndent(view, line) {
+  var _a;
+  const dom = view.domAtPos(line.from);
+  const el = dom.node.nodeType === 1 ? dom.node : dom.node.parentElement;
+  const lineEl = (_a = el == null ? void 0 : el.closest) == null ? void 0 : _a.call(el, ".cm-line");
+  if (!lineEl) return false;
+  if (lineEl.closest(".cm-table-widget")) return true;
+  return lineEl.matches(".HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock, .HyperMD-hr, .HyperMD-table-row");
+}
+function handleFirstLineIndentBackspace(view) {
+  if (view.state.readOnly) return false;
+  const field = view.state.field(firstLineIndentField, false);
+  if (!field || !field.enabled) return false;
+  const sel = view.state.selection;
+  if (sel.ranges.length !== 1 || !sel.main.empty) return false;
+  const pos = sel.main.head;
+  const line = view.state.doc.lineAt(pos);
+  if (pos !== line.from) return false;
+  if (field.noIndentLines.has(line.number)) return false;
+  if (isLineExcludedFromIndent(view, line)) return false;
+  const next = new Set(field.noIndentLines);
+  next.add(line.number);
+  view.dispatch({ effects: setFirstLineIndentConfig.of({ enabled: true, noIndentLines: next }) });
+  const node = indentNodeByView.get(view);
+  if (node) persistNodeNoIndentLines(node, [...next]);
+  return true;
+}
+var firstLineIndentExtension = [
+  firstLineIndentField,
+  firstLineIndentDecorations,
+  import_state4.Prec.highest(import_view5.keymap.of([{ key: "Backspace", run: handleFirstLineIndentBackspace }]))
+];
+var inactiveFirstLineIndent = [];
 var editorSelector = "iframe.embed-iframe.is-controlled";
 var bodyTypographyProperties = ["--ce-card-font", "--ce-card-font-size", "--ce-card-line-height"];
 var maximumCanvasZoom = Math.log2(TABLE_BORDER_ZOOM_RANGE.max / 100);
@@ -828,6 +1067,7 @@ var frameTypography = `
     }
 
     .cm-content > .cm-line.HyperMD-table-row:has(+ .cm-table-widget:not(.is-loading)),
+    .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
     .cm-content > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)),
     .cm-content > .cm-line:not(.HyperMD-header, .HyperMD-hr, .HyperMD-codeblock, .HyperMD-list-line) + .cm-line:not(.cm-active, .HyperMD-table-row):has(> br:only-child):has(+ .cm-table-widget:not(.is-loading)) {
       height: 0 !important;
@@ -840,7 +1080,7 @@ var frameTypography = `
 
     .cm-content > .cm-table-widget:nth-child(1 of :is(.cm-line, .cm-embed-block)):not(.is-loading),
     .cm-content > .cm-line.HyperMD-table-row.ce-card-first-content-line + .cm-table-widget:not(.is-loading),
-    .cm-content > .cm-line.cm-active.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget.has-focus:not(.is-loading) {
+    .cm-content > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)) + .cm-table-widget:not(.is-loading) {
       padding-block-start: 0;
 
       .table-col-drag-handle {
@@ -907,6 +1147,44 @@ var tableCellTypography = `
       letter-spacing: inherit;
       white-space: inherit !important;
     }
+  }
+`;
+var compactFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe {
+    --line-height-normal: 1.35;
+    --ce-card-gap: 0.35lh;
+    --ce-card-blank-mult: 1.35;
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content {
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+    padding-bottom: 0.35lh;
+  }
+`;
+var tightFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe {
+    --line-height-normal: 1.28;
+    --ce-card-gap: 0.25lh;
+    --ce-card-blank-mult: 1.25;
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content {
+    line-height: var(--line-height-normal);
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line):not(:last-child) {
+    padding-bottom: 0.25lh;
+  }
+`;
+var firstLineIndentFrameTypography = `
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line:not(.HyperMD-header, .HyperMD-list-line, .HyperMD-quote, .HyperMD-codeblock, .HyperMD-hr, .HyperMD-table-row) {
+    text-indent: 2em;
+  }
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-line-no-indent,
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.ce-card-first-content-line:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget:not(.is-loading)),
+  html > body > .markdown-source-view.mod-inside-iframe .cm-content:not(.cm-table-widget .cm-content) > .cm-line.cm-active:is(:empty, :has(> br:only-child)):has(+ .cm-table-widget.has-focus:not(.is-loading)) {
+    text-indent: 0 !important;
   }
 `;
 var oneNoteFrameTypography = `
@@ -1037,7 +1315,15 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       this.syncNode(node, sessions);
       syncTableBorders(node);
       const data = node.getData();
-      if (node.nodeEl) node.nodeEl.classList.toggle("ce-card-diagram-layout", data.type === "text" && data.diagramLayout === true);
+      const isDiagram = data.type === "text" && data.diagramLayout === true;
+      if (isDiagram && !node.canvas.readonly && typeof data.text === "string" && /^[ \t]+<span\b[^>]*data-min-director="1"[^>]*>/m.test(data.text)) {
+        const fixedText = data.text.replace(/^([ \t]+)(<span\b[^>]*data-min-director="1"[^>]*>)/gm, "$2$1");
+        if (fixedText !== data.text) node.setData({ ...data, text: fixedText });
+      }
+      if (node.nodeEl) {
+        node.nodeEl.classList.toggle("ce-card-diagram-layout", isDiagram);
+        node.nodeEl.classList.toggle("ce-card-first-line-indent", data.type === "text" && !isDiagram && data.firstLineIndent === true);
+      }
       const renderer = data.type === "text" ? getCardPreviewRenderer(node) : void 0;
       if (renderer && "text" in data && typeof data.text === "string") {
         const leading = (_a = /^(?:[^\S\r\n]*\r?\n)+/.exec(data.text)) == null ? void 0 : _a[0];
@@ -1046,12 +1332,14 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         node.contentEl.classList.toggle("ce-card-has-leading-blanks", count > 1);
       }
       const stable = this.plugin.settings.getSetting("stableCardSpacingEnabled");
+      const noIndentList = data.type === "text" && !isDiagram && data.firstLineIndent === true ? normalizeNoIndentLines(data.noIndentLines) : [];
+      const noIndentKey = noIndentList.join(",");
       const previous = previews.get(node);
-      if ((previous == null ? void 0 : previous.renderer) === renderer && (previous == null ? void 0 : previous.stable) === stable) return;
+      if ((previous == null ? void 0 : previous.renderer) === renderer && (previous == null ? void 0 : previous.stable) === stable && (previous == null ? void 0 : previous.noIndentKey) === noIndentKey) return;
       releasePreview(node, !renderer || (previous == null ? void 0 : previous.renderer) === renderer);
       if (renderer) {
-        const dispose = patchCardPreview(renderer, node.contentEl.ownerDocument, stable);
-        previews.set(node, { renderer, stable, dispose });
+        const dispose = patchCardPreview(renderer, node.contentEl.ownerDocument, stable, new Set(noIndentList));
+        previews.set(node, { renderer, stable, noIndentKey, dispose });
       }
     };
     const refresh = () => {
@@ -1080,10 +1368,47 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       for (const n of textNodes) {
         const d = n.getData();
         const nextData = { ...d };
-        if (enable) nextData.diagramLayout = true;
-        else delete nextData.diagramLayout;
+        if (enable) {
+          nextData.diagramLayout = true;
+          if (typeof nextData.text === "string") {
+            let cleaned = nextData.text.replace(/^([ \t]+)(<span\b[^>]*data-min-director="1"[^>]*>)/gm, "$2$1");
+            cleaned = cleaned.replace(/<span\b([^>]*data-min-director="1"[^>]*)style="([^"]*)"([^>]*)>/gi, (full, pre, styleStr, post) => {
+              const kept = styleStr.split(";").map((s) => s.trim()).filter((s) => s && !/^font-family\s*:/i.test(s));
+              if (!kept.length) return "<span" + pre + 'data-ce-strip-empty="1"' + post + ">";
+              return "<span" + pre + 'style="' + kept.join(";") + '"' + post + ">";
+            }).replace(/<span\b[^>]*data-ce-strip-empty="1"[^>]*>([\s\S]*?)<\/span>/gi, "$1");
+            nextData.text = cleaned;
+          }
+        } else delete nextData.diagramLayout;
         n.setData(nextData);
         if (n.nodeEl) n.nodeEl.classList.toggle("ce-card-diagram-layout", enable);
+        sync(n);
+        const editor = cardEditor(n);
+        if (editor) {
+          calibratedEditorDocs.delete(editor);
+          fitCardEditorHeight(n, editor, Infinity, false);
+        } else {
+          void fitTextCardHeight(n, { save: false, preserveScrolling: false });
+        }
+      }
+      canvas.requestSave();
+    };
+    const toggleFirstLineIndent = (nodes) => {
+      const textNodes = nodes.filter((n) => {
+        if (!n) return false;
+        const d = n.getData();
+        return d.type === "text" && d.diagramLayout !== true;
+      });
+      if (!textNodes.length) return;
+      const canvas = textNodes[0].canvas;
+      if (!canvas || canvas.readonly) return;
+      const enable = !textNodes.every((n) => n.getData().firstLineIndent === true);
+      for (const n of textNodes) {
+        const d = n.getData();
+        const nextData = { ...d, firstLineIndent: enable };
+        delete nextData.noIndentLines;
+        n.setData(nextData);
+        if (n.nodeEl) n.nodeEl.classList.toggle("ce-card-first-line-indent", enable);
         sync(n);
         const editor = cardEditor(n);
         if (editor) {
@@ -1099,6 +1424,10 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       if (!node || node.canvas.readonly || node.getData().type !== "text") return;
       const enabled = node.getData().diagramLayout === true;
       menu3.addItem((item) => item.setTitle(enabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout([node])));
+      if (!enabled) {
+        const indentEnabled = node.getData().firstLineIndent === true;
+        menu3.addItem((item) => item.setTitle(indentEnabled ? "\u53D6\u6D88\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09" : "\u542F\u7528\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09").setIcon("indent").onClick(() => toggleFirstLineIndent([node])));
+      }
     }));
     this.plugin.registerEvent(workspace.on("canvas:selection-menu", (menu3, canvas) => {
       if (!canvas || canvas.readonly) return;
@@ -1106,6 +1435,11 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       if (textNodes.length < 2) return;
       const allEnabled = textNodes.every((n) => n.getData().diagramLayout === true);
       menu3.addItem((item) => item.setTitle(allEnabled ? "\u53D6\u6D88\u7ED3\u6784\u56FE\u6392\u7248" : "\u5207\u6362\u4E3A\u7ED3\u6784\u56FE\u6392\u7248").setIcon("square-code").onClick(() => toggleDiagramLayout(textNodes)));
+      const normalNodes = textNodes.filter((n) => n.getData().diagramLayout !== true);
+      if (normalNodes.length > 0) {
+        const allIndented = normalNodes.every((n) => n.getData().firstLineIndent === true);
+        menu3.addItem((item) => item.setTitle(allIndented ? "\u53D6\u6D88\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09" : "\u542F\u7528\u9996\u884C\u7F29\u8FDB\uFF082\u5B57\u7B26\uFF09").setIcon("indent").onClick(() => toggleFirstLineIndent(normalNodes)));
+      }
     }));
     this.plugin.registerEvent(workspace.on("editor-menu", (menu3, _editor, info) => {
       var _a;
@@ -1125,6 +1459,10 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         var _a;
         const editor = update.view;
         if (node.getData().type !== "text" || !isLiveTextEditor(node, editor)) return;
+        const indentState = update.state.field(firstLineIndentField, false);
+        if (indentState && indentState.enabled) {
+          persistNodeNoIndentLines(node, [...indentState.noIndentLines]);
+        }
         let session = sizingSessions.get(node);
         if (!session) {
           session = { scrolling: cardHasVerticalOverflow(node), original: update.startState.doc };
@@ -1173,7 +1511,9 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       syncTableBorders(node);
       if (node && node.nodeEl) {
         const d = node.getData();
-        node.nodeEl.classList.toggle("ce-card-diagram-layout", ((_a = d == null ? void 0 : d.type) === "text") && d.diagramLayout === true);
+        const isDiagram = ((_a = d == null ? void 0 : d.type) === "text") && d.diagramLayout === true;
+        node.nodeEl.classList.toggle("ce-card-diagram-layout", isDiagram);
+        node.nodeEl.classList.toggle("ce-card-first-line-indent", ((_a = d == null ? void 0 : d.type) === "text") && !isDiagram && d.firstLineIndent === true);
       }
     }));
     this.plugin.registerEvent(workspace.on("canvas-enhance:node-editing-state-changed", (_canvas, node, editing) => {
@@ -1247,8 +1587,11 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       for (const node of tableBorders.keys()) releaseTableBorders(node);
       for (const node of previews.keys()) releasePreview(node, true);
       for (const node of sessions.keys()) this.stopEditing(node, sessions);
-      for (const canvas of this.plugin.getCanvases())
-        for (const node of canvas.nodes.values()) (_a = node.nodeEl) == null ? void 0 : _a.classList.remove("ce-card-stable-spacing", "ce-card-text", "ce-card-onenote");
+      for (const canvas of this.plugin.getCanvases()) {
+        var _b;
+        (_b = canvas.wrapperEl) == null ? void 0 : _b.classList.remove("ce-compact-active", "ce-tight-active", "ce-onenote-active");
+        for (const node of canvas.nodes.values()) (_a = node.nodeEl) == null ? void 0 : _a.classList.remove("ce-card-stable-spacing", "ce-card-text", "ce-card-onenote", "ce-card-compact", "ce-card-tight", "ce-card-first-line-indent");
+      }
     });
     this.plugin.app.workspace.onLayoutReady(refresh);
   }
@@ -1260,11 +1603,18 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     if (!textCard && !markdownCard) return;
     if (textCard) {
       const oneNoteOn = this.plugin.settings.getSetting("oneNoteCardTypographyEnabled");
+      const preset = this.plugin.settings.getSetting("cardTypographyPreset");
+      const compactOn = preset === "compact";
+      const tightOn = preset === "tight";
       node.nodeEl.classList.add("ce-card-text");
       node.nodeEl.classList.toggle("ce-card-stable-spacing", this.plugin.settings.getSetting("stableCardSpacingEnabled"));
       node.nodeEl.classList.toggle("ce-card-onenote", oneNoteOn);
+      node.nodeEl.classList.toggle("ce-card-compact", compactOn);
+      node.nodeEl.classList.toggle("ce-card-tight", tightOn);
       if (node.canvas && node.canvas.wrapperEl) {
         node.canvas.wrapperEl.classList.toggle("ce-onenote-active", oneNoteOn);
+        node.canvas.wrapperEl.classList.toggle("ce-compact-active", compactOn);
+        node.canvas.wrapperEl.classList.toggle("ce-tight-active", tightOn);
       }
     }
     if (!node.isEditing && !persistentCardEditors.has(node)) {
@@ -1285,7 +1635,31 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
     if (!session) return;
     sessions.delete(node);
     session.dispose();
-    if (node.getData().type === "text") this.syncEditorSpacing(node);
+    if (node.getData().type === "text") {
+      this.syncEditorSpacing(node);
+      this.syncEditorFirstLineIndent(node);
+    }
+  }
+  syncEditorFirstLineIndent(node, enabled, noIndentLines) {
+    var _a, _b, _c;
+    const view = (_c = persistentCardEditors.get(node)) != null ? _c : (_b = (_a = node.child) == null ? void 0 : _a.editMode) == null ? void 0 : _b.cm;
+    if (!(view == null ? void 0 : view.state)) return;
+    const current = editorFirstLineIndent.get(view.state);
+    if (enabled === void 0) {
+      indentNodeByView.delete(view);
+      if (current === void 0 || current === inactiveFirstLineIndent) return;
+      view.dispatch({ effects: editorFirstLineIndent.reconfigure(inactiveFirstLineIndent) });
+      return;
+    }
+    indentNodeByView.set(view, node);
+    const list = enabled ? normalizeNoIndentLines(noIndentLines, view.state.doc.lines) : [];
+    const ext = enabled ? firstLineIndentExtension : inactiveFirstLineIndent;
+    if (current === void 0) view.dispatch({ effects: import_state4.StateEffect.appendConfig.of(editorFirstLineIndent.of(ext)) });
+    else if (current !== ext) view.dispatch({ effects: editorFirstLineIndent.reconfigure(ext) });
+    const field = view.state.field(firstLineIndentField, false);
+    if (enabled && (!field || field.enabled !== enabled || !sameLineSet(field.noIndentLines, list))) {
+      view.dispatch({ effects: setFirstLineIndentConfig.of({ enabled, noIndentLines: new Set(list) }) });
+    }
   }
   syncEditorSpacing(node, stable) {
     var _a, _b, _c;
@@ -1358,12 +1732,19 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       const stable = this.plugin.settings.getSetting("stableCardSpacingEnabled");
       const smooth = this.plugin.settings.getSetting("smoothCardEditingEnabled");
       const oneNote = this.plugin.settings.getSetting("oneNoteCardTypographyEnabled");
+      const preset = this.plugin.settings.getSetting("cardTypographyPreset");
+      const nodeData = node.getData();
+      const firstLineIndent = textCard && nodeData.diagramLayout !== true && nodeData.firstLineIndent === true;
       const font = cardFontStack(this.plugin.settings.getSetting("defaultCardLatinFont"), this.plugin.settings.getSetting("defaultCardChineseFont"));
-      const typography = String(stable) + ":" + String(oneNote) + ":" + font;
+      const typography = String(stable) + ":" + String(oneNote) + ":" + String(preset) + ":" + String(firstLineIndent) + ":" + font;
       const typographyChanged = textCard && typography !== appliedTypography;
       if (typographyChanged) {
         body = stable ? previewBodyTypography(node, win) : [];
-        if (stable) body[0] = font;
+        if (stable) {
+          body[0] = font;
+          if (preset === "tight") body[2] = "1.28";
+          else if (preset === "compact") body[2] = "1.35";
+        }
         bodyTypographyProperties.forEach((property, i) => {
           var _a, _b;
           if (body[i]) (_a = node.contentEl.style) == null ? void 0 : _a.setProperty(property, body[i]);
@@ -1373,6 +1754,7 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
       }
       if (textCard) {
         this.syncEditorSpacing(node, stable);
+        this.syncEditorFirstLineIndent(node, firstLineIndent, nodeData.noIndentLines);
         node.nodeEl.classList.toggle("ce-card-smooth-editing", smooth);
       }
       const current = node.contentEl.querySelector(editorSelector);
@@ -1400,7 +1782,8 @@ var CardEditingCanvasExtension = class extends CanvasExtension {
         const spacing = stable ? ":root {" + values + "}" + frameTypography : "";
         const defaultFont = `.markdown-source-view.mod-inside-iframe { --font-text: ${font}; --font-editor: var(--font-text); }
           .markdown-source-view.mod-inside-iframe .cm-content { font-family: var(--font-text); }`;
-        stylesheet.textContent = defaultFont + spacing + (oneNote ? oneNoteFrameTypography : "") + tableCellTypography + tableAddColumnControl;
+        const framePresetCss = preset === "tight" ? tightFrameTypography : preset === "compact" ? compactFrameTypography : "";
+        stylesheet.textContent = defaultFont + spacing + framePresetCss + (firstLineIndent ? firstLineIndentFrameTypography : "") + (oneNote ? oneNoteFrameTypography : "") + tableCellTypography + tableAddColumnControl;
       }
       if (!smooth || handoffComplete) return;
       if (!deadline) deadline = win.performance.now() + 750;
